@@ -17,7 +17,19 @@ export const DESKTOP_MIN_VW = 1000;
  * and scales it to fit the window, so every step fits without scrolling and keeps
  * Figma's proportions on any desktop screen.
  */
-export function FitStage({ children, mobile }: { children: React.ReactNode; mobile: React.ReactNode }) {
+export function FitStage({
+  children,
+  mobile,
+  designH = DESIGN_H,
+  minDesignW = MIN_DESIGN_W,
+}: {
+  children: React.ReactNode;
+  mobile: React.ReactNode;
+  /** Canvas height the window is fitted to. */
+  designH?: number;
+  /** Narrowest canvas width before the canvas is scaled down to fit the window width. */
+  minDesignW?: number;
+}) {
   const [box, setBox] = useState<{ s: number; w: number; h: number } | null>(null);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -30,15 +42,15 @@ export function FitStage({ children, mobile }: { children: React.ReactNode; mobi
         return;
       }
       setIsMobile(false);
-      const s = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.min(vh / DESIGN_H, vw / MIN_DESIGN_W)));
+      const s = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Math.min(vh / designH, vw / minDesignW)));
       const w = vw / s;
-      const h = Math.max(DESIGN_H, vh / s);
+      const h = Math.max(designH, vh / s);
       setBox({ s, w, h });
     }
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, []);
+  }, [designH, minDesignW]);
 
   if (isMobile) return <>{mobile}</>;
 

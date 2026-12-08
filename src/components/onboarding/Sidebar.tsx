@@ -259,13 +259,13 @@ function SeatsPreview({ size }: { size: TeamSizeId }) {
         <PreviewLabel>MICROSOFT 365 BUSINESS</PreviewLabel>
         <span className="text-[11px] font-semibold">20 seats</span>
       </div>
-      <div className="mx-auto mt-6 grid grid-cols-5 gap-4">
+      <div className="mx-auto my-auto grid grid-cols-5 gap-x-[22px] gap-y-[14px] py-2">
         {INITIALS.map((ini, i) => {
           const on = i < assigned;
           return (
             <span
               key={ini}
-              className={`flex size-10 items-center justify-center rounded-full text-[11px] font-semibold transition-all duration-300 ${
+              className={`flex size-[46px] items-center justify-center rounded-full text-[12px] font-semibold transition-all duration-300 ${
                 on ? `${AVATAR_STYLES[(i * 3 + Math.floor(i / 5)) % 5]} shadow-[0_4px_10px_rgba(20,10,64,0.2)]` : "border-[1.5px] border-lime text-lime"
               }`}
               style={{ transitionDelay: `${i * 18}ms` }}
@@ -275,7 +275,7 @@ function SeatsPreview({ size }: { size: TeamSizeId }) {
           );
         })}
       </div>
-      <p className="mt-auto flex items-center justify-center gap-2 text-[11px] font-medium">
+      <p className="flex items-center justify-center gap-2 text-[12px] font-medium">
         <span className="size-2 rounded-full bg-lime" />
         {assigned} assigned · {20 - assigned} seats available
       </p>
@@ -353,20 +353,23 @@ const SHORT_GOAL: Record<string, string> = {
 };
 
 function GoalsPreview({ goals }: { goals: string[] }) {
-  const bars = [62, 88, 74, 112, 98, 136, 124];
-  const line = "M10 78 L55 54 L100 66 L145 30 L190 42 L235 6 L270 18";
+  // Bar heights as % of the chart area; the trend line rides just above the bar tops.
+  const bars = [42, 58, 50, 72, 64, 90, 82];
+  const cx = (i: number) => 12.5 + i * 42.5;
+  const lineY = (i: number) => 100 - Math.min(97, bars[i] + 10);
+  const line = bars.map((_, i) => `${i ? "L" : "M"}${cx(i)} ${lineY(i)}`).join(" ");
   const [hover, setHover] = useState<number | null>(null);
   return (
-    <div className="flex h-full flex-col p-[18px]">
+    <div className="flex h-full flex-col gap-3 p-[18px]">
       <div className="flex items-center justify-between">
         <PreviewLabel>SPEND INSIGHTS</PreviewLabel>
         <span className="text-[10px] font-medium text-white/80">Jul – Jan</span>
       </div>
-      <div className="relative mt-5 h-[160px]">
-        {[4, 44, 84, 124].map((t) => (
-          <div key={t} className="absolute inset-x-0 h-px bg-white/12" style={{ top: t }} />
+      <div className="relative min-h-0 flex-1">
+        {[0, 33, 66].map((t) => (
+          <div key={t} className="absolute inset-x-0 h-px bg-white/12" style={{ top: `${t}%` }} />
         ))}
-        <div className="absolute inset-x-[10px] bottom-0 flex items-end justify-between">
+        <div className="absolute inset-x-[10px] inset-y-0 flex items-end justify-between">
           {bars.map((h, i) => (
             <div
               key={i}
@@ -375,18 +378,21 @@ function GoalsPreview({ goals }: { goals: string[] }) {
               className={`animate-grow-y w-[30px] rounded-t-[6px] transition-colors ${
                 i === 5 ? "bg-lime" : hover === i ? "bg-white" : "bg-mist"
               }`}
-              style={{ height: h, animationDelay: `${i * 60}ms` }}
+              style={{ height: `${h}%`, animationDelay: `${i * 60}ms` }}
             />
           ))}
         </div>
-        <svg className="absolute inset-x-[10px] top-0" viewBox="0 0 280 110" preserveAspectRatio="none" style={{ width: "calc(100% - 20px)", height: 110, top: 0 }}>
-          <path d={line} fill="none" stroke="#c6ff00" strokeWidth="2" className="animate-draw" />
-          <circle cx="270" cy="18" r="4" fill="#c6ff00" stroke="#20202b" strokeWidth="1.5" />
+        <svg className="absolute inset-x-[10px] inset-y-0 h-full" style={{ width: "calc(100% - 20px)" }} viewBox="0 0 280 100" preserveAspectRatio="none">
+          <path d={line} fill="none" stroke="#c6ff00" strokeWidth="2" vectorEffect="non-scaling-stroke" className="animate-draw" />
         </svg>
+        <span
+          className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-ink-2 bg-lime"
+          style={{ left: `calc(10px + (100% - 20px) * ${cx(6) / 280})`, top: `${lineY(6)}%` }}
+        />
       </div>
-      <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+      <div className="flex flex-wrap justify-center gap-1.5">
         {goals.map((g) => (
-          <span key={g} className="animate-rise flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 py-1 pl-1 pr-2.5 text-[10px] font-medium">
+          <span key={g} className="animate-rise flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 py-1 pl-1 pr-2.5 text-[11px] font-medium">
             <span className="flex size-4 items-center justify-center rounded-full bg-lime text-ink">
               <Icon.Check size={10} />
             </span>
@@ -394,7 +400,7 @@ function GoalsPreview({ goals }: { goals: string[] }) {
           </span>
         ))}
       </div>
-      <p className="mt-auto text-center text-[10px] text-white/75">Your dashboard will highlight these goals</p>
+      <p className="text-center text-[11px] text-white/75">Your dashboard will highlight these goals</p>
     </div>
   );
 }

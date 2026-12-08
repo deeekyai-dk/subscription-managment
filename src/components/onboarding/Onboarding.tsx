@@ -16,7 +16,7 @@ import {
   type OnboardingAnswers,
 } from "@/lib/onboarding";
 import { OnboardingSidebar } from "./Sidebar";
-import { FitStage } from "./FitStage";
+import { FitStage } from "@/components/FitStage";
 
 const STEPS = [
   {
