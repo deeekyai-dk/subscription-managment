@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Icon, Sparkle } from "@/components/icons";
 import { GOALS, type CategoryId, type OnboardingAnswers, type RoleId, type TeamSizeId } from "@/lib/onboarding";
 
@@ -29,7 +29,7 @@ export function OnboardingSidebar({
   onRoleTab: (role: RoleId) => void;
 }) {
   return (
-    <aside className={`relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-b from-violet-deep to-violet text-white ${desktop ? "h-full w-[480px] p-11" : "gap-8 p-7 sm:p-11"}`}>
+    <aside className={`relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-b from-violet-deep to-violet text-white ${desktop ? "h-full w-[580px] gap-8 px-11 py-10" : "gap-8 p-7 sm:p-11"}`}>
       {/* Glows */}
       <div className="animate-float-glow pointer-events-none absolute -left-[180px] top-[620px] size-[480px] rounded-full bg-[radial-gradient(circle,rgba(150,120,255,0.55),transparent_65%)] blur-2xl" />
       <div
@@ -59,18 +59,18 @@ export function OnboardingSidebar({
       </div>
 
       {desktop && (
-      <div className="relative h-[340px] w-[392px] shrink-0 overflow-hidden rounded-[24px] border border-white/22 bg-white/10 shadow-[0_16px_40px_rgba(20,10,64,0.25)] backdrop-blur-[10px] lg:block">
-        <div key={step} className="animate-rise h-full">
-          {step === 0 && <RolePreview role={answers.role} onRoleTab={onRoleTab} />}
-          {step === 1 && <SeatsPreview size={answers.teamSize} />}
-          {step === 2 && <SubscriptionsPreview categories={answers.categories} />}
-          {step === 3 && <GoalsPreview goals={answers.goals} />}
-        </div>
-      </div>
+        <ScaledPreview>
+          <div key={step} className="animate-rise h-full">
+            {step === 0 && <RolePreview role={answers.role} onRoleTab={onRoleTab} />}
+            {step === 1 && <SeatsPreview size={answers.teamSize} />}
+            {step === 2 && <SubscriptionsPreview categories={answers.categories} />}
+            {step === 3 && <GoalsPreview goals={answers.goals} />}
+          </div>
+        </ScaledPreview>
       )}
 
       {desktop && (
-      <ol className="relative flex flex-col gap-[22px]">
+      <ol className="relative grid grid-cols-2 gap-x-6 gap-y-4">
         {STEP_LABELS.map((label, i) => {
           const state = i < step ? "done" : i === step ? "current" : "upcoming";
           return (
@@ -113,6 +113,44 @@ export function OnboardingSidebar({
         </p>
       )}
     </aside>
+  );
+}
+
+/* ---------- Preview frame ---------- */
+
+const PREVIEW_W = 392;
+const PREVIEW_H = 340;
+
+/**
+ * The previews are laid out at their Figma size (392×340). This frame fills the free
+ * space in the panel and scales the preview up to match, so text, cards and animations
+ * all grow together instead of leaving empty space.
+ */
+function ScaledPreview({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      // offsetWidth/Height are unaffected by the page-level fit transform.
+      const s = Math.min(el.offsetWidth / PREVIEW_W, el.offsetHeight / PREVIEW_H);
+      if (s > 0) setScale(Math.min(1.6, s));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="relative flex min-h-[300px] flex-1 items-center justify-center">
+      <div
+        className="relative shrink-0 overflow-hidden rounded-[24px] border border-white/22 bg-white/10 shadow-[0_16px_40px_rgba(20,10,64,0.25)] backdrop-blur-[10px]"
+        style={{ width: PREVIEW_W * scale, height: PREVIEW_H * scale }}
+      >
+        <div className="origin-top-left" style={{ width: PREVIEW_W, height: PREVIEW_H, transform: `scale(${scale})` }}>
+          {children}
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -40,7 +40,7 @@ const STEPS = [
 /** Grid rows for the desktop option list: cards share the free height, up to a comfortable max. */
 function rows(count: number, cols: number): React.CSSProperties {
   const n = Math.ceil(count / cols);
-  const maxCard = cols === 1 ? 118 : 132;
+  const maxCard = cols === 1 ? 122 : 150;
   return { gridTemplateRows: `repeat(${n}, minmax(0, 1fr))`, maxHeight: n * maxCard + (n - 1) * 16 };
 }
 
