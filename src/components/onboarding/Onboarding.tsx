@@ -16,6 +16,7 @@ import {
   type OnboardingAnswers,
 } from "@/lib/onboarding";
 import { OnboardingSidebar } from "./Sidebar";
+import { FitStage } from "./FitStage";
 
 const STEPS = [
   {
@@ -71,11 +72,16 @@ export function Onboarding() {
   const canContinue =
     (step !== 2 || answers.categories.length > 0) && (step !== 3 || answers.goals.length > 0);
 
-  return (
-    <div className="flex min-h-screen flex-col gap-4 bg-lavender p-3 sm:p-4 lg:h-screen lg:min-h-[760px] lg:flex-row">
-      <OnboardingSidebar step={step} answers={answers} onRoleTab={(role) => setAnswers((a) => ({ ...a, role }))} />
+  const render = (desktop: boolean) => (
+    <div className={desktop ? "flex h-full flex-row gap-4 p-4" : "flex min-h-screen flex-col gap-4 bg-lavender p-3 sm:p-4"}>
+      <OnboardingSidebar
+        desktop={desktop}
+        step={step}
+        answers={answers}
+        onRoleTab={(role) => setAnswers((a) => ({ ...a, role }))}
+      />
 
-      <main className="flex min-w-0 flex-1 flex-col gap-8 px-3 py-6 sm:px-8 lg:overflow-y-auto lg:px-16 lg:py-12">
+      <main className={desktop ? "mx-auto flex w-full min-w-0 max-w-[1040px] flex-1 flex-col gap-8 px-16 py-12" : "flex min-w-0 flex-1 flex-col gap-8 px-3 py-6 sm:px-8"}>
         <div className="flex items-center justify-between">
           <p className="text-xs font-semibold tracking-[0.08em] text-violet">
             STEP {step + 1} OF {STEPS.length}
@@ -105,7 +111,7 @@ export function Onboarding() {
         </div>
 
         <div key={`q-${step}`} className="animate-rise flex flex-col gap-2">
-          <h1 className="text-[28px] font-semibold leading-tight text-ink sm:text-[38px] sm:leading-[48px]">
+          <h1 className={desktop ? "text-[38px] font-semibold leading-[48px] text-ink" : "text-[28px] font-semibold leading-tight text-ink sm:text-[38px] sm:leading-[48px]"}>
             {STEPS[step].title}
           </h1>
           <p className="text-base text-ink/65">{STEPS[step].sub}</p>
@@ -133,7 +139,7 @@ export function Onboarding() {
           )}
 
           {step === 1 && (
-            <div className="grid gap-3.5 md:grid-cols-2" role="radiogroup" aria-label="Team size">
+            <div className={`grid gap-3.5 ${desktop ? "grid-cols-2" : "md:grid-cols-2"}`} role="radiogroup" aria-label="Team size">
               {TEAM_SIZES.map((t) => (
                 <OptionCard
                   key={t.id}
@@ -150,7 +156,7 @@ export function Onboarding() {
           )}
 
           {step === 2 && (
-            <div className="grid gap-3.5 md:grid-cols-2" aria-label="Subscription categories">
+            <div className={`grid gap-3.5 ${desktop ? "grid-cols-2" : "md:grid-cols-2"}`} aria-label="Subscription categories">
               {CATEGORIES.map((c) => {
                 const Ico = Icon[c.icon];
                 return (
@@ -170,7 +176,7 @@ export function Onboarding() {
           )}
 
           {step === 3 && (
-            <div className="grid gap-3.5 md:grid-cols-2" aria-label="Goals">
+            <div className={`grid gap-3.5 ${desktop ? "grid-cols-2" : "md:grid-cols-2"}`} aria-label="Goals">
               {GOALS.map((g) => {
                 const Ico = Icon[g.icon];
                 const selected = answers.goals.includes(g.id);
@@ -218,6 +224,8 @@ export function Onboarding() {
       </main>
     </div>
   );
+
+  return <FitStage mobile={render(false)}>{render(true)}</FitStage>;
 }
 
 function OptionCard({

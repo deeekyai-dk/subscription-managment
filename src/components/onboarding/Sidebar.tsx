@@ -18,16 +18,18 @@ const SPARKLES = [
 ];
 
 export function OnboardingSidebar({
+  desktop,
   step,
   answers,
   onRoleTab,
 }: {
+  desktop: boolean;
   step: number;
   answers: OnboardingAnswers;
   onRoleTab: (role: RoleId) => void;
 }) {
   return (
-    <aside className="relative flex shrink-0 flex-col justify-between gap-8 overflow-hidden rounded-[28px] bg-gradient-to-b from-violet-deep to-violet p-7 text-white sm:p-11 lg:w-[480px]">
+    <aside className={`relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-b from-violet-deep to-violet text-white ${desktop ? "h-full w-[480px] p-11" : "gap-8 p-7 sm:p-11"}`}>
       {/* Glows */}
       <div className="animate-float-glow pointer-events-none absolute -left-[180px] top-[620px] size-[480px] rounded-full bg-[radial-gradient(circle,rgba(150,120,255,0.55),transparent_65%)] blur-2xl" />
       <div
@@ -37,17 +39,17 @@ export function OnboardingSidebar({
       {SPARKLES.map((s, i) => (
         <span
           key={i}
-          className="animate-twinkle pointer-events-none absolute hidden lg:block"
+          className={`animate-twinkle pointer-events-none absolute ${desktop ? "" : "hidden"}`}
           style={{ left: s.left, top: s.top, animationDelay: `${s.delay}s` }}
         >
           <Sparkle size={s.size} color={s.color} />
         </span>
       ))}
 
-      <div className="relative flex flex-col gap-6 sm:gap-9">
-        <p className="text-[24px] font-semibold tracking-[0.16em] sm:text-[28px]">SUBNEX</p>
+      <div className={`relative flex flex-col ${desktop ? "gap-9" : "gap-6 sm:gap-9"}`}>
+        <p className={`font-semibold tracking-[0.16em] ${desktop ? "text-[28px]" : "text-[24px] sm:text-[28px]"}`}>SUBNEX</p>
         <div className="flex flex-col gap-3">
-          <h2 className="text-[28px] font-semibold leading-tight sm:text-[36px] sm:leading-[46px]">
+          <h2 className={desktop ? "text-[36px] font-semibold leading-[46px]" : "text-[28px] font-semibold leading-tight sm:text-[36px] sm:leading-[46px]"}>
             Let&apos;s set up your workspace
           </h2>
           <p className="text-[15px] leading-6 text-white/80">
@@ -56,7 +58,8 @@ export function OnboardingSidebar({
         </div>
       </div>
 
-      <div className="relative hidden h-[340px] w-full max-w-[392px] overflow-hidden rounded-[24px] border border-white/22 bg-white/10 shadow-[0_16px_40px_rgba(20,10,64,0.25)] backdrop-blur-[10px] lg:block">
+      {desktop && (
+      <div className="relative h-[340px] w-[392px] shrink-0 overflow-hidden rounded-[24px] border border-white/22 bg-white/10 shadow-[0_16px_40px_rgba(20,10,64,0.25)] backdrop-blur-[10px] lg:block">
         <div key={step} className="animate-rise h-full">
           {step === 0 && <RolePreview role={answers.role} onRoleTab={onRoleTab} />}
           {step === 1 && <SeatsPreview size={answers.teamSize} />}
@@ -64,8 +67,10 @@ export function OnboardingSidebar({
           {step === 3 && <GoalsPreview goals={answers.goals} />}
         </div>
       </div>
+      )}
 
-      <ol className="relative hidden flex-col gap-[22px] lg:flex">
+      {desktop && (
+      <ol className="relative flex flex-col gap-[22px]">
         {STEP_LABELS.map((label, i) => {
           const state = i < step ? "done" : i === step ? "current" : "upcoming";
           return (
@@ -92,16 +97,21 @@ export function OnboardingSidebar({
           );
         })}
       </ol>
+      )}
 
-      <div className="relative flex items-center gap-2 lg:hidden">
+      {!desktop && (
+      <div className="relative flex items-center gap-2">
         {STEP_LABELS.map((l, i) => (
           <span key={l} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-lime" : "bg-white/25"}`} />
         ))}
       </div>
+      )}
 
-      <p className="relative hidden text-[13px] leading-5 text-white/70 lg:block">
-        Takes less than a minute. You can change these later in Settings.
-      </p>
+      {desktop && (
+        <p className="relative text-[13px] leading-5 text-white/70">
+          Takes less than a minute. You can change these later in Settings.
+        </p>
+      )}
     </aside>
   );
 }
@@ -249,13 +259,13 @@ function SeatsPreview({ size }: { size: TeamSizeId }) {
         <PreviewLabel>MICROSOFT 365 BUSINESS</PreviewLabel>
         <span className="text-[11px] font-semibold">20 seats</span>
       </div>
-      <div className="mx-auto mt-5 grid grid-cols-5 gap-x-[11px] gap-y-3">
+      <div className="mx-auto mt-6 grid grid-cols-5 gap-4">
         {INITIALS.map((ini, i) => {
           const on = i < assigned;
           return (
             <span
               key={ini}
-              className={`flex size-[38px] items-center justify-center rounded-full text-[10px] font-semibold transition-all duration-300 ${
+              className={`flex size-10 items-center justify-center rounded-full text-[11px] font-semibold transition-all duration-300 ${
                 on ? `${AVATAR_STYLES[(i * 3 + Math.floor(i / 5)) % 5]} shadow-[0_4px_10px_rgba(20,10,64,0.2)]` : "border-[1.5px] border-lime text-lime"
               }`}
               style={{ transitionDelay: `${i * 18}ms` }}
@@ -302,22 +312,22 @@ function SubscriptionsPreview({ categories }: { categories: CategoryId[] }) {
           {apps.length} {apps.length === 1 ? "tool" : "tools"}
         </span>
       </div>
-      <div className="mt-3 flex flex-col gap-2">
+      <div className="mt-3 flex flex-col gap-2.5">
         {ordered.length === 0 && (
           <p className="mt-10 text-center text-xs text-white/70">Pick a category to see matching tools.</p>
         )}
         {ordered.slice(0, 4).map((a, i) => (
           <div
             key={a.name}
-            className="animate-rise flex items-center gap-2.5 rounded-xl bg-white/96 px-2 py-[7px] text-ink-2 shadow-[0_6px_16px_rgba(20,10,64,0.18)]"
+            className="animate-rise flex items-center gap-2.5 rounded-xl bg-white/96 px-2.5 py-2.5 text-ink-2 shadow-[0_6px_16px_rgba(20,10,64,0.18)]"
             style={{ animationDelay: `${i * 70}ms` }}
           >
             <AppTile letter={a.letter} bg={a.bg} dark={a.dark} />
             <span className="flex flex-1 flex-col">
-              <span className="text-[11px] font-semibold">{a.name}</span>
-              <span className="text-[9px] text-muted">{a.renews}</span>
+              <span className="text-[12px] font-semibold">{a.name}</span>
+              <span className="text-[10px] text-muted">{a.renews}</span>
             </span>
-            <span className="pr-1 text-[11px] font-semibold">{a.cost}</span>
+            <span className="pr-1 text-[12px] font-semibold">{a.cost}</span>
           </div>
         ))}
       </div>
@@ -343,8 +353,8 @@ const SHORT_GOAL: Record<string, string> = {
 };
 
 function GoalsPreview({ goals }: { goals: string[] }) {
-  const bars = [58, 80, 68, 104, 92, 126, 114];
-  const line = "M10 62 L55 44 L100 54 L145 26 L190 36 L235 8 L270 16";
+  const bars = [62, 88, 74, 112, 98, 136, 124];
+  const line = "M10 78 L55 54 L100 66 L145 30 L190 42 L235 6 L270 18";
   const [hover, setHover] = useState<number | null>(null);
   return (
     <div className="flex h-full flex-col p-[18px]">
@@ -352,8 +362,8 @@ function GoalsPreview({ goals }: { goals: string[] }) {
         <PreviewLabel>SPEND INSIGHTS</PreviewLabel>
         <span className="text-[10px] font-medium text-white/80">Jul – Jan</span>
       </div>
-      <div className="relative mt-4 h-[150px]">
-        {[0, 35, 70, 105].map((t) => (
+      <div className="relative mt-5 h-[160px]">
+        {[4, 44, 84, 124].map((t) => (
           <div key={t} className="absolute inset-x-0 h-px bg-white/12" style={{ top: t }} />
         ))}
         <div className="absolute inset-x-[10px] bottom-0 flex items-end justify-between">
@@ -362,19 +372,19 @@ function GoalsPreview({ goals }: { goals: string[] }) {
               key={i}
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(null)}
-              className={`animate-grow-y w-[26px] rounded-t-[5px] transition-colors ${
+              className={`animate-grow-y w-[30px] rounded-t-[6px] transition-colors ${
                 i === 5 ? "bg-lime" : hover === i ? "bg-white" : "bg-mist"
               }`}
               style={{ height: h, animationDelay: `${i * 60}ms` }}
             />
           ))}
         </div>
-        <svg className="absolute inset-x-[10px] top-0" viewBox="0 0 280 110" preserveAspectRatio="none" style={{ width: "calc(100% - 20px)", height: 110 }}>
+        <svg className="absolute inset-x-[10px] top-0" viewBox="0 0 280 110" preserveAspectRatio="none" style={{ width: "calc(100% - 20px)", height: 110, top: 0 }}>
           <path d={line} fill="none" stroke="#c6ff00" strokeWidth="2" className="animate-draw" />
-          <circle cx="270" cy="16" r="4" fill="#c6ff00" stroke="#20202b" strokeWidth="1.5" />
+          <circle cx="270" cy="18" r="4" fill="#c6ff00" stroke="#20202b" strokeWidth="1.5" />
         </svg>
       </div>
-      <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+      <div className="mt-4 flex flex-wrap justify-center gap-1.5">
         {goals.map((g) => (
           <span key={g} className="animate-rise flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 py-1 pl-1 pr-2.5 text-[10px] font-medium">
             <span className="flex size-4 items-center justify-center rounded-full bg-lime text-ink">
