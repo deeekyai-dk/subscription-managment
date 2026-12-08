@@ -189,10 +189,10 @@ function RolePreview({ role, onRoleTab }: { role: RoleId; onRoleTab: (r: RoleId)
             <>
               <p className="text-sm font-semibold">Monthly spend</p>
               <p className="mt-1 text-[11px] text-muted">Jul – Dec · all subscriptions</p>
-              <div className="relative mt-4 flex h-32 items-end justify-between border-t border-mist px-2">
+              <div className="relative mt-3 flex h-[116px] items-end justify-between border-t border-mist px-2">
                 <div className="absolute inset-x-0 top-[42px] h-px bg-mist" />
                 <div className="absolute inset-x-0 top-[84px] h-px bg-mist" />
-                {[54, 78, 64, 96, 84, 118].map((h, i) => (
+                {[48, 70, 58, 86, 76, 106].map((h, i) => (
                   <div
                     key={i}
                     className={`animate-grow-y relative w-[30px] rounded-[7px] ${i === 5 ? "bg-violet" : "bg-mist"}`}

@@ -55,7 +55,12 @@ export function FitStage({
   if (isMobile) return <>{mobile}</>;
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-lavender">
+    <div
+      className="h-screen w-screen overflow-clip bg-lavender"
+      // The scaled canvas is wider than the window in layout terms; never let focus or
+      // scrollIntoView shift it sideways (that hid the left panel).
+      onScroll={(e) => e.currentTarget.scrollTo(0, 0)}
+    >
       <div
         className="origin-top-left"
         style={

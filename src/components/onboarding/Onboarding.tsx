@@ -37,6 +37,13 @@ const STEPS = [
   },
 ];
 
+/** Grid rows for the desktop option list: cards share the free height, up to a comfortable max. */
+function rows(count: number, cols: number): React.CSSProperties {
+  const n = Math.ceil(count / cols);
+  const maxCard = cols === 1 ? 118 : 132;
+  return { gridTemplateRows: `repeat(${n}, minmax(0, 1fr))`, maxHeight: n * maxCard + (n - 1) * 16 };
+}
+
 export function Onboarding() {
   const router = useRouter();
   const [step, setStep] = useState(0);
@@ -81,7 +88,7 @@ export function Onboarding() {
         onRoleTab={(role) => setAnswers((a) => ({ ...a, role }))}
       />
 
-      <main className={desktop ? "mx-auto flex w-full min-w-0 max-w-[1040px] flex-1 flex-col gap-8 px-16 py-12" : "flex min-w-0 flex-1 flex-col gap-8 px-3 py-6 sm:px-8"}>
+      <main className={desktop ? "mx-auto flex w-full min-w-0 max-w-[1200px] flex-1 flex-col gap-8 px-16 py-12" : "flex min-w-0 flex-1 flex-col gap-8 px-3 py-6 sm:px-8"}>
         <div className="flex items-center justify-between">
           <p className="text-xs font-semibold tracking-[0.08em] text-violet">
             STEP {step + 1} OF {STEPS.length}
@@ -117,9 +124,9 @@ export function Onboarding() {
           <p className="text-base text-ink/65">{STEPS[step].sub}</p>
         </div>
 
-        <div key={`o-${step}`} className="animate-rise" style={{ animationDelay: "60ms" }}>
+        <div key={`o-${step}`} className={`animate-rise ${desktop ? "min-h-0 flex-1" : ""}`} style={{ animationDelay: "60ms" }}>
           {step === 0 && (
-            <div className="flex flex-col gap-3.5" role="radiogroup" aria-label="Your role">
+            <div className={desktop ? "grid h-full gap-4" : "flex flex-col gap-3.5"} style={desktop ? rows(ROLES.length, 1) : undefined} role="radiogroup" aria-label="Your role">
               {ROLES.map((r) => {
                 const Ico = Icon[r.icon];
                 return (
@@ -132,6 +139,7 @@ export function Onboarding() {
                     title={r.title}
                     text={r.text}
                     control="radio"
+                    big={desktop}
                   />
                 );
               })}
@@ -139,7 +147,7 @@ export function Onboarding() {
           )}
 
           {step === 1 && (
-            <div className={`grid gap-3.5 ${desktop ? "grid-cols-2" : "md:grid-cols-2"}`} role="radiogroup" aria-label="Team size">
+            <div className={desktop ? "grid h-full grid-cols-2 gap-4" : "grid gap-3.5 md:grid-cols-2"} style={desktop ? rows(TEAM_SIZES.length, 2) : undefined} role="radiogroup" aria-label="Team size">
               {TEAM_SIZES.map((t) => (
                 <OptionCard
                   key={t.id}
@@ -150,13 +158,14 @@ export function Onboarding() {
                   title={t.title}
                   text={t.text}
                   control="radio"
+                  big={desktop}
                 />
               ))}
             </div>
           )}
 
           {step === 2 && (
-            <div className={`grid gap-3.5 ${desktop ? "grid-cols-2" : "md:grid-cols-2"}`} aria-label="Subscription categories">
+            <div className={desktop ? "grid h-full grid-cols-2 gap-4" : "grid gap-3.5 md:grid-cols-2"} style={desktop ? rows(CATEGORIES.length, 2) : undefined} aria-label="Subscription categories">
               {CATEGORIES.map((c) => {
                 const Ico = Icon[c.icon];
                 return (
@@ -169,6 +178,7 @@ export function Onboarding() {
                     title={c.title}
                     text={c.text}
                     control="checkbox"
+                    big={desktop}
                   />
                 );
               })}
@@ -176,7 +186,7 @@ export function Onboarding() {
           )}
 
           {step === 3 && (
-            <div className={`grid gap-3.5 ${desktop ? "grid-cols-2" : "md:grid-cols-2"}`} aria-label="Goals">
+            <div className={desktop ? "grid h-full grid-cols-2 gap-4" : "grid gap-3.5 md:grid-cols-2"} style={desktop ? rows(GOALS.length, 2) : undefined} aria-label="Goals">
               {GOALS.map((g) => {
                 const Ico = Icon[g.icon];
                 const selected = answers.goals.includes(g.id);
@@ -191,6 +201,7 @@ export function Onboarding() {
                     title={g.title}
                     text={g.text}
                     control="checkbox"
+                    big={desktop}
                   />
                 );
               })}
@@ -198,7 +209,7 @@ export function Onboarding() {
           )}
         </div>
 
-        <div className="min-h-4 flex-1" />
+        {!desktop && <div className="min-h-4 flex-1" />}
 
         <div className={`flex items-center ${step === 0 ? "justify-end" : "justify-between"}`}>
           {step > 0 && (
@@ -237,6 +248,7 @@ function OptionCard({
   control,
   role,
   disabled,
+  big,
 }: {
   selected: boolean;
   onClick: () => void;
@@ -246,6 +258,7 @@ function OptionCard({
   control: "radio" | "checkbox";
   role: "radio" | "checkbox";
   disabled?: boolean;
+  big?: boolean;
 }) {
   return (
     <button
@@ -254,22 +267,22 @@ function OptionCard({
       aria-checked={selected}
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className={`group flex w-full items-center gap-4 rounded-[20px] border-2 px-5 py-[17px] text-left transition duration-200 ${
+      className={`group flex w-full items-center rounded-[20px] border-2 text-left transition duration-200 ${big ? "h-full gap-5 px-6 py-3" : "gap-4 px-5 py-[17px]"} ${
         selected
           ? "border-violet bg-white/92 shadow-[0_8px_24px_rgba(113,86,217,0.22)]"
           : "border-white/90 bg-white/45 hover:border-violet/40 hover:bg-white/70"
       } ${disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"}`}
     >
       <span
-        className={`flex size-12 shrink-0 items-center justify-center rounded-[14px] text-violet transition ${
+        className={`flex shrink-0 items-center justify-center text-violet transition ${big ? "size-14 rounded-2xl [&_svg]:size-7" : "size-12 rounded-[14px]"} ${
           selected ? "bg-violet/20" : "bg-violet/12"
         }`}
       >
         {leading}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-base font-medium text-ink">{title}</span>
-        <span className="text-[13px] text-ink/60">{text}</span>
+        <span className={`font-medium text-ink ${big ? "text-lg" : "text-base"}`}>{title}</span>
+        <span className={`text-ink/60 ${big ? "text-[14px]" : "text-[13px]"}`}>{text}</span>
       </span>
       {control === "radio" ? (
         <span
