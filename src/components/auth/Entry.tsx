@@ -86,7 +86,7 @@ export function SignIn() {
         />
         <Heading title="Sign in to Subnex" sub="Use your work account so we can take you straight to your company." />
 
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <SocialButtons label="or sign in with email" onPick={go} />
           <Field
             label="Work email"
@@ -96,7 +96,7 @@ export function SignIn() {
             placeholder="you@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value.trim())}
-            icon={<AuthIcon.Mail size={18} />}
+            icon={<AuthIcon.Mail size={16} />}
             error={tried ? emailErr : ""}
           />
           <PasswordField
@@ -108,10 +108,10 @@ export function SignIn() {
             onChange={(e) => setPw(e.target.value)}
             error={tried ? pwErr : ""}
           />
-          <div className="flex items-center justify-between gap-4">
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-ink/75">
+          <div className="flex items-center justify-between gap-4 text-[13px]">
+            <label className="flex cursor-pointer items-center gap-2 text-[13px] font-medium text-ink/75">
               <input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="peer sr-only" />
-              <span className="flex size-5 items-center justify-center rounded-md border-2 border-violet/50 text-transparent transition peer-checked:border-violet peer-checked:bg-violet peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-violet/40">
+              <span className="flex size-[18px] items-center justify-center rounded-[5px] border-2 border-violet/50 text-transparent transition peer-checked:border-violet peer-checked:bg-violet peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-violet/40">
                 <Icon.Check size={14} />
               </span>
               Keep me signed in
@@ -125,7 +125,7 @@ export function SignIn() {
               {note}
             </p>
           )}
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             <InfoCard icon={<AuthIcon.Link size={20} />} title="Got an invite link?" text="Open it from your email to join your team." href="/join/invite" />
             <InfoCard icon={<AuthIcon.Key size={20} />} title="Have a company code?" text="Join with the code your IT admin shared." href="/join/code" />
           </div>
@@ -135,7 +135,7 @@ export function SignIn() {
         <Actions>
           <TextLink onClick={go}>
             <span className="flex items-center gap-2">
-              <Icon.Shield size={18} />
+              <Icon.Shield size={16} />
               Sign in with company SSO
             </span>
           </TextLink>
@@ -177,7 +177,7 @@ export function GetStarted() {
         card: (
           <GlassCard label="TWO WAYS IN">
             {[
-              { t: "Create a company", s: "5 steps · about 3 minutes", i: <AuthIcon.Building size={18} /> },
+              { t: "Create a company", s: "5 steps · about 3 minutes", i: <AuthIcon.Building size={16} /> },
               { t: "Join your company", s: "4 steps · about 1 minute", i: <Icon.Users size={18} /> },
             ].map((r) => (
               <div key={r.t} className="flex items-center gap-3">
@@ -211,7 +211,7 @@ export function GetStarted() {
         />
         <Heading title="How do you want to start?" sub="Pick one. You can still invite people or join another company later." />
 
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <div className="grid gap-5 sm:grid-cols-2" role="radiogroup" aria-label="How do you want to start?">
             {PATHS.map((p) => {
               const on = pick === p.id;
@@ -223,22 +223,22 @@ export function GetStarted() {
                   aria-checked={on}
                   onClick={() => setPick(p.id)}
                   onDoubleClick={() => router.push(`/${p.id}/account`)}
-                  className={`flex flex-col gap-4 rounded-[20px] border-2 p-6 text-left transition ${
+                  className={`flex flex-col gap-3.5 rounded-2xl border-2 p-5 text-left transition ${
                     on ? "border-violet bg-white/92 shadow-[0_8px_24px_rgba(113,86,217,0.22)]" : "border-white/90 bg-white/45 hover:border-violet/40 hover:bg-white/70"
                   }`}
                 >
                   <span className="flex items-start justify-between">
-                    <span className="flex size-12 items-center justify-center rounded-[14px] bg-violet/12 text-violet">{p.icon}</span>
+                    <span className="flex size-10 items-center justify-center rounded-xl bg-violet/12 text-violet [&_svg]:size-5">{p.icon}</span>
                     <Radio on={on} />
                   </span>
                   <span className="flex flex-col gap-1.5">
-                    <span className="text-xl font-semibold text-ink">{p.title}</span>
-                    <span className="text-sm text-ink/65">{p.text}</span>
+                    <span className="text-[17px] font-semibold text-ink">{p.title}</span>
+                    <span className="text-[13px] leading-5 text-ink/65">{p.text}</span>
                   </span>
                   <span className="h-px bg-ink/10" />
-                  <span className="flex flex-col gap-2.5">
+                  <span className="flex flex-col gap-2">
                     {p.points.map((pt) => (
-                      <span key={pt} className="flex items-center gap-2.5 text-[13px] text-ink/80">
+                      <span key={pt} className="flex items-center gap-2 text-xs text-ink/80">
                         <span className="flex size-[18px] items-center justify-center rounded-full bg-violet/15 text-violet">
                           <Icon.Check size={11} />
                         </span>

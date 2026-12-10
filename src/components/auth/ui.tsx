@@ -9,14 +9,14 @@ import { FitStage } from "@/components/FitStage";
 /* ---------- Layout ---------- */
 
 const SPARKLES = [
-  { left: 400, top: 60, size: 12, color: "#c6ff00", d: 0 },
-  { left: 260, top: 260, size: 8, color: "#fff", d: 0.6 },
-  { left: 440, top: 310, size: 7, color: "#fff", d: 1.2 },
-  { left: 30, top: 340, size: 9, color: "#c6ff00", d: 0.3 },
-  { left: 420, top: 770, size: 11, color: "#fff", d: 0.9 },
-  { left: 230, top: 910, size: 8, color: "#fff", d: 1.5 },
-  { left: 90, top: 780, size: 7, color: "#c6ff00", d: 2.1 },
-  { left: 360, top: 890, size: 9, color: "#fff", d: 1.8 },
+  { left: 500, top: 60, size: 12, color: "#c6ff00", d: 0 },
+  { left: 320, top: 270, size: 8, color: "#fff", d: 0.6 },
+  { left: 540, top: 320, size: 7, color: "#fff", d: 1.2 },
+  { left: 30, top: 350, size: 9, color: "#c6ff00", d: 0.3 },
+  { left: 510, top: 770, size: 11, color: "#fff", d: 0.9 },
+  { left: 280, top: 910, size: 8, color: "#fff", d: 1.5 },
+  { left: 100, top: 780, size: 7, color: "#c6ff00", d: 2.1 },
+  { left: 440, top: 890, size: 9, color: "#fff", d: 1.8 },
 ];
 
 export type SidebarProps = {
@@ -34,7 +34,7 @@ function AuthSidebar({ title, text, card, steps, points, footer, desktop }: Side
   return (
     <aside
       className={`relative flex shrink-0 flex-col overflow-hidden rounded-[28px] bg-gradient-to-b from-[#0e0e16] to-[#262638] text-white ${
-        desktop ? "h-full w-[480px] gap-6 p-11" : "gap-4 p-6 sm:p-8"
+        desktop ? "h-full w-[580px] gap-6 px-12 py-11" : "gap-4 p-6 sm:p-8"
       }`}
     >
       <div className="animate-float-glow pointer-events-none absolute -left-[120px] top-[600px] size-[480px] rounded-full bg-[radial-gradient(circle,rgba(155,135,245,0.4),transparent_65%)] blur-2xl" />
@@ -109,17 +109,19 @@ function AuthSidebar({ title, text, card, steps, points, footer, desktop }: Side
 export function AuthShell({ sidebar, children }: { sidebar: SidebarProps; children: React.ReactNode }) {
   const render = (desktop: boolean) => (
     <div className={desktop ? "flex h-full flex-row gap-4 p-4" : "flex min-h-screen flex-col gap-3 bg-lavender p-3 sm:p-4"}>
-      {!desktop && <AuthSidebar {...sidebar} desktop={false} />}
-      <main
-        className={
-          desktop
-            ? "flex min-w-0 flex-1 flex-col gap-8 px-16 py-12"
-            : "flex min-w-0 flex-1 flex-col gap-7 px-2 py-6 sm:px-6"
-        }
-      >
-        {children}
-      </main>
-      {desktop && <AuthSidebar {...sidebar} desktop />}
+      <AuthSidebar {...sidebar} desktop={desktop} />
+      {/* Form sits in a narrower centred column so fields read compact, not stretched. */}
+      <div className="flex min-w-0 flex-1 justify-center">
+        <main
+          className={
+            desktop
+              ? "flex w-full max-w-[600px] flex-col gap-7 py-12"
+              : "flex w-full min-w-0 flex-col gap-6 px-2 py-6 sm:px-6"
+          }
+        >
+          {children}
+        </main>
+      </div>
     </div>
   );
   return (
@@ -177,8 +179,8 @@ export function Progress({ total, current }: { total: number; current: number })
 export function Heading({ title, sub }: { title: string; sub: React.ReactNode }) {
   return (
     <div className="animate-rise flex flex-col gap-2">
-      <h1 className="text-[28px] font-semibold leading-tight text-ink sm:text-[38px] sm:leading-[48px]">{title}</h1>
-      <p className="text-base text-ink/65">{sub}</p>
+      <h1 className="text-[26px] font-semibold leading-tight text-ink sm:text-[32px] sm:leading-[40px]">{title}</h1>
+      <p className="text-[15px] leading-6 text-ink/65">{sub}</p>
     </div>
   );
 }
@@ -186,7 +188,7 @@ export function Heading({ title, sub }: { title: string; sub: React.ReactNode })
 /* ---------- Controls ---------- */
 
 export const fieldBox =
-  "flex h-14 items-center gap-3 rounded-[14px] border bg-white/60 border-white/90 px-[18px] transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/96 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)]";
+  "flex h-12 items-center gap-2.5 rounded-xl border bg-white/60 border-white/90 px-4 transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/96 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)]";
 
 export function Field({
   label,
@@ -204,7 +206,7 @@ export function Field({
 }) {
   const id = input.id ?? input.name;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-[13px] font-medium text-ink/75">
         {label}
       </label>
@@ -214,7 +216,7 @@ export function Field({
           id={id}
           {...input}
           aria-invalid={!!error}
-          className="h-full w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink/40 sm:text-[15px] read-only:text-ink/60"
+          className="h-full w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink/40 sm:text-sm read-only:text-ink/60"
         />
         {trailing}
       </div>
@@ -238,17 +240,17 @@ export function PasswordField({ meter, ...p }: React.ComponentProps<typeof Field
       <Field
         {...p}
         type={show ? "text" : "password"}
-        icon={<AuthIcon.Lock size={18} />}
+        icon={<AuthIcon.Lock size={16} />}
         trailing={
           <button type="button" onClick={() => setShow((s) => !s)} className="shrink-0 text-[#8c89a0] hover:text-violet" aria-label={show ? "Hide password" : "Show password"}>
-            {show ? <AuthIcon.EyeOff size={18} /> : <AuthIcon.Eye size={18} />}
+            {show ? <AuthIcon.EyeOff size={16} /> : <AuthIcon.Eye size={16} />}
           </button>
         }
       />
       {meter !== undefined && meter > 0 && !p.error && (
         <div className="flex items-center gap-3">
           {[1, 2, 3, 4].map((i) => (
-            <span key={i} className="h-1 w-14 rounded-full transition-colors" style={{ background: i <= meter ? colors[meter] : "rgba(23,23,33,0.12)" }} />
+            <span key={i} className="h-1 w-11 rounded-full transition-colors" style={{ background: i <= meter ? colors[meter] : "rgba(23,23,33,0.12)" }} />
           ))}
           <span className="text-xs font-medium" style={{ color: colors[meter] }}>
             {labels[meter]}
@@ -265,11 +267,11 @@ export function PrimaryButton({ children, busy, ...b }: React.ButtonHTMLAttribut
       type="submit"
       {...b}
       disabled={b.disabled || busy}
-      className="flex h-[55px] shrink-0 items-center justify-center gap-2.5 rounded-[14px] bg-violet px-7 text-[15px] font-medium text-white shadow-[0_8px_20px_rgba(113,86,217,0.35)] transition hover:-translate-y-0.5 hover:bg-[#6447d1] disabled:pointer-events-none disabled:opacity-50"
+      className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-violet px-6 text-sm font-medium text-white shadow-[0_6px_16px_rgba(113,86,217,0.32)] transition hover:-translate-y-0.5 hover:bg-[#6447d1] disabled:pointer-events-none disabled:opacity-50"
     >
       {busy ? <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : null}
       {children}
-      {!busy && <Icon.ArrowRight size={18} />}
+      {!busy && <Icon.ArrowRight size={16} />}
     </button>
   );
 }
@@ -279,7 +281,7 @@ export function SecondaryButton({ children, ...b }: React.ButtonHTMLAttributes<H
     <button
       type="button"
       {...b}
-      className="flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/90 bg-white/80 px-5 text-sm font-medium text-ink transition hover:border-violet/40 hover:text-violet"
+      className="flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/90 bg-white/80 px-4 text-[13px] font-medium text-ink transition hover:border-violet/40 hover:text-violet"
     >
       {children}
     </button>
@@ -289,20 +291,20 @@ export function SecondaryButton({ children, ...b }: React.ButtonHTMLAttributes<H
 export function SocialButtons({ onPick, label }: { onPick: (p: "google" | "microsoft") => void; label: string }) {
   return (
     <>
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         {(["google", "microsoft"] as const).map((p) => (
           <button
             key={p}
             type="button"
             onClick={() => onPick(p)}
-            className="flex h-14 items-center justify-center gap-2.5 rounded-[14px] border border-white/90 bg-white/60 px-5 text-[15px] font-medium text-ink transition hover:border-violet/40 hover:bg-white/85"
+            className="flex h-12 items-center justify-center gap-2.5 rounded-xl border border-white/90 bg-white/60 px-4 text-sm font-medium text-ink transition hover:border-violet/40 hover:bg-white/85"
           >
-            <VendorLogo vendor={p} size={20} />
+            <VendorLogo vendor={p} size={18} />
             Continue with {p === "google" ? "Google" : "Microsoft"}
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-4 text-[13px] text-ink/50">
+      <div className="flex items-center gap-4 text-xs text-ink/50">
         <span className="h-px flex-1 bg-ink/12" />
         {label}
         <span className="h-px flex-1 bg-ink/12" />
@@ -329,15 +331,15 @@ export function InfoCard({
   trailing?: React.ReactNode;
   selected?: boolean;
 }) {
-  const cls = `flex w-full items-center gap-3.5 rounded-[20px] border-2 px-[18px] py-4 text-left transition ${
+  const cls = `flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition ${
     selected ? "border-violet bg-white/92 shadow-[0_8px_24px_rgba(113,86,217,0.18)]" : "border-white/90 bg-white/45"
   } ${href || onClick ? "hover:border-violet/40 hover:bg-white/70" : ""}`;
   const body = (
     <>
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet/12 text-violet">{icon}</span>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet/12 text-violet [&_svg]:size-[18px]">{icon}</span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-[15px] font-medium text-ink">{title}</span>
-        <span className="text-[13px] text-ink/60">{text}</span>
+        <span className="text-sm font-medium text-ink">{title}</span>
+        <span className="text-xs leading-[18px] text-ink/60">{text}</span>
       </span>
       {trailing}
     </>
@@ -359,8 +361,8 @@ export function InfoCard({
 
 export function Radio({ on }: { on: boolean }) {
   return (
-    <span className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition ${on ? "border-violet bg-violet" : "border-violet/45"}`}>
-      <span className={`size-2 rounded-full bg-white transition ${on ? "scale-100" : "scale-0"}`} />
+    <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border-2 transition ${on ? "border-violet bg-violet" : "border-violet/45"}`}>
+      <span className={`size-1.5 rounded-full bg-white transition ${on ? "scale-100" : "scale-0"}`} />
     </span>
   );
 }
@@ -490,7 +492,7 @@ export function CodeInput({
   if (groups) groups.reduce((acc, g) => (breaks.add(acc + g), acc + g), 0);
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3" role="group" aria-label={label}>
+    <div className="flex items-center gap-2 sm:gap-2.5" role="group" aria-label={label}>
       {Array.from({ length }, (_, i) => {
         const ch = value[i]?.trim() ?? "";
         return (
@@ -508,7 +510,7 @@ export function CodeInput({
               onChange={(e) => setAt(i, e.target.value.slice(ch ? 1 : 0) || e.target.value)}
               onKeyDown={(e) => onKey(i, e)}
               onFocus={(e) => e.target.select()}
-              className={`h-16 w-full min-w-0 max-w-[118px] rounded-2xl border-2 text-center text-[28px] font-semibold text-ink outline-none transition sm:h-[90px] sm:text-[32px] ${
+              className={`h-14 w-full min-w-0 max-w-[76px] rounded-xl border-2 text-center text-2xl font-semibold text-ink outline-none transition sm:h-16 sm:text-[26px] ${
                 invalid
                   ? "border-[#d64545] bg-white/90"
                   : ch

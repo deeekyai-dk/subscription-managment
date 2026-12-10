@@ -129,7 +129,7 @@ export function CreateAccount({ path }: { path: Path }) {
         />
         <Progress total={total} current={0} />
         <Heading title="Create your account" sub="Use your work email so your teammates can find your company later." />
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <SocialButtons label="or sign up with email" onPick={social} />
           <Field label="Full name" name="name" autoComplete="name" placeholder="Priya Nair" value={name} onChange={(e) => setName(e.target.value)} error={tried ? errs.name : ""} />
           <Field
@@ -140,7 +140,7 @@ export function CreateAccount({ path }: { path: Path }) {
             placeholder="you@company.com"
             value={email}
             onChange={(e) => setEmail(e.target.value.trim())}
-            icon={<AuthIcon.Mail size={18} />}
+            icon={<AuthIcon.Mail size={16} />}
             error={tried ? errs.email : ""}
             hint={
               EMAIL_RE.test(email) && (
@@ -219,7 +219,7 @@ export function VerifyEmail({ path }: { path: Path }) {
         <TopBar eyebrow={`STEP 2 OF ${total}`} right={<BackLink href={`/${path}/account`} />} />
         <Progress total={total} current={1} />
         <Heading title="Check your inbox" sub={`We sent a 6-digit code to ${s.email}. Enter it below to verify your email.`} />
-        <div className="animate-rise flex flex-col gap-6" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
           <CodeInput length={6} value={code} onChange={onCode} label="Verification code" />
           <p className="flex flex-wrap items-center gap-2 text-[13px] text-ink/60">
             Didn’t get it?
@@ -300,7 +300,7 @@ export function CompanyDetails() {
         <TopBar eyebrow="STEP 3 OF 5" right={<BackLink href="/create/verify" />} />
         <Progress total={5} current={2} />
         <Heading title="Tell us about your company" sub="This creates your workspace. Teammates see this name when they join." />
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <Field
             label="Company name"
             name="company"
@@ -308,7 +308,7 @@ export function CompanyDetails() {
             placeholder="Acme Inc"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            icon={<AuthIcon.Building size={18} />}
+            icon={<AuthIcon.Building size={16} />}
             error={tried ? err : ""}
           />
           <Field
@@ -316,7 +316,7 @@ export function CompanyDetails() {
             name="domain"
             value={domain}
             readOnly
-            icon={<AuthIcon.Globe size={18} />}
+            icon={<AuthIcon.Globe size={16} />}
             trailing={
               <Pill tone="green">
                 <Icon.Check size={12} /> Verified
@@ -329,20 +329,20 @@ export function CompanyDetails() {
               </span>
             }
           />
-          <label className="flex cursor-pointer items-center gap-3.5 rounded-[20px] border-2 border-white/90 bg-white/45 px-[18px] py-4 transition hover:bg-white/70">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet/12 text-violet">
-              <Icon.Users size={20} />
+          <label className="flex cursor-pointer items-center gap-3 rounded-2xl border-2 border-white/90 bg-white/45 px-4 py-3 transition hover:bg-white/70">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet/12 text-violet">
+              <Icon.Users size={18} />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="text-[15px] font-medium text-ink">Let anyone with an @{domain} email ask to join</span>
-              <span className="text-[13px] text-ink/60">You approve each request before they can see company data.</span>
+              <span className="text-sm font-medium text-ink">Let anyone with an @{domain} email ask to join</span>
+              <span className="text-xs text-ink/60">You approve each request before they can see company data.</span>
             </span>
             <input type="checkbox" role="switch" checked={autoJoin} onChange={(e) => setAutoJoin(e.target.checked)} className="peer sr-only" />
             <span className="relative h-6 w-11 shrink-0 rounded-full bg-ink/20 transition peer-checked:bg-violet peer-focus-visible:ring-2 peer-focus-visible:ring-violet/40 after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" />
           </label>
           <fieldset className="flex flex-col gap-2.5">
-            <legend className="mb-2.5 text-[13px] font-medium text-ink/75">Industry</legend>
-            <div className="flex flex-wrap gap-2.5">
+            <legend className="mb-1.5 text-[13px] font-medium text-ink/75">Industry</legend>
+            <div className="flex flex-wrap gap-2">
               {INDUSTRIES.map((i) => {
                 const on = industry === i;
                 return (
@@ -351,7 +351,7 @@ export function CompanyDetails() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setIndustry(i)}
-                    className={`flex h-11 items-center gap-1.5 rounded-full px-[18px] text-sm font-medium transition ${
+                    className={`flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium transition ${
                       on ? "bg-violet text-white shadow-[0_6px_16px_rgba(113,86,217,0.3)]" : "border border-white/90 bg-white/55 text-ink hover:border-violet/40"
                     }`}
                   >
@@ -464,14 +464,14 @@ export function InviteTeam() {
         />
         <Progress total={5} current={4} />
         <Heading title="Invite your team" sub={`They get an email invite and join ${s.company} straight away, with no approval needed.`} />
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <div className="flex flex-col gap-2">
             <label htmlFor="invite" className="text-[13px] font-medium text-ink/75">
               Invite by email
             </label>
-            <div className="flex min-h-14 flex-wrap items-center gap-2 rounded-[14px] border-[1.5px] border-violet bg-white/96 py-2 pl-3 pr-2 shadow-[0_0_0_4px_rgba(113,86,217,0.14)]">
+            <div className="flex min-h-12 flex-wrap items-center gap-1.5 rounded-xl border-[1.5px] border-violet bg-white/96 py-1.5 pl-2.5 pr-1.5 shadow-[0_0_0_4px_rgba(113,86,217,0.14)]">
               {list.map((i) => (
-                <span key={i.email} className="flex items-center gap-1.5 rounded-full bg-violet/12 py-1 pl-3 pr-1.5 text-[13px] text-violet">
+                <span key={i.email} className="flex items-center gap-1 rounded-full bg-violet/12 py-0.5 pl-2.5 pr-1 text-xs text-violet">
                   {i.email}
                   <button type="button" aria-label={`Remove ${i.email}`} onClick={() => setList((l) => l.filter((_, k) => k !== list.indexOf(i)))} className="rounded-full p-0.5 hover:bg-violet/15">
                     <AuthIcon.X size={13} />
@@ -493,9 +493,9 @@ export function InviteTeam() {
                   setDraft((d) => d + " " + e.clipboardData.getData("text"));
                 }}
                 placeholder="Add more…"
-                className="h-9 min-w-[140px] flex-1 bg-transparent text-base outline-none placeholder:text-ink/40 sm:text-sm"
+                className="h-8 min-w-[120px] flex-1 bg-transparent text-base outline-none placeholder:text-ink/40 sm:text-[13px]"
               />
-              <button type="button" onClick={add} className="h-10 rounded-[10px] bg-violet px-4 text-sm font-medium text-white transition hover:bg-[#6447d1]">
+              <button type="button" onClick={add} className="h-8 rounded-lg bg-violet px-3.5 text-[13px] font-medium text-white transition hover:bg-[#6447d1]">
                 Add
               </button>
             </div>
@@ -509,21 +509,21 @@ export function InviteTeam() {
           </div>
 
           {list.length > 0 && (
-            <ul className="flex flex-col rounded-[20px] border-2 border-white/90 bg-white/45 px-[18px]">
+            <ul className="flex flex-col rounded-2xl border-2 border-white/90 bg-white/45 px-4">
               {list.map((i, n) => (
-                <li key={i.email} className="flex items-center gap-3 border-b border-ink/8 py-3 last:border-0">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white" style={{ background: AVATAR_BG[n % AVATAR_BG.length] }}>
+                <li key={i.email} className="flex items-center gap-3 border-b border-ink/8 py-2.5 last:border-0">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white" style={{ background: AVATAR_BG[n % AVATAR_BG.length] }}>
                     {initials(i.name ?? nameFromEmail(i.email))}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-ink">{i.name ?? nameFromEmail(i.email)}</span>
+                    <span className="block truncate text-[13px] font-medium text-ink">{i.name ?? nameFromEmail(i.email)}</span>
                     <span className="block truncate text-xs text-ink/55">{i.email}</span>
                   </span>
                   <select
                     aria-label={`Role for ${i.email}`}
                     value={i.role}
                     onChange={(e) => setList((l) => l.map((x, k) => (k === n ? { ...x, role: e.target.value as Invitee["role"] } : x)))}
-                    className="h-9 rounded-lg border border-white/90 bg-white/80 px-2.5 text-[13px] font-medium text-ink outline-none focus:border-violet"
+                    className="h-8 rounded-lg border border-white/90 bg-white/80 px-2 text-xs font-medium text-ink outline-none focus:border-violet"
                   >
                     <option>Employee</option>
                     <option>Finance</option>
@@ -537,19 +537,19 @@ export function InviteTeam() {
             </ul>
           )}
 
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { icon: <AuthIcon.Link size={18} />, title: "Share invite link", text: "Anyone with this link joins as Employee.", value: link, mono: false },
-              { icon: <AuthIcon.Key size={18} />, title: "Company join code", text: "People can enter this after they sign up.", value: code, mono: true },
+              { icon: <AuthIcon.Link size={15} />, title: "Share invite link", text: "Anyone with this link joins as Employee.", value: link, mono: false },
+              { icon: <AuthIcon.Key size={15} />, title: "Company join code", text: "People can enter this after they sign up.", value: code, mono: true },
             ].map((c) => (
-              <div key={c.title} className="flex flex-col gap-3 rounded-[20px] border-2 border-white/90 bg-white/45 p-[18px]">
-                <span className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
-                  <span className="flex size-8 items-center justify-center rounded-lg bg-violet/12 text-violet">{c.icon}</span>
+              <div key={c.title} className="flex flex-col gap-2.5 rounded-2xl border-2 border-white/90 bg-white/45 p-4">
+                <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-violet/12 text-violet">{c.icon}</span>
                   {c.title}
                 </span>
-                <span className="text-[13px] text-ink/60">{c.text}</span>
-                <span className="flex h-11 items-center justify-between gap-2 rounded-xl bg-white/90 pl-3.5 pr-2">
-                  <span className={`truncate text-ink ${c.mono ? "text-base font-semibold tracking-[0.18em]" : "text-[13px]"}`}>{c.value}</span>
+                <span className="text-xs text-ink/60">{c.text}</span>
+                <span className="flex h-10 items-center justify-between gap-2 rounded-xl bg-white/90 pl-3.5 pr-2">
+                  <span className={`truncate text-ink ${c.mono ? "text-sm font-semibold tracking-[0.18em]" : "text-xs"}`}>{c.value}</span>
                   <button type="button" onClick={() => copy(c.value)} className="flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-violet hover:bg-violet/10">
                     {copied === c.value ? <Icon.Check size={14} /> : <AuthIcon.Copy size={14} />}
                     {copied === c.value ? "Copied" : "Copy"}

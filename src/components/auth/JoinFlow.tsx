@@ -33,11 +33,11 @@ const C = DEMO_COMPANY;
 
 function CompanyRow({ trailing, sub }: { trailing?: React.ReactNode; sub?: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-4 rounded-[20px] border-2 border-violet bg-white/92 px-5 py-4 shadow-[0_8px_24px_rgba(113,86,217,0.18)]">
-      <CompanyMark size={48} />
+    <div className="flex items-center gap-3.5 rounded-2xl border-2 border-violet bg-white/92 px-4 py-3 shadow-[0_8px_24px_rgba(113,86,217,0.18)]">
+      <CompanyMark size={40} />
       <div className="min-w-0 flex-1">
-        <p className="text-lg font-semibold text-ink">{C.name}</p>
-        <p className="text-[13px] text-ink/55">
+        <p className="text-base font-semibold text-ink">{C.name}</p>
+        <p className="text-xs text-ink/55">
           {C.domain} · {C.members} members
         </p>
         {sub}
@@ -90,7 +90,7 @@ export function AcceptInvite() {
           }
         />
         <Heading title={`Join ${C.name} on Subnex`} sub="Priya Nair (IT Admin) invited you. Set up your account to accept." />
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <CompanyRow
             trailing={
               <div className="hidden flex-col items-end gap-2 sm:flex">
@@ -105,22 +105,22 @@ export function AcceptInvite() {
             name="email"
             value={email}
             readOnly
-            icon={<AuthIcon.Mail size={18} />}
+            icon={<AuthIcon.Mail size={16} />}
             trailing={
               <span className="flex shrink-0 items-center gap-1 text-xs text-ink/50">
                 <AuthIcon.Lock size={13} /> From your invite
               </span>
             }
           />
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Full name" name="name" autoComplete="name" placeholder="Arjun Kumar" value={name} onChange={(e) => setName(e.target.value)} error={tried ? errs.name : ""} />
             <PasswordField label="Create password" name="password" autoComplete="new-password" placeholder="At least 8 characters" value={pw} onChange={(e) => setPw(e.target.value)} error={tried ? errs.pw : ""} />
           </div>
         </div>
         <Spacer />
         <Actions>
-          <span className="flex items-center gap-2 text-sm text-ink/70">
-            <Icon.Shield size={16} className="text-[#23804a]" />
+          <span className="flex items-center gap-2 text-[13px] text-ink/70">
+            <Icon.Shield size={15} className="text-[#23804a]" />
             Invited people skip admin approval
           </span>
           <PrimaryButton>Accept &amp; join</PrimaryButton>
@@ -156,17 +156,17 @@ export function CompanyFound() {
         <TopBar eyebrow="STEP 3 OF 4" right={<BackLink href="/join/verify" />} />
         <Progress total={4} current={2} />
         <Heading title="We found your company" sub={`${s.email} matches a company that already uses Subnex.`} />
-        <div className="animate-rise flex flex-col gap-3.5" style={{ animationDelay: "60ms" }} role="radiogroup" aria-label="How do you want to join?">
+        <div className="animate-rise flex flex-col gap-3" style={{ animationDelay: "60ms" }} role="radiogroup" aria-label="How do you want to join?">
           <button type="button" role="radio" aria-checked={pick === "request"} onClick={() => setPick("request")} className="text-left">
             <div
-              className={`flex items-center gap-4 rounded-[20px] border-2 px-5 py-4 transition ${
+              className={`flex items-center gap-3.5 rounded-2xl border-2 px-4 py-3 transition ${
                 pick === "request" ? "border-violet bg-white/92 shadow-[0_8px_24px_rgba(113,86,217,0.18)]" : "border-white/90 bg-white/45 hover:border-violet/40"
               }`}
             >
-              <CompanyMark size={48} />
+              <CompanyMark size={40} />
               <div className="min-w-0 flex-1">
-                <p className="text-lg font-semibold text-ink">{C.name}</p>
-                <p className="text-[13px] text-ink/55">
+                <p className="text-base font-semibold text-ink">{C.name}</p>
+                <p className="text-xs text-ink/55">
                   {C.domain} · {C.members} members
                 </p>
                 <p className="mt-1.5 flex items-center gap-2 text-xs text-ink/60">
@@ -179,7 +179,7 @@ export function CompanyFound() {
           {options.map((o) => (
             <InfoCard key={o.id} icon={o.icon} title={o.title} text={o.text} selected={pick === o.id} onClick={() => setPick(o.id)} trailing={<Radio on={pick === o.id} />} />
           ))}
-          <p className="flex items-center gap-2.5 rounded-xl bg-violet/8 px-4 py-3 text-[13px] text-ink/70">
+          <p className="flex items-center gap-2 rounded-xl bg-violet/8 px-3.5 py-2.5 text-xs text-ink/70">
             <Icon.Shield size={16} className="text-violet" />
             An admin approves new members before they can see any company data.
           </p>
@@ -252,19 +252,19 @@ export function Waiting() {
           title={approved ? "You’re approved" : "Waiting for admin approval"}
           sub={approved ? `Priya Nair let you into ${C.name}. Pick your role to finish.` : `We’ve asked ${C.name}’s admins to let you in. This usually takes less than a day.`}
         />
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
-          <ol className="flex flex-col rounded-[20px] border-2 border-white/90 bg-white/45 px-[18px]" aria-live="polite">
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
+          <ol className="flex flex-col rounded-2xl border-2 border-white/90 bg-white/45 px-4" aria-live="polite">
             {rows.map((r, i) => (
-              <li key={r.title} className="flex items-center gap-3.5 border-b border-ink/8 py-3.5 last:border-0">
+              <li key={r.title} className="flex items-center gap-3 border-b border-ink/8 py-3 last:border-0">
                 <span
-                  className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm ${
+                  className={`flex size-7 shrink-0 items-center justify-center rounded-full text-sm ${
                     r.state === "done" ? "bg-[#2f9e57]/15 text-[#23804a]" : r.state === "pending" ? "bg-violet/15 text-violet" : r.state === "next" ? "bg-violet text-white" : "border-[1.5px] border-ink/25 text-ink/50"
                   }`}
                 >
                   {r.state === "done" ? <Icon.Check size={15} /> : r.state === "pending" ? <AuthIcon.Clock size={16} /> : i + 1}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={`block text-sm font-medium ${r.state === "locked" ? "text-ink/55" : "text-ink"}`}>{r.title}</span>
+                  <span className={`block text-[13px] font-medium ${r.state === "locked" ? "text-ink/55" : "text-ink"}`}>{r.title}</span>
                   <span className="block truncate text-xs text-ink/55">{r.sub}</span>
                 </span>
                 {r.state === "done" && <Pill tone="green">Done</Pill>}
@@ -330,7 +330,7 @@ export function JoinCode() {
         <TopBar eyebrow="STEP 3 OF 4" right={<BackLink href="/join/company" />} />
         <Progress total={4} current={2} />
         <Heading title="Enter your company code" sub="Ask your IT admin for it. Admins find it in Settings under Team." />
-        <div className="animate-rise flex flex-col gap-5" style={{ animationDelay: "60ms" }}>
+        <div className="animate-rise flex flex-col gap-4" style={{ animationDelay: "60ms" }}>
           <CodeInput length={8} groups={[4]} numeric={false} value={code} onChange={setCode} label="Company code" invalid={complete && !matches} />
           {matches ? (
             <CompanyRow
@@ -367,7 +367,7 @@ export function JoinCode() {
 /* ---------- Your role ---------- */
 
 const MEMBER_ROLES: { id: string; title: string; text: string; icon: React.ReactNode; maps: RoleId; note?: string }[] = [
-  { id: "employee", title: "Employee", text: "See your tools and request access", icon: <Icon.Users size={20} />, maps: "employee" },
+  { id: "employee", title: "Employee", text: "See your tools and request access", icon: <Icon.Users size={18} />, maps: "employee" },
   { id: "lead", title: "Team lead / Manager", text: "Approve requests and see your team’s tools", icon: <Icon.Briefcase size={20} />, maps: "ops" },
   { id: "finance", title: "Finance / Accounts", text: "Track spend, invoices and payments", icon: <Icon.Cash size={20} />, maps: "finance" },
   { id: "admin", title: "IT / Admin", text: "Manage tools, licences and people", icon: <Icon.Shield size={20} />, maps: "admin", note: "Needs admin approval" },
@@ -416,7 +416,7 @@ export function YourRole() {
         />
         <Progress total={4} current={3} />
         <Heading title={`What’s your role at ${short}?`} sub={`This sets what you see first${s.name ? `, ${s.name.split(" ")[0]}` : ""}. Your admin can change it later.`} />
-        <div className="animate-rise flex flex-col gap-3.5" style={{ animationDelay: "60ms" }} role="radiogroup" aria-label="Your role">
+        <div className="animate-rise flex flex-col gap-3" style={{ animationDelay: "60ms" }} role="radiogroup" aria-label="Your role">
           {MEMBER_ROLES.map((m) => (
             <InfoCard
               key={m.id}
