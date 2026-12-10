@@ -236,6 +236,74 @@ export const Icon = {
   ),
 };
 
+/** Icons used by the sign-up and join screens. */
+export const AuthIcon = {
+  Mail: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m4 7 8 6 8-6" />
+    </Base>
+  ),
+  Lock: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+    </Base>
+  ),
+  Eye: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </Base>
+  ),
+  EyeOff: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.6 3.4M6.6 6.6C3.9 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.9 0 3.5-.6 4.9-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+    </Base>
+  ),
+  Link: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" />
+      <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" />
+    </Base>
+  ),
+  Key: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="8" cy="15" r="4" />
+      <path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2" />
+    </Base>
+  ),
+  Building: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3" />
+    </Base>
+  ),
+  Clock: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </Base>
+  ),
+  Copy: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="8" y="8" width="12" height="12" rx="2.5" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </Base>
+  ),
+  Globe: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+    </Base>
+  ),
+  X: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </Base>
+  ),
+};
+
 /** Four-point sparkle used on the onboarding sidebar. */
 export function Sparkle({ size = 10, color = "#fff" }: { size?: number; color?: string }) {
   return (

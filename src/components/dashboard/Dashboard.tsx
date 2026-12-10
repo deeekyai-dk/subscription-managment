@@ -7,6 +7,8 @@ import { Icon } from "@/components/icons";
 import { VendorLogo } from "@/components/logos";
 import { ACTIVITY, KPIS, QUICK_ACTIONS, RENEWALS, STATUS, TOP_SPEND } from "@/lib/mock";
 import { GOALS, ROLES, loadAnswers, type OnboardingAnswers } from "@/lib/onboarding";
+import { DEFAULT_SESSION, initials, loadSession, signOut, type AuthSession } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 import { SpendTrend } from "./SpendTrend";
 
 const NAV = [
@@ -35,10 +37,14 @@ export function Dashboard() {
   const [hello, setHello] = useState("Good afternoon");
   const [navOpen, setNavOpen] = useState(false);
   const [active, setActive] = useState("Home");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [session, setSession] = useState<AuthSession>(DEFAULT_SESSION);
+  const router = useRouter();
 
   useEffect(() => {
     // Read client-only values after mount to keep server and client HTML identical.
     setAnswers(loadAnswers());
+    setSession(loadSession());
     setHello(greeting(new Date().getHours()));
   }, []);
 
@@ -59,7 +65,7 @@ export function Dashboard() {
           <Icon.Menu />
         </button>
       )}
-      <Link href="/" className="w-[190px] shrink-0 text-[26px] font-bold tracking-[0.12em] text-ink">
+      <Link href="/dashboard" className="w-[190px] shrink-0 text-[26px] font-bold tracking-[0.12em] text-ink">
         SUBNEX
       </Link>
       <label className={`h-10 max-w-[575px] flex-1 items-center gap-3 rounded-xl border border-white/60 bg-white/35 px-3 ${desktop ? "flex" : "hidden md:flex"}`}>
@@ -74,12 +80,34 @@ export function Dashboard() {
           <Icon.Bell size={24} />
           <span className="absolute right-0 top-0 size-2 rounded-full bg-violet" />
         </button>
-        <button type="button" className="flex items-center gap-2" aria-label="Account">
-          <span className="flex size-10 items-center justify-center rounded-full bg-violet text-sm font-semibold text-white ring-2 ring-white/70">
-            AD
-          </span>
-          <Icon.ChevronDown size={18} />
-        </button>
+        <div className="relative">
+          <button type="button" onClick={() => setMenuOpen((o) => !o)} className="flex items-center gap-2" aria-label="Account" aria-expanded={menuOpen}>
+            <span className="flex size-10 items-center justify-center rounded-full bg-violet text-sm font-semibold text-white ring-2 ring-white/70">
+              {initials(session.name)}
+            </span>
+            <Icon.ChevronDown size={18} />
+          </button>
+          {menuOpen && (
+            <div className="absolute right-0 top-12 z-40 w-60 rounded-2xl border border-white/80 bg-white/95 p-2 shadow-[0_16px_40px_rgba(23,23,33,0.18)] backdrop-blur">
+              <div className="px-3 py-2">
+                <p className="truncate text-sm font-semibold text-ink">{session.name}</p>
+                <p className="truncate text-xs text-ink/55">
+                  {session.email} · {session.company}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  signOut();
+                  router.push("/");
+                }}
+                className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-ink transition hover:bg-violet/10 hover:text-violet"
+              >
+                Sign out
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

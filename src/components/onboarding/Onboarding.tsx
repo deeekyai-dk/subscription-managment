@@ -44,7 +44,8 @@ function rows(count: number, cols: number): React.CSSProperties {
   return { gridTemplateRows: `repeat(${n}, minmax(0, 1fr))`, maxHeight: n * maxCard + (n - 1) * 16 };
 }
 
-export function Onboarding() {
+/** `next` is where "Finish setup" goes: the dashboard, or the invite step when creating a company. */
+export function Onboarding({ next: nextHref = "/dashboard" }: { next?: string } = {}) {
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<OnboardingAnswers>(DEFAULT_ANSWERS);
@@ -53,7 +54,7 @@ export function Onboarding() {
   function next() {
     if (last) {
       saveAnswers(answers);
-      router.push("/dashboard");
+      router.push(nextHref);
       return;
     }
     setStep((s) => s + 1);
