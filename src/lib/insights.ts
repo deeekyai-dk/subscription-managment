@@ -81,3 +81,33 @@ export function leakage(data: Pick<CompanyData, "subscriptions" | "assignments">
   const unusedTotal = unused.reduce((a, s) => a + monthlyCost(s), 0);
   return { overlaps, idle, unused, overlapTotal, idleTotal, unusedTotal, total: overlapTotal + idleTotal + unusedTotal };
 }
+
+export type Advice =
+  | { kind: "renew"; text: string }
+  | { kind: "downgrade"; text: string; seats: number; saving: number }
+  | { kind: "cancel"; text: string; saving: number };
+
+/**
+ * What to do before a subscription renews, from the last 30 days of use:
+ * cancel if nobody uses it or another paid tool does the same job,
+ * trim seats if 20%+ sit idle, otherwise renew as is. Savings are per billing period.
+ */
+export function renewalAdvice(s: Subscription, data: Pick<CompanyData, "subscriptions" | "assignments">): Advice {
+  const used = seatsUsed(s.id, data.assignments);
+  const active = used - idleAssignments(s.id, data.assignments).length;
+  const perSeat = s.cost / Math.max(1, s.seats_total);
+  if (s.seats_total > 0 && active === 0) return { kind: "cancel", text: "Cancel. Nobody used it in 30 days", saving: s.cost };
+  const isSuite = ["microsoft", "google"].includes(vendorKey(s.vendor, s.name) ?? "");
+  if (!isSuite) {
+    const o = findOverlaps(data.subscriptions).find((x) => x.subs.some((y) => y.id === s.id));
+    const other = o?.subs.find((y) => y.id !== s.id && ["microsoft", "google"].includes(vendorKey(y.vendor, y.name) ?? ""));
+    if (other) return { kind: "cancel", text: `Cancel. ${other.name.split(" ")[0]} covers this`, saving: s.cost };
+  }
+  // Keep a little headroom: active users plus 10%, at least one seat.
+  const need = Math.max(1, Math.ceil(active * 1.1));
+  if (s.seats_total > 1 && need <= s.seats_total * 0.8) {
+    const saving = (s.seats_total - need) * perSeat;
+    return { kind: "downgrade", text: `Downgrade to ${need} seats and save ${Math.round(saving).toLocaleString("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 })}`, seats: need, saving };
+  }
+  return { kind: "renew", text: "Renew as is. Usage is healthy" };
+}

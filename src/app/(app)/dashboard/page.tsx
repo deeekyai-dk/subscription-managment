@@ -24,6 +24,7 @@ const ACTIVITY_STYLE: Record<string, { bg: string; icon: keyof typeof Icon }> = 
   remove: { bg: "linear-gradient(135deg,#FF8A8A,#F0566E)", icon: "Minus" },
   fail: { bg: "linear-gradient(135deg,#FDB35A,#F5902A)", icon: "Card" },
   info: { bg: "linear-gradient(135deg,#7CB6FF,#3F83F8)", icon: "Info" },
+  saved: { bg: "linear-gradient(135deg,#4ADE80,#16996A)", icon: "Check" },
 };
 
 export default function DashboardPage() {

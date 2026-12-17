@@ -8,7 +8,7 @@ export type Company = {
   auto_join: boolean;
   join_code: string;
   invite_token: string;
-  setup: { role?: string; teamSize?: string; categories?: string[]; goals?: string[] };
+  setup: { role?: string; teamSize?: string; categories?: string[]; goals?: string[]; reminder_days?: number };
   monthly_budget: number;
   created_at: string;
 };
@@ -66,7 +66,7 @@ export type Invoice = {
   payment_method: string | null;
 };
 
-export type Activity = { id: string; kind: string; title: string; detail: string | null; created_at: string };
+export type Activity = { id: string; kind: string; title: string; detail: string | null; amount: number | null; created_at: string };
 
 export type AccessRequest = {
   id: string;
@@ -116,7 +116,7 @@ export async function loadCompanyData(companyId: string, isAdmin: boolean): Prom
     sb.from("subscriptions").select("*").eq("company_id", companyId).order("name"),
     sb.from("assignments").select("id, subscription_id, employee_id, assigned_at, last_used_at").eq("company_id", companyId),
     sb.from("invoices").select("*").eq("company_id", companyId).order("issued_on", { ascending: false }),
-    sb.from("activity").select("id, kind, title, detail, created_at").eq("company_id", companyId).order("created_at", { ascending: false }).limit(50),
+    sb.from("activity").select("id, kind, title, detail, amount, created_at").eq("company_id", companyId).order("created_at", { ascending: false }).limit(200),
     sb.from("access_requests").select("*").eq("company_id", companyId).order("created_at", { ascending: false }),
     sb.from("members").select("user_id, role, status, requested_role, full_name, email, joined_via, created_at").eq("company_id", companyId),
     isAdmin
@@ -136,7 +136,7 @@ export async function loadCompanyData(companyId: string, isAdmin: boolean): Prom
     subscriptions: num(by(s) as Subscription[], ["cost", "seats_total"]),
     assignments: by(a) as Assignment[],
     invoices: num(by(i) as Invoice[], ["amount"]),
-    activity: by(act) as Activity[],
+    activity: (by(act) as Activity[]).map((a) => ({ ...a, amount: a.amount == null ? null : Number(a.amount) })),
     requests: by(req) as AccessRequest[],
     members: by(mem) as Member[],
     invites: by(inv as { data: Invite[] | null; error: null }) as Invite[],

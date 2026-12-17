@@ -8,6 +8,7 @@ import { Avatar, SLogo } from "@/components/brand";
 import { VendorMark } from "@/components/app/VendorMark";
 import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
+import { daysUntil } from "@/lib/data";
 
 export const NAV = [
   { href: "/dashboard", label: "Home", icon: "Home" },
@@ -174,14 +175,20 @@ function Notifications() {
   useOutside(ref, () => setOpen(false));
   const items = [
     ...(isAdmin
-      ? data.members.filter((m) => m.status === "pending").map((m) => ({ k: "m" + m.user_id, t: `${m.full_name ?? m.email} asked to join`, href: "/employees?tab=requests" }))
+      ? data.members.filter((m) => m.status === "pending").map((m) => ({ k: "m" + m.user_id, t: `${m.full_name ?? m.email} asked to join`, href: "/employees" }))
       : []),
-    ...data.requests.filter((r) => r.status === "pending").map((r) => ({ k: "r" + r.id, t: `Access request: ${r.tool_name ?? "an app"}`, href: "/employees?tab=requests" })),
+    ...data.requests.filter((r) => r.status === "pending").map((r) => ({ k: "r" + r.id, t: `Access request: ${r.tool_name ?? "an app"}`, href: "/employees" })),
     ...data.invoices.filter((i) => i.status === "failed").map((i) => ({
       k: "i" + i.id,
       t: `Payment failed: ${data.subscriptions.find((s) => s.id === i.subscription_id)?.name ?? i.number}`,
       href: "/invoices",
     })),
+    ...data.subscriptions
+      .filter((s) => s.status !== "cancelled" && s.renewal_date)
+      .map((s) => ({ s, d: daysUntil(s.renewal_date)! }))
+      .filter(({ d }) => d >= 0 && d <= (data.company.setup.reminder_days ?? 14))
+      .sort((a, b) => a.d - b.d)
+      .map(({ s, d }) => ({ k: "s" + s.id, t: `${s.name} renews ${d === 0 ? "today" : d === 1 ? "tomorrow" : `in ${d} days`}`, href: "/renewals" })),
   ];
   return (
     <div className="relative" ref={ref}>
