@@ -36,6 +36,13 @@ begin
     (p_company, 'HDFC Visa •• 1190', 'card', 'visa', '1190', cname, 8, extract(year from now())::int + 2, true),
     (p_company, 'Corporate Amex •• 4821', 'card', 'amex', '4821', cname, 3, extract(year from now())::int + 1, false),
     (p_company, 'ICICI Mastercard •• 7731', 'card', 'mastercard', '7731', cname, 11, extract(year from now())::int + 3, false);
+  insert into public.reports (company_id, name, template, format, owner_name, last_run_at, schedule, recipients, enabled) values
+    (p_company, 'Q3 spend review', 'spend', 'pdf', 'Adil Rahman', now() - interval '5 days', null, null, false),
+    (p_company, 'Unused seats by team', 'usage', 'csv', 'Riya Menon', now() - interval '7 days', null, null, false),
+    (p_company, 'Renewals next quarter', 'renewals', 'csv', 'Sara Thomas', now() - interval '23 days', null, null, false),
+    (p_company, 'Monthly spend summary', 'spend', 'pdf', 'Adil Rahman', now() - interval '16 days', 'monthly', 'Finance team', true),
+    (p_company, 'Weekly renewals digest', 'renewals', 'csv', 'Adil Rahman', now() - interval '3 days', 'weekly', 'Adil, Sara', true),
+    (p_company, 'Idle seats alert', 'leakage', 'csv', 'Riya Menon', null, 'weekly', 'Team leads', false);
 end;
 $$;
 revoke execute on function public.load_sample_data(uuid) from public, anon;
@@ -46,6 +53,7 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin(p_company) then raise exception 'Only admins can clear data'; end if;
   delete from public.payment_methods where company_id = p_company;
+  delete from public.reports where company_id = p_company;
   delete from public.access_requests where company_id = p_company;
   delete from public.assignments where company_id = p_company;
   delete from public.invoices where company_id = p_company;
@@ -56,3 +64,24 @@ end;
 $$;
 revoke execute on function public.clear_company_data(uuid) from public, anon;
 grant execute on function public.clear_company_data(uuid) to authenticated;
+
+-- Saved and scheduled reports.
+create table public.reports (
+  id uuid primary key default gen_random_uuid(),
+  company_id uuid not null references public.companies(id) on delete cascade,
+  name text not null,
+  template text not null check (template in ('spend', 'usage', 'renewals', 'leakage', 'employees', 'invoices')),
+  format text not null default 'csv' check (format in ('csv', 'pdf')),
+  owner_name text,
+  last_run_at timestamptz,
+  schedule text check (schedule in ('daily', 'weekly', 'monthly')),
+  recipients text,
+  enabled boolean not null default false,
+  created_by uuid references auth.users(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+create index reports_company_idx on public.reports (company_id);
+alter table public.reports enable row level security;
+create policy "members read reports" on public.reports for select using (public.is_member(company_id));
+create policy "members manage reports" on public.reports for all
+  using (public.is_member(company_id)) with check (public.is_member(company_id));
