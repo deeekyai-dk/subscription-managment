@@ -92,6 +92,19 @@ export type Member = {
 
 export type Invite = { id: string; email: string; full_name: string | null; role: string; token: string; accepted_at: string | null; expires_at: string; created_at: string };
 
+export type PaymentMethod = {
+  id: string;
+  label: string;
+  kind: "card" | "upi" | "bank";
+  brand: string | null;
+  last4: string | null;
+  holder: string | null;
+  exp_month: number | null;
+  exp_year: number | null;
+  is_default: boolean;
+  created_at: string;
+};
+
 export type CompanyData = {
   company: Company;
   employees: Employee[];
@@ -102,6 +115,7 @@ export type CompanyData = {
   requests: AccessRequest[];
   members: Member[];
   invites: Invite[];
+  methods: PaymentMethod[];
 };
 
 export async function loadCompanyData(companyId: string, isAdmin: boolean): Promise<CompanyData> {
@@ -110,7 +124,7 @@ export async function loadCompanyData(companyId: string, isAdmin: boolean): Prom
     if (r.error) throw new Error(r.error.message);
     return r.data ?? [];
   };
-  const [c, e, s, a, i, act, req, mem, inv] = await Promise.all([
+  const [c, e, s, a, i, act, req, mem, inv, pm] = await Promise.all([
     sb.from("companies").select("*").eq("id", companyId).single(),
     sb.from("employees").select("*").eq("company_id", companyId).order("full_name"),
     sb.from("subscriptions").select("*").eq("company_id", companyId).order("name"),
@@ -122,6 +136,7 @@ export async function loadCompanyData(companyId: string, isAdmin: boolean): Prom
     isAdmin
       ? sb.from("invites").select("id, email, full_name, role, token, accepted_at, expires_at, created_at").eq("company_id", companyId).order("created_at", { ascending: false })
       : Promise.resolve({ data: [], error: null }),
+    sb.from("payment_methods").select("*").eq("company_id", companyId).order("created_at"),
   ]);
   if (c.error) throw new Error(c.error.message);
   const num = <T extends Record<string, unknown>>(rows: T[], keys: (keyof T)[]) =>
@@ -140,6 +155,8 @@ export async function loadCompanyData(companyId: string, isAdmin: boolean): Prom
     requests: by(req) as AccessRequest[],
     members: by(mem) as Member[],
     invites: by(inv as { data: Invite[] | null; error: null }) as Invite[],
+    // Older databases may not have this table yet; the app still works without it.
+    methods: pm.error ? [] : ((pm.data ?? []) as PaymentMethod[]),
   };
 }
 
