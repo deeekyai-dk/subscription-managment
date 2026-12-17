@@ -8,7 +8,7 @@ export type Company = {
   auto_join: boolean;
   join_code: string;
   invite_token: string;
-  setup: { role?: string; teamSize?: string; categories?: string[]; goals?: string[] };
+  setup: { role?: string; teamSize?: string; categories?: string[]; goals?: string[]; reminder_days?: number };
   monthly_budget: number;
   created_at: string;
 };
