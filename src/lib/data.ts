@@ -74,7 +74,8 @@ export type AccessRequest = {
   subscription_id: string | null;
   tool_name: string | null;
   reason: string | null;
-  status: "pending" | "approved" | "rejected";
+  status: "pending" | "approved" | "rejected" | "done";
+  decided_at?: string | null;
   created_at: string;
 };
 

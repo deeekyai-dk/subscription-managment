@@ -9,6 +9,7 @@ import { SubscriptionForm } from "@/components/app/SubscriptionForm";
 import { SubscriptionDetail, stateLabel, stateTone } from "@/components/app/SubscriptionDetail";
 import { CsvImport } from "@/components/app/CsvImport";
 import { ConfirmReclaim } from "@/components/app/ConfirmReclaim";
+import { FilterChips, Pager } from "@/components/app/Pager";
 import { VendorMark } from "@/components/app/VendorMark";
 import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
@@ -217,23 +218,7 @@ export default function SubscriptionsPage() {
               <SearchBox value={q} onChange={setQ} placeholder="Search apps" />
             </div>
           </div>
-          <div className="flex flex-wrap gap-2" role="tablist">
-            {tabs.map((t) => (
-              <button
-                key={t.id}
-                role="tab"
-                aria-selected={filter === t.id}
-                type="button"
-                onClick={() => setFilter(t.id)}
-                className={`flex items-center gap-1.5 rounded-[10px] border px-3 py-1.5 text-[14px] transition ${
-                  filter === t.id ? "border-ink bg-ink text-white" : "border-white bg-white/70 text-ink hover:bg-white"
-                }`}
-              >
-                {t.label}
-                <span className={`text-[12px] font-semibold ${filter === t.id ? "text-lime" : "text-muted"}`}>{t.count}</span>
-              </button>
-            ))}
-          </div>
+          <FilterChips value={filter} onChange={setFilter} items={tabs} />
           {shown.length === 0 ? (
             <EmptyState
               icon={<Icon.Ticket size={22} />}
@@ -299,26 +284,7 @@ export default function SubscriptionsPage() {
               <span className="text-[13px] text-muted">
                 Showing {shown.length} of {rows.length} {rows.length === 1 ? "subscription" : "subscriptions"}
               </span>
-              {pages > 1 && (
-                <span className="flex gap-1.5">
-                  <PageBtn disabled={page === 1} onClick={() => setPage(page - 1)} label="Previous page">
-                    ‹
-                  </PageBtn>
-                  {Array.from({ length: pages }, (_, i) => i + 1)
-                    .filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1)
-                    .map((n, i, arr) => (
-                      <span key={n} className="flex gap-1.5">
-                        {i > 0 && n - arr[i - 1] > 1 && <span className="px-1 text-muted">…</span>}
-                        <PageBtn active={n === page} onClick={() => setPage(n)} label={`Page ${n}`}>
-                          {n}
-                        </PageBtn>
-                      </span>
-                    ))}
-                  <PageBtn disabled={page === pages} onClick={() => setPage(page + 1)} label="Next page">
-                    ›
-                  </PageBtn>
-                </span>
-              )}
+              <Pager page={page} pages={pages} onPage={setPage} />
             </div>
           )}
         </Card>
@@ -422,21 +388,6 @@ export default function SubscriptionsPage() {
       )}
       <Toast message={toast} onDone={() => setToast(null)} />
     </>
-  );
-}
-
-function PageBtn({ children, onClick, active, disabled, label }: { children: React.ReactNode; onClick: () => void; active?: boolean; disabled?: boolean; label: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      aria-current={active ? "page" : undefined}
-      disabled={disabled}
-      onClick={onClick}
-      className={`flex size-8 items-center justify-center rounded-[8px] text-[13px] font-medium transition disabled:opacity-40 ${active ? "bg-ink text-white" : "bg-white/80 text-ink hover:bg-white"}`}
-    >
-      {children}
-    </button>
   );
 }
 
