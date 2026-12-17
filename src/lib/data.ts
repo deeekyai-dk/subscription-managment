@@ -249,23 +249,25 @@ export function lastMonths(n: number) {
   return out;
 }
 
-/** Spend per month from invoices, falling back to subscription run-rate when there are none. */
+/**
+ * Spend per month. Monthly subscriptions use their invoices when there are any;
+ * yearly ones are spread evenly (cost / 12) so a yearly bill doesn't spike one month.
+ */
 export function spendByMonth(data: Pick<CompanyData, "invoices" | "subscriptions">, n = 6) {
   const months = lastMonths(n);
-  if (data.invoices.length) {
-    return months.map((m) => ({
-      ...m,
-      value: data.invoices.filter((i) => i.issued_on.startsWith(m.key) && i.status !== "failed").reduce((a, i) => a + i.amount, 0),
-    }));
-  }
+  const invoicedSubs = new Set(data.invoices.map((i) => i.subscription_id));
   return months.map((m) => {
     const end = new Date(m.date.getFullYear(), m.date.getMonth() + 1, 0);
-    return {
-      ...m,
-      value: data.subscriptions
-        .filter((s) => s.status !== "cancelled" && new Date(s.created_at) <= end)
-        .reduce((a, s) => a + monthlyCost(s), 0),
-    };
+    let value = 0;
+    for (const s of data.subscriptions) {
+      if (s.status === "cancelled" || new Date(s.created_at) > end) continue;
+      if (s.billing_cycle === "monthly" && invoicedSubs.has(s.id)) {
+        value += data.invoices
+          .filter((i) => i.subscription_id === s.id && i.issued_on.startsWith(m.key) && i.status !== "failed")
+          .reduce((a, i) => a + i.amount, 0);
+      } else value += monthlyCost(s);
+    }
+    return { ...m, value };
   });
 }
 

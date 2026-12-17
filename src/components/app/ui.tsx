@@ -189,10 +189,10 @@ export function KpiCard({
         <span className={`flex size-9 shrink-0 items-center justify-center rounded-[10px] ${hero ? "bg-white/92 text-violet" : ""}`} style={hero ? undefined : { background: iconBg }}>
           {icon}
         </span>
-        <span className={`truncate text-[14px] font-semibold leading-5 ${hero ? "text-white" : "text-ink"}`}>{label}</span>
+        <span className={`text-[14px] font-semibold leading-5 ${hero ? "text-white" : "text-ink"}`}>{label}</span>
       </div>
       <div className="relative flex items-end justify-between gap-2">
-        <span className={`truncate text-[26px] font-bold leading-9 xl:text-[28px] ${hero ? "text-white" : "text-ink"}`}>{value}</span>
+        <span className={`truncate font-bold leading-9 ${String(value).length > 8 ? "text-[22px] xl:text-[24px]" : "text-[26px] xl:text-[28px]"} ${hero ? "text-white" : "text-ink"}`}>{value}</span>
         {spark && <Sparkline values={spark} color={hero ? "#fff" : sparkColor} />}
       </div>
       <div className="relative flex items-center gap-2">

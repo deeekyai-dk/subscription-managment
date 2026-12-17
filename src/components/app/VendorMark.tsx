@@ -1,11 +1,17 @@
 /* App logos: real images for the brands the Figma uses, brand-colour letter tiles for the rest. */
 
-const IMAGES: Record<string, string> = {
-  microsoft: "/logos/microsoft.png",
-  adobe: "/logos/adobe.jpg",
-  google: "/logos/google.png",
-  slack: "/logos/slack.png",
-  figma: "/logos/figma.png",
+import { VendorLogo, type Vendor } from "@/components/logos";
+
+/** Brands drawn as real marks (inline SVG in logos.tsx). */
+const IMAGES: Record<string, Vendor> = {
+  microsoft: "microsoft",
+  adobe: "adobe",
+  google: "google",
+  slack: "slack",
+  figma: "figma",
+  notion: "notion",
+  zoom: "zoom",
+  github: "github",
 };
 
 const COLORS: Record<string, [string, string]> = {
@@ -55,8 +61,7 @@ export function VendorMark({ vendor, name, size = 28 }: { vendor?: string | null
   if (key && IMAGES[key]) {
     return (
       <span className="flex shrink-0 items-center justify-center overflow-hidden rounded-[8px] bg-white" style={{ width: size, height: size }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMAGES[key]} alt="" width={size * 0.72} height={size * 0.72} className="object-contain" style={{ width: size * 0.72, height: size * 0.72 }} />
+        <VendorLogo vendor={IMAGES[key]} size={Math.round(size * 0.72)} />
       </span>
     );
   }

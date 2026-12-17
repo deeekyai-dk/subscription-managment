@@ -3,6 +3,7 @@
 import { AppShell } from "@/components/app/AppShell";
 import { WorkspaceProvider } from "@/components/app/Workspace";
 import { SLogo } from "@/components/brand";
+import { Suspense } from "react";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,7 +15,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       }
     >
-      <AppShell>{children}</AppShell>
+      <AppShell>
+        <Suspense fallback={null}>{children}</Suspense>
+      </AppShell>
     </WorkspaceProvider>
   );
 }

@@ -298,7 +298,7 @@ export default function DashboardPage() {
                 }`}
               >
                 <span className={`flex size-6 items-center justify-center rounded-[7px] ${q.primary ? "bg-white/20" : "bg-violet/10 text-violet"}`}>{q.icon}</span>
-                <span className="flex-1">{q.label}</span>
+                <span className="flex-1 truncate whitespace-nowrap">{q.label}</span>
                 <Icon.ChevronRight size={16} />
               </Link>
             ))}
