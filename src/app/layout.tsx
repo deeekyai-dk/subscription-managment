@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Track every software subscription, licence and renewal across your company.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>

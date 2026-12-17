@@ -234,6 +234,135 @@ export const Icon = {
       <path d="M4 7h16M4 12h16M4 17h16" />
     </Base>
   ),
+  Mail: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+    </Base>
+  ),
+  Lock: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    </Base>
+  ),
+  Eye: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </Base>
+  ),
+  EyeOff: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M3 3l18 18M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.8M6.4 6.9A16.6 16.6 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9.2 9.2 0 0 0 4.3-1.1" />
+      <path d="M9.9 9.9a2.8 2.8 0 0 0 4 4" />
+    </Base>
+  ),
+  Link: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7l-1.1 1.1" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.1-1.1" />
+    </Base>
+  ),
+  Key: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="8" cy="15" r="4" />
+      <path d="m10.8 12.2 8.2-8.2M16 7l2.5 2.5M14 9l2 2" />
+    </Base>
+  ),
+  Building: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="5" y="3" width="14" height="18" rx="1.5" />
+      <path d="M9 7h1.5M13.5 7H15M9 11h1.5M13.5 11H15M9 15h1.5M13.5 15H15M10.5 21v-3h3v3" />
+    </Base>
+  ),
+  Globe: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+    </Base>
+  ),
+  Clock: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </Base>
+  ),
+  X: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </Base>
+  ),
+  Copy: (p: IconProps) => (
+    <Base {...p}>
+      <rect x="8.5" y="8.5" width="12" height="12" rx="2" />
+      <path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3" />
+    </Base>
+  ),
+  Bolt: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12l1-8Z" />
+    </Base>
+  ),
+  Activity: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M3 12h4l2.5-6 5 12 2.5-6h4" />
+    </Base>
+  ),
+  Upload: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+    </Base>
+  ),
+  Download: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+    </Base>
+  ),
+  Trash: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5" />
+    </Base>
+  ),
+  Edit: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+      <path d="m13.5 6.5 4 4" />
+    </Base>
+  ),
+  LogOut: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M9.5 20.5h-4a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h4M16 16.5 20.5 12 16 7.5M20.5 12h-11" />
+    </Base>
+  ),
+  Box: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M12 2.8 20 7v10l-8 4.2L4 17V7l8-4.2Z" />
+      <path d="M4 7l8 4.2L20 7M12 11.2V21" />
+    </Base>
+  ),
+  Info: (p: IconProps) => (
+    <Base {...p}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5.5M12 7.5h.01" />
+    </Base>
+  ),
+  Filter: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M4 5h16l-6.2 7.5V19l-3.6-1.8v-4.7L4 5Z" />
+    </Base>
+  ),
+  Sparkles: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M12 3c.7 4.2 2.8 6.3 7 7-4.2.7-6.3 2.8-7 7-.7-4.2-2.8-6.3-7-7 4.2-.7 6.3-2.8 7-7ZM19 16c.3 1.6 1 2.3 2.5 2.5-1.6.3-2.2 1-2.5 2.5-.3-1.6-1-2.2-2.5-2.5 1.6-.3 2.2-1 2.5-2.5Z" />
+    </Base>
+  ),
+  Tag: (p: IconProps) => (
+    <Base {...p}>
+      <path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9-8-8Z" />
+      <circle cx="8" cy="8" r="1.4" />
+    </Base>
+  ),
 };
 
 /** Four-point sparkle used on the onboarding sidebar. */

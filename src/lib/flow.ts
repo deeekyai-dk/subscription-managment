@@ -1,0 +1,79 @@
+import { supabase } from "@/lib/supabase/client";
+
+export type Flow = "create" | "join" | "invite";
+
+export type Membership = {
+  company_id: string;
+  company_name: string;
+  domain: string | null;
+  role: "owner" | "admin" | "finance" | "manager" | "employee";
+  status: "active" | "pending";
+  requested_role: string | null;
+  member_count: number;
+  setup: Record<string, unknown>;
+  created_at: string;
+};
+
+/** Where to continue after the email is verified, by flow. */
+export function afterVerify(flow: Flow, token?: string | null) {
+  if (flow === "create") return "/onboarding/company";
+  if (flow === "invite" && token) return `/invite/${token}?accept=1`;
+  return "/onboarding/join";
+}
+
+export function callbackUrl(next: string) {
+  return `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+}
+
+export async function signInWith(provider: "google" | "azure", next: string) {
+  const { error } = await supabase().auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: callbackUrl(next), scopes: provider === "azure" ? "email" : undefined },
+  });
+  return error ? friendlyError(error.message) : null;
+}
+
+export async function myMemberships(): Promise<Membership[]> {
+  const { data, error } = await supabase().rpc("my_memberships");
+  if (error) throw error;
+  return (data ?? []) as Membership[];
+}
+
+/** Decides the next page for a signed-in person based on their company memberships. */
+export async function routeForMe(): Promise<string> {
+  const list = await myMemberships();
+  if (list.some((m) => m.status === "active")) return "/dashboard";
+  if (list.some((m) => m.status === "pending")) return "/onboarding/waiting";
+  return "/onboarding/join";
+}
+
+export function emailDomain(email: string) {
+  return email.split("@")[1]?.toLowerCase() ?? "";
+}
+
+const PUBLIC_DOMAINS = new Set([
+  "gmail.com", "googlemail.com", "yahoo.com", "outlook.com", "hotmail.com", "live.com", "icloud.com",
+  "me.com", "proton.me", "protonmail.com", "aol.com", "yandex.com", "zoho.com", "gmx.com", "rediffmail.com",
+]);
+export function isWorkDomain(domain: string) {
+  return Boolean(domain) && !PUBLIC_DOMAINS.has(domain);
+}
+
+export function isEmail(v: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+}
+
+/** Turns Supabase error text into plain sentences. */
+export function friendlyError(msg: string) {
+  const m = msg.toLowerCase();
+  if (m.includes("invalid login credentials")) return "That email and password don't match. Try again or reset your password.";
+  if (m.includes("email not confirmed")) return "Verify your email first. We sent you a code when you signed up.";
+  if (m.includes("user already registered")) return "An account with this email already exists. Sign in instead.";
+  if (m.includes("provider is not enabled") || m.includes("unsupported provider"))
+    return "This sign-in option isn't switched on yet. Use your email and password for now.";
+  if (m.includes("rate limit") || m.includes("too many")) return "Too many emails were sent just now. Wait a minute and try again.";
+  if (m.includes("token has expired") || m.includes("otp_expired") || m.includes("invalid"))
+    return msg.includes("code") || m.includes("token") ? "That code is wrong or has expired. Check the email or send a new code." : msg;
+  if (m.includes("password should be")) return "Use at least 8 characters for your password.";
+  return msg;
+}

@@ -1,0 +1,16 @@
+alter function public.email_domain(text) set search_path = public;
+alter function public.is_public_domain(text) set search_path = public;
+alter function public.new_join_code(text) set search_path = public;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.accept_invite(text) from public, anon;
+revoke execute on function public.approve_member(uuid, uuid, boolean) from public, anon;
+revoke execute on function public.cancel_join_request(uuid) from public, anon;
+revoke execute on function public.create_company(text, text, text, boolean) from public, anon;
+revoke execute on function public.find_company_for_me() from public, anon;
+revoke execute on function public.is_admin(uuid) from public, anon;
+revoke execute on function public.is_member(uuid) from public, anon;
+revoke execute on function public.join_with_code(text) from public, anon;
+revoke execute on function public.lookup_join_code(text) from public, anon;
+revoke execute on function public.my_memberships() from public, anon;
+revoke execute on function public.request_to_join(uuid) from public, anon;
+revoke execute on function public.set_my_role(uuid, public.member_role) from public, anon;
