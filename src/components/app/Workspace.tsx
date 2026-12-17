@@ -16,7 +16,7 @@ type Ctx = {
   isAdmin: boolean;
   canEdit: boolean;
   reload: () => Promise<void>;
-  log: (kind: string, title: string, detail?: string) => Promise<void>;
+  log: (kind: string, title: string, detail?: string, amount?: number) => Promise<void>;
   switchCompany: (id: string) => void;
 };
 
@@ -93,8 +93,8 @@ export function WorkspaceProvider({ children, loading }: { children: ReactNode; 
       const data = await loadCompanyData(state.membership.company_id, isAdmin);
       setState((s) => (s ? { ...s, data } : s));
     },
-    log: async (kind, title, detail) => {
-      await supabase().from("activity").insert({ company_id: state.membership.company_id, kind, title, detail, actor: state.me.id });
+    log: async (kind, title, detail, amount) => {
+      await supabase().from("activity").insert({ company_id: state.membership.company_id, kind, title, detail, actor: state.me.id, amount: amount ?? null });
     },
     switchCompany: (id) => {
       localStorage.setItem(CURRENT_KEY, id);
