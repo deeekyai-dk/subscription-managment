@@ -173,18 +173,19 @@ function Notifications() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useOutside(ref, () => setOpen(false));
+  const on = { renewals: true, failed: true, requests: true, ...data.company.setup.notifications };
   const items = [
-    ...(isAdmin
+    ...(isAdmin && on.requests
       ? data.members.filter((m) => m.status === "pending").map((m) => ({ k: "m" + m.user_id, t: `${m.full_name ?? m.email} asked to join`, href: "/employees" }))
       : []),
-    ...data.requests.filter((r) => r.status === "pending").map((r) => ({ k: "r" + r.id, t: `Access request: ${r.tool_name ?? "an app"}`, href: "/employees" })),
-    ...data.invoices.filter((i) => i.status === "failed").map((i) => ({
+    ...data.requests.filter((r) => on.requests && r.status === "pending").map((r) => ({ k: "r" + r.id, t: `Access request: ${r.tool_name ?? "an app"}`, href: "/employees" })),
+    ...data.invoices.filter((i) => on.failed && i.status === "failed").map((i) => ({
       k: "i" + i.id,
       t: `Payment failed: ${data.subscriptions.find((s) => s.id === i.subscription_id)?.name ?? i.number}`,
       href: "/invoices",
     })),
     ...data.subscriptions
-      .filter((s) => s.status !== "cancelled" && s.renewal_date)
+      .filter((s) => on.renewals && s.status !== "cancelled" && s.renewal_date)
       .map((s) => ({ s, d: daysUntil(s.renewal_date)! }))
       .filter(({ d }) => d >= 0 && d <= (data.company.setup.reminder_days ?? 14))
       .sort((a, b) => a.d - b.d)
