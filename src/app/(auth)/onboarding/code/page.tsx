@@ -76,7 +76,7 @@ export default function JoinCodePage() {
       autoFocus={i === 0}
       autoCapitalize="characters"
       className={`h-[64px] w-full min-w-0 rounded-[14px] border bg-white/95 text-center text-[26px] font-semibold text-ink outline-none transition focus:border-[1.5px] focus:border-violet focus:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] sm:h-[72px] ${
-        chars[i] ? "border-violet/50" : "border-white/90"
+        chars[i] ? "border-violet/50" : "border-[#c8c4c4]/90"
       }`}
     />
   );
@@ -102,7 +102,7 @@ export default function JoinCodePage() {
               company={match}
               note={
                 <>
-                  <Icon.Key size={13} className="text-[#8fbf00]" /> Code {code.slice(0, 4)}-{code.slice(4)} matches
+                  <Icon.Key size={13} className="text-violet" /> Code {code.slice(0, 4)}-{code.slice(4)} matches
                 </>
               }
             />
@@ -135,7 +135,7 @@ export default function JoinCodePage() {
       )}
       {match === null && <Notice>That code doesn’t match any company. Check it with your IT admin.</Notice>}
       <p className="flex items-center gap-2 text-[13px] text-ink/60">
-        <Icon.Shield size={16} className="text-[#16996A]" /> Joining with a code skips the approval step.
+        <Icon.Shield size={16} className="text-violet" /> Joining with a code skips the approval step.
       </p>
     </AuthShell>
   );

@@ -107,7 +107,7 @@ export default function CompanyDetailsPage() {
         hint={
           verified ? (
             <>
-              <Icon.Check size={13} className="text-[#16996A]" /> Matches your work email, so we know it’s your company
+              <Icon.Check size={13} className="text-violet" /> Matches your work email, so we know it’s your company
             </>
           ) : cleanDomain ? (
             <>
@@ -118,7 +118,7 @@ export default function CompanyDetailsPage() {
           )
         }
       />
-      <div className={`flex items-center gap-3.5 rounded-[18px] border border-white/90 bg-white/45 px-[18px] py-4 ${verified ? "" : "opacity-60"}`}>
+      <div className={`flex items-center gap-3.5 rounded-[18px] border border-[#c8c4c4]/90 bg-white/45 px-[18px] py-4 ${verified ? "" : "opacity-60"}`}>
         <IconTile size={40}>
           <Icon.Users size={20} />
         </IconTile>
@@ -151,7 +151,7 @@ export default function CompanyDetailsPage() {
                 aria-checked={on}
                 onClick={() => setIndustry(i)}
                 className={`flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-[13px] font-medium transition ${
-                  on ? "border-violet bg-violet text-white" : "border-white/90 bg-white/55 text-ink hover:bg-white/80"
+                  on ? "border-violet bg-violet text-white" : "border-[#c8c4c4]/90 bg-white/55 text-ink hover:bg-white/80"
                 }`}
               >
                 {on && <Icon.Check size={13} strokeWidth={2.6} />}

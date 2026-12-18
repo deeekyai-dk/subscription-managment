@@ -66,7 +66,7 @@ export default function SignUpPage() {
         <GlassCard label="Why a work email?">
           <p className="text-[14px] leading-6 text-ink/80">Teammates who sign up with the same domain can find your company and ask to join.</p>
           <span className="flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-ink">
-            <Icon.Globe size={14} className="text-[#8fbf00]" /> @{isWorkDomain(domain) ? domain : "acme.com"}
+            <Icon.Globe size={14} className="text-violet" /> @{isWorkDomain(domain) ? domain : "acme.com"}
           </span>
         </GlassCard>
         <StepList steps={ADMIN_STEPS} current={1} />

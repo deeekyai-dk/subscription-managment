@@ -82,7 +82,7 @@ export default function SignInPage() {
             <div className="flex flex-col gap-3 rounded-[18px] bg-white/95 px-4 py-3.5 shadow-[0_10px_24px_rgba(23,23,33,0.18)]">
               {[
                 ["Figma Professional", "in 6 days", "#7156D9", "#fff"],
-                ["Slack Pro", "in 12 days", "#C6FF00", "#171721"],
+                ["Slack Pro", "in 12 days", "#7156D9", "#171721"],
                 ["Notion Plus", "in 19 days", "#171721", "#fff"],
               ].map(([n, d, bg, fg]) => (
                 <div key={n} className="flex items-center gap-3">

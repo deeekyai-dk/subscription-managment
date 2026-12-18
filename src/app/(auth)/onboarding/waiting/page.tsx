@@ -66,7 +66,7 @@ export default function WaitingPage() {
               company={{ name: pending.company_name, domain: pending.domain, member_count: pending.member_count }}
               note={
                 <>
-                  <Icon.Clock size={13} className="text-[#8fbf00]" /> Request sent {ago < 60 ? `${ago} min` : `${Math.round(ago / 60)} h`} ago
+                  <Icon.Clock size={13} className="text-violet" /> Request sent {ago < 60 ? `${ago} min` : `${Math.round(ago / 60)} h`} ago
                 </>
               }
             />
@@ -76,7 +76,7 @@ export default function WaitingPage() {
       }
     >
       {note && <Notice tone="info">{note}</Notice>}
-      <div className="flex flex-col divide-y divide-ink/8 rounded-[20px] border border-white/90 bg-white/45 px-5">
+      <div className="flex flex-col divide-y divide-ink/8 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-5">
         {[
           { done: true, title: "Account created", text: me?.email ?? "", tag: "Done" },
           { done: true, title: "Email verified", text: "Your email is confirmed", tag: "Done" },
@@ -86,7 +86,7 @@ export default function WaitingPage() {
           <div key={s.title} className={`flex items-center gap-3.5 py-3.5 ${i === 3 ? "opacity-60" : ""}`}>
             <span
               className={`flex size-9 items-center justify-center rounded-full ${
-                s.done ? "bg-[#16996A]/15 text-[#16996A]" : i === 2 ? "bg-violet/15 text-violet" : "border border-ink/20 text-[13px] text-ink/60"
+                s.done ? "bg-violet/15 text-violet" : i === 2 ? "bg-violet/15 text-violet" : "border border-ink/20 text-[13px] text-ink/60"
               }`}
             >
               {s.done ? <Icon.Check size={16} /> : i === 2 ? <Icon.Clock size={16} /> : 4}
@@ -104,7 +104,7 @@ export default function WaitingPage() {
         title="Have a company code?"
         text="Enter it to join straight away without waiting."
         action={
-          <button type="button" onClick={() => router.push("/onboarding/code")} className="rounded-[12px] bg-white px-4 py-2.5 text-[14px] font-medium text-ink shadow-sm">
+          <button type="button" onClick={() => router.push("/onboarding/code")} className="rounded-[12px] border border-[#c8c4c4]/90 bg-white px-4 py-2.5 text-[14px] font-bold text-ink shadow-sm">
             Enter code
           </button>
         }

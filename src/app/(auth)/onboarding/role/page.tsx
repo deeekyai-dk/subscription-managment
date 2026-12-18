@@ -57,7 +57,7 @@ export default function RolePage() {
               company={{ name: active.company_name, domain: active.domain, member_count: active.member_count }}
               note={
                 <>
-                  <Icon.Check size={13} className="text-[#8fbf00]" /> You joined today
+                  <Icon.Check size={13} className="text-violet" /> You joined today
                 </>
               }
             />
