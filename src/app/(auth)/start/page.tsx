@@ -72,7 +72,7 @@ export default function StartPage() {
               onClick={() => setChoice(o.id)}
               onDoubleClick={() => router.push(`/signup?flow=${o.id}`)}
               className={`flex flex-col gap-4 rounded-[20px] border p-5 text-left transition ${
-                on ? "border-violet bg-white/90 shadow-[0_10px_24px_rgba(113,86,217,0.12)]" : "border-white/90 bg-white/45 hover:bg-white/65"
+                on ? "border-violet bg-white/90 shadow-[0_10px_24px_rgba(113,86,217,0.12)]" : "border-[#c8c4c4]/90 bg-white/45 hover:bg-white/65"
               }`}
             >
               <span className="flex items-start justify-between">

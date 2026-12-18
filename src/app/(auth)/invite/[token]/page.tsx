@@ -110,7 +110,7 @@ export default function AcceptInvitePage() {
 
   if (invite === undefined || signedInAs === undefined) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-3 bg-lavender text-ink/60">
+      <div className="flex min-h-screen items-center justify-center gap-3 bg-white text-ink/60">
         <Spinner /> Opening your invite…
       </div>
     );
@@ -130,11 +130,11 @@ export default function AcceptInvitePage() {
           note={
             invite.inviter ? (
               <>
-                <Icon.Mail size={13} className="text-[#8fbf00]" /> Invited by {invite.inviter}
+                <Icon.Mail size={13} className="text-violet" /> Invited by {invite.inviter}
               </>
             ) : (
               <>
-                <Icon.Link size={13} className="text-[#8fbf00]" /> Company invite link
+                <Icon.Link size={13} className="text-violet" /> Company invite link
               </>
             )
           }
@@ -181,7 +181,7 @@ export default function AcceptInvitePage() {
         subtitle={`You’re signed in as ${signedInAs}.`}
         footerLeft={
           <span className="flex items-center gap-2 text-[14px] text-ink/70">
-            <Icon.Shield size={16} className="text-[#16996A]" /> Invited people skip admin approval
+            <Icon.Shield size={16} className="text-violet" /> Invited people skip admin approval
           </span>
         }
         primary={{ label: "Accept & join", onClick: accept, loading: busy }}
@@ -207,7 +207,7 @@ export default function AcceptInvitePage() {
       subtitle={invite.inviter ? `${invite.inviter} invited you. Set up your account to accept.` : "Set up your account to accept."}
       footerLeft={
         <span className="flex items-center gap-2 text-[14px] text-ink/70">
-          <Icon.Shield size={16} className="text-[#16996A]" /> Invited people skip admin approval
+          <Icon.Shield size={16} className="text-violet" /> Invited people skip admin approval
         </span>
       }
       primary={{ label: "Accept & join", submit: true, loading: busy }}

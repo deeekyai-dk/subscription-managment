@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { Icon, Sparkle } from "@/components/icons";
 import { VendorLogo } from "@/components/logos";
+import { SLogo } from "@/components/brand";
 
 /* Auth / Sign up & company join (Light panel), Figma section 608:486.
    1440×1024 frame: form column (64/48 padding) + 480px gradient panel. */
@@ -78,7 +79,7 @@ export function AuthShell({
   );
 
   return (
-    <div className="flex min-h-screen gap-4 bg-lavender p-4 lg:h-screen">
+    <div className="flex min-h-screen gap-4 bg-white p-4 lg:h-screen">
       {onSubmit ? (
         <form
           noValidate
@@ -110,7 +111,7 @@ export function PrimaryButton({
   return (
     <button
       {...rest}
-      className={`flex items-center gap-2.5 rounded-[14px] bg-violet px-7 py-4 text-[15px] font-medium text-white shadow-[0_8px_20px_rgba(113,86,217,0.35)] transition hover:bg-[#6247cc] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`flex items-center gap-2.5 rounded-[14px] bg-violet px-7 py-4 text-[15px] font-bold text-white shadow-[0_8px_20px_rgba(113,86,217,0.35)] transition hover:bg-[#6247cc] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
     >
       {loading ? <Spinner /> : null}
       {children}
@@ -160,12 +161,12 @@ export function Panel({ title, text, children, footnote }: { title: ReactNode; t
       <div className="pointer-events-none absolute -left-[181px] top-[62%] size-[480px] rounded-full bg-[#9d86f0]/55 blur-[90px]" />
       <div className="pointer-events-none absolute -top-[111px] left-[239px] size-[300px] rounded-full bg-[#b9a8f7]/70 blur-[70px]" />
       {[
-        [399, 59, 14, "#C6FF00"],
+        [399, 59, 14, "#7156D9"],
         [299, 249, 9, "#7156D9"],
         [439, 299, 7, "#7156D9"],
-        [29, 329, 10, "#C6FF00"],
+        [29, 329, 10, "#7156D9"],
         [419, 759, 12, "#7156D9"],
-        [89, 769, 7, "#C6FF00"],
+        [89, 769, 7, "#7156D9"],
         [359, 879, 9, "#7156D9"],
         [229, 899, 8, "#7156D9"],
       ].map(([x, y, s, c], i) => (
@@ -174,7 +175,7 @@ export function Panel({ title, text, children, footnote }: { title: ReactNode; t
         </span>
       ))}
       <div className="relative flex flex-col gap-9">
-        <p className="text-[28px] font-semibold tracking-[0.16em] text-ink">SUBNEX</p>
+        <SLogo size={49} />
         <div className="flex flex-col gap-3">
           <h2 className="text-[36px] font-semibold leading-[46px] text-ink">{title}</h2>
           <p className="text-[15px] leading-6 text-ink/70">{text}</p>
@@ -201,7 +202,7 @@ export function TrustPoints({ items }: { items: string[] }) {
     <ul className="flex flex-col gap-3.5">
       {items.map((t) => (
         <li key={t} className="flex items-center gap-3 text-[14px] font-medium text-ink/70">
-          <span className="flex size-7 items-center justify-center rounded-full bg-white/60 text-[#8fbf00]">
+          <span className="flex size-7 items-center justify-center rounded-full bg-white/60 text-violet">
             <Icon.Check size={14} strokeWidth={2.4} />
           </span>
           {t}
@@ -213,21 +214,21 @@ export function TrustPoints({ items }: { items: string[] }) {
 
 export function StepList({ steps, current }: { steps: string[]; current: number }) {
   return (
-    <ol className="flex flex-col gap-4">
+    <ol className="flex flex-col gap-[22px]">
       {steps.map((s, i) => {
         const n = i + 1;
         const done = n < current;
         const on = n === current;
         return (
-          <li key={s} className="flex items-center gap-3">
+          <li key={s} className="flex items-center gap-4">
             <span
-              className={`flex size-[26px] items-center justify-center rounded-full text-[12px] font-semibold ${
-                on ? "bg-lime text-ink" : done ? "bg-white text-violet" : "border border-white/90 text-ink/60"
+              className={`flex size-9 items-center justify-center rounded-full text-[14px] font-semibold ${
+                on ? "bg-violet text-ink" : done ? "bg-white text-violet" : "border border-white/95 font-medium text-ink/60"
               }`}
             >
               {done ? <Icon.Check size={13} strokeWidth={2.4} /> : n}
             </span>
-            <span className={`text-[15px] ${on ? "font-semibold text-ink" : "font-medium text-ink/65"}`}>{s}</span>
+            <span className={`text-[16px] ${on ? "font-semibold text-ink" : "font-medium text-ink/65"}`}>{s}</span>
           </li>
         );
       })}
@@ -270,7 +271,7 @@ export function Field({
       <span className="text-[13px] font-medium text-ink/75">{label}</span>
       <span
         className={`flex h-14 items-center gap-3 rounded-[14px] border px-[18px] transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/95 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] ${
-          error ? "border-[#DB334D] bg-white/80" : "border-white/90 bg-white/60"
+          error ? "border-[#DB334D] bg-white/80" : "border-[#c8c4c4]/90 bg-white/60"
         } ${input.readOnly ? "bg-white/40" : ""}`}
       >
         {icon && <span className="text-ink/55">{icon}</span>}
@@ -325,9 +326,9 @@ export function PasswordField({
       {strength && value && (
         <div className="flex items-center gap-2">
           {[0, 1, 2, 3].map((i) => (
-            <span key={i} className={`h-1 w-10 rounded-full ${i < score ? (score >= 3 ? "bg-[#16996A]" : "bg-[#ED7A1A]") : "bg-ink/15"}`} />
+            <span key={i} className={`h-1 w-14 rounded-[2px] ${i < score ? (score >= 3 ? "bg-violet" : "bg-[#ED7A1A]") : "bg-ink/15"}`} />
           ))}
-          <span className={`ml-2 text-[12px] font-medium ${score >= 3 ? "text-[#16996A]" : "text-[#C75C0A]"}`}>
+          <span className={`ml-2 text-[12px] font-medium ${score >= 3 ? "text-violet" : "text-[#C75C0A]"}`}>
             {score >= 3 ? "Strong password" : score === 2 ? "Okay password" : "Weak password"}
           </span>
         </div>
@@ -347,7 +348,7 @@ export function passwordScore(p: string) {
 
 export function SocialButtons({ onGoogle, onMicrosoft, disabled }: { onGoogle: () => void; onMicrosoft: () => void; disabled?: boolean }) {
   const cls =
-    "flex h-14 flex-1 items-center justify-center gap-2.5 rounded-[14px] border border-white/90 bg-white/60 px-5 text-[15px] font-medium text-ink transition hover:bg-white/85 disabled:opacity-60";
+    "flex h-14 flex-1 items-center justify-center gap-2.5 rounded-[14px] border border-[#c8c4c4]/90 bg-white/60 px-5 text-[15px] font-bold text-ink transition hover:bg-white/85 disabled:opacity-60";
   return (
     <div className="flex flex-col gap-3.5 sm:flex-row">
       <button type="button" className={cls} onClick={onGoogle} disabled={disabled}>
@@ -375,8 +376,8 @@ export function Notice({ tone = "error", children }: { tone?: "error" | "info" |
     tone === "error"
       ? "border-[#DB334D]/25 bg-[#FFE8EC] text-[#A3243A]"
       : tone === "success"
-        ? "border-[#16996A]/25 bg-[#E3F7EE] text-[#0F6B4A]"
-        : "border-white/90 bg-white/50 text-ink/75";
+        ? "border-violet/25 bg-violet/10 text-[#4B36A8]"
+        : "border-[#c8c4c4]/90 bg-white/50 text-ink/75";
   return (
     <div role={tone === "error" ? "alert" : "status"} className={`flex items-start gap-2.5 rounded-[14px] border px-4 py-3 text-[13px] ${cls}`}>
       <Icon.Info size={16} className="mt-0.5 shrink-0" />
@@ -404,7 +405,7 @@ export function InfoCard({ icon, title, text, action, onClick }: { icon: ReactNo
       {action}
     </>
   );
-  const cls = "flex flex-1 items-center gap-3.5 rounded-[20px] border border-white/90 bg-white/45 px-[18px] py-4";
+  const cls = "flex flex-1 items-center gap-3.5 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-[18px] py-4";
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} transition hover:bg-white/70`}>
       {inner}
@@ -443,7 +444,7 @@ export function ChoiceRow({
       className={`flex w-full items-center gap-3.5 rounded-[18px] border px-[18px] py-3.5 text-left transition ${
         selected
           ? "border-violet bg-white/90 shadow-[0_10px_24px_rgba(113,86,217,0.12)]"
-          : "border-white/90 bg-white/45 hover:bg-white/65"
+          : "border-[#c8c4c4]/90 bg-white/45 hover:bg-white/65"
       }`}
     >
       {leading ?? (icon ? <IconTile size={40}>{icon}</IconTile> : null)}
@@ -473,6 +474,6 @@ export function Check({ selected, multi }: { selected: boolean; multi?: boolean 
 
 export function Pill({ children, tone = "violet" }: { children: ReactNode; tone?: "violet" | "green" | "orange" }) {
   const cls =
-    tone === "green" ? "bg-[#16996A]/12 text-[#16996A]" : tone === "orange" ? "bg-[#F5902A]/20 text-[#C75C0A]" : "bg-violet/12 text-violet";
+    tone === "green" ? "bg-violet/12 text-violet" : tone === "orange" ? "bg-[#F5902A]/20 text-[#C75C0A]" : "bg-violet/12 text-violet";
   return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-medium ${cls}`}>{children}</span>;
 }

@@ -76,7 +76,7 @@ export default function JoinCompanyPage() {
               names={found.admin_names}
               note={
                 <>
-                  <Icon.Check size={13} className="text-[#8fbf00]" /> Matched by your email domain
+                  <Icon.Check size={13} className="text-violet" /> Matched by your email domain
                 </>
               }
             />

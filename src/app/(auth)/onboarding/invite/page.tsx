@@ -116,7 +116,7 @@ export default function InviteTeamPage() {
         primary={{ label: "Go to my dashboard", onClick: () => router.push("/dashboard") }}
         panel={panel}
       >
-        <div className="flex flex-col divide-y divide-ink/8 rounded-[20px] border border-white/90 bg-white/45 px-5">
+        <div className="flex flex-col divide-y divide-ink/8 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-5">
           {created.map((c) => (
             <div key={c.token} className="flex items-center gap-3 py-3.5">
               <Avatar name={nameFromEmail(c.email)} size={36} ring={false} />
@@ -181,7 +181,7 @@ export default function InviteTeamPage() {
             aria-label="Email address to invite"
             className="min-w-[140px] flex-1 bg-transparent px-2 text-[14px] outline-none placeholder:text-ink/40"
           />
-          <button type="button" onClick={() => addFrom(draft)} className="rounded-[10px] bg-violet px-4 py-2 text-[13px] font-medium text-white">
+          <button type="button" onClick={() => addFrom(draft)} className="rounded-[10px] bg-violet px-4 py-2 text-[13px] font-bold text-white">
             Add
           </button>
         </div>
@@ -189,7 +189,7 @@ export default function InviteTeamPage() {
       </div>
 
       {people.length > 0 && (
-        <div className="flex flex-col divide-y divide-ink/8 rounded-[20px] border border-white/90 bg-white/45 px-5">
+        <div className="flex flex-col divide-y divide-ink/8 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-5">
           {people.map((p) => (
             <div key={p.email} className="flex items-center gap-3 py-3">
               <Avatar name={nameFromEmail(p.email)} size={36} ring={false} />
@@ -218,7 +218,7 @@ export default function InviteTeamPage() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-[20px] border border-white/90 bg-white/45 p-5">
+        <div className="flex flex-col gap-3 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 p-5">
           <span className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
             <IconTile size={30}>
               <Icon.Link size={15} />
@@ -231,7 +231,7 @@ export default function InviteTeamPage() {
             {link && <CopyButton text={link} />}
           </span>
         </div>
-        <div className="flex flex-col gap-3 rounded-[20px] border border-white/90 bg-white/45 p-5">
+        <div className="flex flex-col gap-3 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 p-5">
           <span className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
             <IconTile size={30}>
               <Icon.Key size={15} />
