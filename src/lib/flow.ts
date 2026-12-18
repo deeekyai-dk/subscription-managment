@@ -25,7 +25,26 @@ export function callbackUrl(next: string) {
   return `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
 }
 
+/** Asks Supabase which social providers are switched on, so a disabled one shows a clear message
+ *  instead of sending the browser to Supabase's raw "provider is not enabled" error page. */
+async function providerEnabled(provider: "google" | "azure") {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! },
+    });
+    if (!res.ok) return true;
+    const settings = (await res.json()) as { external?: Record<string, boolean> };
+    return settings.external?.[provider] !== false;
+  } catch {
+    return true;
+  }
+}
+
 export async function signInWith(provider: "google" | "azure", next: string) {
+  if (!(await providerEnabled(provider))) {
+    const name = provider === "google" ? "Google" : "Microsoft";
+    return `${name} sign-in isn’t switched on for Subnex yet. Use your work email and password for now.`;
+  }
   const { error } = await supabase().auth.signInWithOAuth({
     provider,
     options: { redirectTo: callbackUrl(next), scopes: provider === "azure" ? "email" : undefined },
