@@ -126,7 +126,7 @@ export default function VerifyPage() {
             autoComplete={i === 0 ? "one-time-code" : "off"}
             aria-label={`Digit ${i + 1}`}
             autoFocus={i === 0}
-            className="h-[72px] w-full min-w-0 rounded-[16px] border border-[#c8c4c4]/90 bg-white/90 text-center text-[30px] font-semibold text-ink outline-none transition focus:border-[1.5px] focus:border-violet focus:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] sm:h-[86px] sm:text-[34px]"
+            className="h-[72px] short:h-[60px] w-full min-w-0 rounded-[16px] border border-[#c8c4c4]/90 bg-white/90 text-center text-[30px] font-semibold text-ink outline-none transition focus:border-[1.5px] focus:border-violet focus:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] sm:h-[86px] sm:text-[34px]"
           />
         ))}
       </div>

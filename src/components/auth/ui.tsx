@@ -55,11 +55,11 @@ export function AuthShell({
         </div>
       )}
       <div className="flex flex-col gap-2">
-        <h1 className="text-[30px] font-semibold leading-tight text-ink sm:text-[38px]">{title}</h1>
+        <h1 className="text-[30px] font-semibold leading-tight text-ink sm:text-[38px] short:sm:text-[32px] tiny:sm:text-[28px] micro:sm:text-[24px]">{title}</h1>
         {subtitle && <p className="text-[16px] text-ink/65">{subtitle}</p>}
       </div>
-      <div className="flex flex-col gap-5">{children}</div>
-      <div className="min-h-6 flex-1" />
+      <div className="flex flex-col gap-5 short:gap-4 tiny:gap-3 micro:gap-2.5">{children}</div>
+      <div className="min-h-4 flex-1" />
       {(footerLeft || primary) && (
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>{footerLeft}</div>
@@ -87,13 +87,13 @@ export function AuthShell({
             e.preventDefault();
             onSubmit();
           }}
-          className="flex min-w-0 flex-1 flex-col gap-8 overflow-y-auto px-4 py-8 sm:px-10 lg:px-16 lg:py-12"
+          className="flex min-w-0 flex-1 flex-col gap-8 overflow-y-auto px-4 py-8 sm:px-10 lg:px-16 lg:py-12 short:lg:py-8 tiny:lg:py-6 micro:lg:py-4"
         >
-          <div className="mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8">{body}</div>
+          <div className="mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8 short:gap-6 tiny:gap-4 micro:gap-3">{body}</div>
         </form>
       ) : (
-        <main className="flex min-w-0 flex-1 flex-col overflow-y-auto px-4 py-8 sm:px-10 lg:px-16 lg:py-12">
-          <div className="mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8">{body}</div>
+        <main className="flex min-w-0 flex-1 flex-col overflow-y-auto px-4 py-8 sm:px-10 lg:px-16 lg:py-12 short:lg:py-8 tiny:lg:py-6 micro:lg:py-4">
+          <div className="mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8 short:gap-6 tiny:gap-4 micro:gap-3">{body}</div>
         </main>
       )}
       {panel}
@@ -157,7 +157,7 @@ export function BackLink({ href }: { href: string }) {
 
 export function Panel({ title, text, children, footnote }: { title: ReactNode; text: ReactNode; children?: ReactNode; footnote?: ReactNode }) {
   return (
-    <aside className="relative hidden w-[480px] shrink-0 flex-col overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-b from-[#f8f6ff] via-[#e8e2fc] via-55% to-[#cbbff5] p-11 lg:flex">
+    <aside className="relative hidden w-[480px] shrink-0 flex-col overflow-hidden rounded-[28px] border border-white/90 bg-gradient-to-b from-[#f8f6ff] via-[#e8e2fc] via-55% to-[#cbbff5] p-11 short:p-8 tiny:p-7 lg:flex">
       <div className="pointer-events-none absolute -left-[181px] top-[62%] size-[480px] rounded-full bg-[#9d86f0]/55 blur-[90px]" />
       <div className="pointer-events-none absolute -top-[111px] left-[239px] size-[300px] rounded-full bg-[#b9a8f7]/70 blur-[70px]" />
       {[
@@ -174,14 +174,14 @@ export function Panel({ title, text, children, footnote }: { title: ReactNode; t
           <Sparkle size={s as number} color={c as string} />
         </span>
       ))}
-      <div className="relative flex flex-col gap-9">
+      <div className="relative flex flex-col gap-9 short:gap-6 tiny:gap-4">
         <SLogo size={49} />
         <div className="flex flex-col gap-3">
-          <h2 className="text-[36px] font-semibold leading-[46px] text-ink">{title}</h2>
+          <h2 className="text-[36px] font-semibold leading-[46px] text-ink short:text-[30px] short:leading-[38px] tiny:text-[26px] tiny:leading-[34px]">{title}</h2>
           <p className="text-[15px] leading-6 text-ink/70">{text}</p>
         </div>
       </div>
-      <div className="relative flex flex-col gap-7 pt-3">{children}</div>
+      <div className="relative flex flex-col gap-7 pt-3 short:gap-5 tiny:gap-4 tiny:pt-1">{children}</div>
       <div className="flex-1" />
       {footnote && <p className="relative text-[13px] leading-5 text-ink/60">{footnote}</p>}
     </aside>
@@ -214,7 +214,7 @@ export function TrustPoints({ items }: { items: string[] }) {
 
 export function StepList({ steps, current }: { steps: string[]; current: number }) {
   return (
-    <ol className="flex flex-col gap-[22px]">
+    <ol className="flex flex-col gap-[22px] short:gap-3.5 tiny:gap-2.5">
       {steps.map((s, i) => {
         const n = i + 1;
         const done = n < current;
@@ -222,7 +222,7 @@ export function StepList({ steps, current }: { steps: string[]; current: number 
         return (
           <li key={s} className="flex items-center gap-4">
             <span
-              className={`flex size-9 items-center justify-center rounded-full text-[14px] font-semibold ${
+              className={`flex size-9 short:size-8 items-center justify-center rounded-full text-[14px] font-semibold ${
                 on ? "bg-violet text-ink" : done ? "bg-white text-violet" : "border border-white/95 font-medium text-ink/60"
               }`}
             >
@@ -270,7 +270,7 @@ export function Field({
     <label className={`flex flex-col gap-2 ${className}`}>
       <span className="text-[13px] font-medium text-ink/75">{label}</span>
       <span
-        className={`flex h-14 items-center gap-3 rounded-[14px] border px-[18px] transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/95 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] ${
+        className={`flex h-14 short:h-12 micro:h-11 items-center gap-3 rounded-[14px] border px-[18px] transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/95 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] ${
           error ? "border-[#DB334D] bg-white/80" : "border-[#c8c4c4]/90 bg-white/60"
         } ${input.readOnly ? "bg-white/40" : ""}`}
       >
@@ -348,7 +348,7 @@ export function passwordScore(p: string) {
 
 export function SocialButtons({ onGoogle, onMicrosoft, disabled }: { onGoogle: () => void; onMicrosoft: () => void; disabled?: boolean }) {
   const cls =
-    "flex h-14 flex-1 items-center justify-center gap-2.5 rounded-[14px] border border-[#c8c4c4]/90 bg-white/60 px-5 text-[15px] font-bold text-ink transition hover:bg-white/85 disabled:opacity-60";
+    "flex h-14 short:h-12 micro:h-11 flex-1 items-center justify-center gap-2.5 rounded-[14px] border border-[#c8c4c4]/90 bg-white/60 px-5 text-[15px] font-bold text-ink transition hover:bg-white/85 disabled:opacity-60";
   return (
     <div className="flex flex-col gap-3.5 sm:flex-row">
       <button type="button" className={cls} onClick={onGoogle} disabled={disabled}>
@@ -405,7 +405,7 @@ export function InfoCard({ icon, title, text, action, onClick }: { icon: ReactNo
       {action}
     </>
   );
-  const cls = "flex flex-1 items-center gap-3.5 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-[18px] py-4";
+  const cls = "flex flex-1 items-center gap-3.5 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-[18px] py-4 short:py-3";
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} transition hover:bg-white/70`}>
       {inner}
@@ -441,7 +441,7 @@ export function ChoiceRow({
       role={multi ? "checkbox" : "radio"}
       aria-checked={selected}
       onClick={onSelect}
-      className={`flex w-full items-center gap-3.5 rounded-[18px] border px-[18px] py-3.5 text-left transition ${
+      className={`flex w-full items-center gap-3.5 rounded-[18px] border px-[18px] py-3.5 short:py-2.5 text-left transition ${
         selected
           ? "border-violet bg-white/90 shadow-[0_10px_24px_rgba(113,86,217,0.12)]"
           : "border-[#c8c4c4]/90 bg-white/45 hover:bg-white/65"
