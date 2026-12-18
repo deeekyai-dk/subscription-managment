@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Laptop-height screens: auth/onboarding tighten spacing so nothing scrolls. */
+@custom-variant short (@media (max-height: 940px));
+@custom-variant tiny (@media (max-height: 800px));
+@custom-variant micro (@media (max-height: 700px));
+
 @theme inline {
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --color-lavender: #d7d1ed;
