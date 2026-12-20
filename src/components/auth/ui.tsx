@@ -79,7 +79,7 @@ export function AuthShell({
   );
 
   return (
-    <div className="flex min-h-screen gap-4 bg-white p-4 lg:h-screen">
+    <div className="flex min-h-screen gap-4 bg-white p-4 lg:h-[calc(100dvh/var(--az,1))] lg:min-h-0" style={{ zoom: "var(--az, 1)" }}>
       {onSubmit ? (
         <form
           noValidate
