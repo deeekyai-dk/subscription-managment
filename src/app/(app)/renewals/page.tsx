@@ -512,7 +512,7 @@ function Switch({ on, onChange, disabled, label }: { on: boolean; onChange: () =
       onClick={onChange}
       className={`relative h-6 w-10 shrink-0 rounded-full transition ${on ? "bg-violet" : "bg-ink/15"} disabled:opacity-60`}
     >
-      <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${on ? "left-[18px]" : "left-0.5"}`} />
+      <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all duration-200 ease-[cubic-bezier(0.3,1.5,0.6,1)] ${on ? "left-[18px]" : "left-0.5"}`} />
     </button>
   );
 }

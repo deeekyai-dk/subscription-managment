@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/icons";
 
 /* Section 1 refined style (Figma 706:536): cards white 55% + white 85% stroke,
@@ -109,7 +109,7 @@ export function Button({
     <button
       type="button"
       {...rest}
-      className={`inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] px-4 text-[14px] font-medium transition disabled:cursor-not-allowed disabled:opacity-55 ${v} ${className}`}
+      className={`inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] px-4 text-[14px] font-medium transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-55 ${v} ${className}`}
     >
       {icon}
       {children}
@@ -171,10 +171,10 @@ export function KpiCard({
 }) {
   return (
     <div
-      className={`relative flex min-w-0 flex-1 flex-col gap-3.5 overflow-hidden rounded-[20px] border p-5 ${
+      className={`relative flex min-w-0 flex-1 flex-col gap-3.5 overflow-hidden rounded-[20px] border p-5 transition duration-200 hover:-translate-y-0.5 ${
         hero
           ? "border-white/35 text-white shadow-[0_12px_24px_-6px_rgba(113,86,217,0.35)]"
-          : "border-white/85 bg-white/55 shadow-[0_8px_24px_-6px_rgba(113,86,217,0.10)]"
+          : "border-white/85 bg-white/55 shadow-[0_8px_24px_-6px_rgba(113,86,217,0.10)] hover:shadow-[0_14px_30px_-8px_rgba(113,86,217,0.22)]"
       }`}
       style={hero ? { background: "linear-gradient(135deg,#7156D9,#A68AF8)" } : undefined}
     >
@@ -192,7 +192,7 @@ export function KpiCard({
         <span className={`text-[14px] font-semibold leading-5 ${hero ? "text-white" : "text-ink"}`}>{label}</span>
       </div>
       <div className="relative flex items-end justify-between gap-2">
-        <span className={`truncate font-bold leading-9 ${String(value).length > 8 ? "text-[22px] xl:text-[24px]" : "text-[26px] xl:text-[28px]"} ${hero ? "text-white" : "text-ink"}`}>{value}</span>
+        <span className={`truncate font-bold leading-9 ${String(value).length > 8 ? "text-[22px] xl:text-[24px]" : "text-[26px] xl:text-[28px]"} ${hero ? "text-white" : "text-ink"}`}>{typeof value === "string" || typeof value === "number" ? <CountUp value={String(value)} /> : value}</span>
         {spark && <Sparkline values={spark} color={hero ? "#fff" : sparkColor} />}
       </div>
       <div className="relative flex items-center gap-2">
@@ -251,13 +251,13 @@ export function Modal({
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#1E1A2E]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-6" onMouseDown={onClose}>
+    <div className="animate-fade fixed inset-0 z-50 flex items-end justify-center bg-[#1E1A2E]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-6" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onMouseDown={(e) => e.stopPropagation()}
-        className="flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[24px] border border-white bg-[#F6F4FD] shadow-[0_24px_60px_-12px_rgba(40,20,120,0.35)] sm:rounded-[24px]"
+        className="animate-modal flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[24px] border border-white bg-[#F6F4FD] shadow-[0_24px_60px_-12px_rgba(40,20,120,0.35)] sm:rounded-[24px]"
         style={{ maxWidth: width }}
       >
         <div className="flex items-start justify-between gap-4 px-6 pb-2 pt-5">
@@ -371,7 +371,7 @@ export function Td({ children, className = "" }: { children?: ReactNode; classNa
 export function Bar({ pct, color = "#8C76DD", track = "#D8D5E7", height = 6 }: { pct: number; color?: string; track?: string; height?: number }) {
   return (
     <span className="block w-full overflow-hidden rounded-full" style={{ background: track, height }}>
-      <span className="block h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
+      <span className="animate-grow-x block h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
     </span>
   );
 }
@@ -384,8 +384,41 @@ export function Toast({ message, onDone }: { message: string | null; onDone: () 
   }, [message, onDone]);
   if (!message) return null;
   return (
-    <div role="status" className="fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-[14px] bg-ink px-5 py-3 text-[14px] font-medium text-white shadow-xl">
+    <div role="status" className="animate-toast fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-[14px] bg-ink px-5 py-3 text-[14px] font-medium text-white shadow-xl">
       {message}
     </div>
+  );
+}
+
+/** Counts a figure such as "₹4,28,321", "146" or "84%" up from zero when it first appears. */
+export function CountUp({ value, duration = 700 }: { value: string; duration?: number }) {
+  const m = value.match(/^(\D*?)([\d,]+(?:\.\d+)?)(.*)$/);
+  const target = m ? Number(m[2].replace(/,/g, "")) : NaN;
+  const decimals = m && m[2].includes(".") ? m[2].split(".")[1].length : 0;
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => {
+    if (!Number.isFinite(target) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / duration);
+      setN(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) raf = requestAnimationFrame(tick);
+      else setN(null);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+  if (!m || n === null) return <>{value}</>;
+  const grouped = /\d,\d\d,\d/.test(m[2]) ? "en-IN" : "en-US";
+  const shown = m[2].includes(",")
+    ? n.toLocaleString(grouped, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    : n.toFixed(decimals);
+  return (
+    <span className="tabular-nums">
+      {m[1]}
+      {shown}
+      {m[3]}
+    </span>
   );
 }
