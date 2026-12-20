@@ -90,7 +90,7 @@ export function friendlyError(msg: string) {
   if (m.includes("user already registered")) return "An account with this email already exists. Sign in instead.";
   if (m.includes("provider is not enabled") || m.includes("unsupported provider"))
     return "This sign-in option isn't switched on yet. Use your email and password for now.";
-  if (m.includes("rate limit") || m.includes("too many")) return "Too many emails were sent just now. Wait a minute and try again.";
+  if (m.includes("rate limit") || m.includes("too many")) return "We couldn’t send the email: the sending limit was reached. Try again later.";
   if (m.includes("token has expired") || m.includes("otp_expired") || m.includes("invalid"))
     return msg.includes("code") || m.includes("token") ? "That code is wrong or has expired. Check the email or send a new code." : msg;
   if (m.includes("password should be")) return "Use at least 8 characters for your password.";
