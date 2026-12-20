@@ -39,11 +39,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`flex h-10 items-center gap-3.5 whitespace-nowrap rounded-[12px] px-4 text-[15px] transition ${
+            className={`group flex h-10 items-center gap-3.5 whitespace-nowrap rounded-[12px] px-4 text-[15px] transition ${
               on ? "bg-violet font-medium text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.3)]" : "text-ink hover:bg-white/60"
             }`}
           >
-            <Ico size={22} className="shrink-0" />
+            <Ico size={22} className={`shrink-0 transition-transform duration-200 ${on ? "" : "group-hover:-translate-y-px group-hover:scale-110"}`} />
             {n.label}
           </Link>
         );
@@ -77,7 +77,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="lg:pl-[232px]">
         <TopBar onMenu={() => setOpen(true)} />
-        <main className="mx-auto flex w-full max-w-[1480px] flex-col gap-4 px-4 pb-10 pt-5 sm:px-6 lg:px-[26px]">{children}</main>
+        <main className="mx-auto flex w-full max-w-[1480px] flex-col gap-4 px-4 pb-10 pt-5 sm:px-6 lg:px-[26px]">
+          <div key={pathname} className="animate-page flex flex-col gap-4">{children}</div>
+        </main>
       </div>
     </div>
   );

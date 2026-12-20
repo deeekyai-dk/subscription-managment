@@ -50,7 +50,9 @@ export function AuthShell({
       {progress && (
         <div className="-mt-2 flex gap-2" aria-label={`Step ${progress.step} of ${progress.total}`}>
           {Array.from({ length: progress.total }, (_, i) => (
-            <span key={i} className={`h-1 flex-1 rounded-full ${i < progress.step ? "bg-violet" : "bg-violet/25"}`} />
+            <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-violet/25">
+              {i < progress.step && <span className={`block h-full rounded-full bg-violet ${i === progress.step - 1 ? "animate-grow-x-fast" : ""}`} />}
+            </span>
           ))}
         </div>
       )}
@@ -89,11 +91,11 @@ export function AuthShell({
           }}
           className="flex min-w-0 flex-1 flex-col gap-8 overflow-y-auto px-4 py-8 sm:px-10 lg:px-16 lg:py-12 short:lg:py-8 tiny:lg:py-6 micro:lg:py-4"
         >
-          <div className="mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8 short:gap-6 tiny:gap-4 micro:gap-3">{body}</div>
+          <div className="mx-auto flex w-full stagger mx-auto-fix max-w-[784px] flex-1 flex-col gap-8 short:gap-6 tiny:gap-4 micro:gap-3">{body}</div>
         </form>
       ) : (
         <main className="flex min-w-0 flex-1 flex-col overflow-y-auto px-4 py-8 sm:px-10 lg:px-16 lg:py-12 short:lg:py-8 tiny:lg:py-6 micro:lg:py-4">
-          <div className="mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8 short:gap-6 tiny:gap-4 micro:gap-3">{body}</div>
+          <div className="stagger mx-auto flex w-full max-w-[784px] flex-1 flex-col gap-8 short:gap-6 tiny:gap-4 micro:gap-3">{body}</div>
         </main>
       )}
       {panel}
@@ -111,11 +113,11 @@ export function PrimaryButton({
   return (
     <button
       {...rest}
-      className={`flex items-center gap-2.5 rounded-[14px] bg-violet px-7 py-4 text-[15px] font-bold text-white shadow-[0_8px_20px_rgba(113,86,217,0.35)] transition hover:bg-[#6247cc] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`group flex items-center gap-2.5 rounded-[14px] bg-violet px-7 py-4 text-[15px] font-bold text-white shadow-[0_8px_20px_rgba(113,86,217,0.35)] transition hover:bg-[#6247cc] disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
     >
       {loading ? <Spinner /> : null}
       {children}
-      {arrow && !loading ? <Icon.ArrowRight size={18} /> : null}
+      {arrow && !loading ? <Icon.ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" /> : null}
     </button>
   );
 }
@@ -174,14 +176,14 @@ export function Panel({ title, text, children, footnote }: { title: ReactNode; t
           <Sparkle size={s as number} color={c as string} />
         </span>
       ))}
-      <div className="relative flex flex-col gap-9 short:gap-6 tiny:gap-4">
+      <div className="stagger relative flex flex-col gap-9 short:gap-6 tiny:gap-4">
         <SLogo size={49} />
         <div className="flex flex-col gap-3">
           <h2 className="text-[36px] font-semibold leading-[46px] text-ink short:text-[30px] short:leading-[38px] tiny:text-[26px] tiny:leading-[34px]">{title}</h2>
           <p className="text-[15px] leading-6 text-ink/70">{text}</p>
         </div>
       </div>
-      <div className="relative flex flex-col gap-7 pt-3 short:gap-5 tiny:gap-4 tiny:pt-1">{children}</div>
+      <div className="stagger relative flex flex-col gap-7 pt-3 short:gap-5 tiny:gap-4 tiny:pt-1">{children}</div>
       <div className="flex-1" />
       {footnote && <p className="relative text-[13px] leading-5 text-ink/60">{footnote}</p>}
     </aside>
@@ -223,10 +225,10 @@ export function StepList({ steps, current }: { steps: string[]; current: number 
           <li key={s} className="flex items-center gap-4">
             <span
               className={`flex size-9 short:size-8 items-center justify-center rounded-full text-[14px] font-semibold ${
-                on ? "bg-violet text-ink" : done ? "bg-white text-violet" : "border border-white/95 font-medium text-ink/60"
+                on ? "animate-ring bg-violet text-ink" : done ? "bg-white text-violet" : "border border-white/95 font-medium text-ink/60"
               }`}
             >
-              {done ? <Icon.Check size={13} strokeWidth={2.4} /> : n}
+              {done ? <Icon.Check size={13} strokeWidth={2.4} className="animate-pop" /> : n}
             </span>
             <span className={`text-[16px] ${on ? "font-semibold text-ink" : "font-medium text-ink/65"}`}>{s}</span>
           </li>
@@ -270,11 +272,11 @@ export function Field({
     <label className={`flex flex-col gap-2 ${className}`}>
       <span className="text-[13px] font-medium text-ink/75">{label}</span>
       <span
-        className={`flex h-14 short:h-12 micro:h-11 items-center gap-3 rounded-[14px] border px-[18px] transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/95 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] ${
+        className={`group flex h-14 short:h-12 micro:h-11 items-center gap-3 rounded-[14px] border px-[18px] transition focus-within:border-[1.5px] focus-within:border-violet focus-within:bg-white/95 focus-within:shadow-[0_0_0_4px_rgba(113,86,217,0.14)] ${
           error ? "border-[#DB334D] bg-white/80" : "border-[#c8c4c4]/90 bg-white/60"
         } ${input.readOnly ? "bg-white/40" : ""}`}
       >
-        {icon && <span className="text-ink/55">{icon}</span>}
+        {icon && <span className="text-ink/55 transition-colors group-focus-within:text-violet">{icon}</span>}
         <input
           {...input}
           className="min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink/40 read-only:text-ink/70"
@@ -326,7 +328,7 @@ export function PasswordField({
       {strength && value && (
         <div className="flex items-center gap-2">
           {[0, 1, 2, 3].map((i) => (
-            <span key={i} className={`h-1 w-14 rounded-[2px] ${i < score ? (score >= 3 ? "bg-violet" : "bg-[#ED7A1A]") : "bg-ink/15"}`} />
+            <span key={i} className={`h-1 w-14 rounded-[2px] transition-colors duration-300 ${i < score ? (score >= 3 ? "bg-violet" : "bg-[#ED7A1A]") : "bg-ink/15"}`} />
           ))}
           <span className={`ml-2 text-[12px] font-medium ${score >= 3 ? "text-violet" : "text-[#C75C0A]"}`}>
             {score >= 3 ? "Strong password" : score === 2 ? "Okay password" : "Weak password"}
@@ -379,7 +381,7 @@ export function Notice({ tone = "error", children }: { tone?: "error" | "info" |
         ? "border-violet/25 bg-violet/10 text-[#4B36A8]"
         : "border-[#c8c4c4]/90 bg-white/50 text-ink/75";
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={`flex items-start gap-2.5 rounded-[14px] border px-4 py-3 text-[13px] ${cls}`}>
+    <div role={tone === "error" ? "alert" : "status"} className={`${tone === "error" ? "animate-shake" : "animate-rise"} flex items-start gap-2.5 rounded-[14px] border px-4 py-3 text-[13px] ${cls}`}>
       <Icon.Info size={16} className="mt-0.5 shrink-0" />
       <div>{children}</div>
     </div>
@@ -405,7 +407,7 @@ export function InfoCard({ icon, title, text, action, onClick }: { icon: ReactNo
       {action}
     </>
   );
-  const cls = "flex flex-1 items-center gap-3.5 rounded-[20px] border border-[#c8c4c4]/90 bg-white/45 px-[18px] py-4 short:py-3";
+  const cls = "flex flex-1 items-center gap-3.5 rounded-[20px] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(113,86,217,0.10)] border border-[#c8c4c4]/90 bg-white/45 px-[18px] py-4 short:py-3";
   return onClick ? (
     <button type="button" onClick={onClick} className={`${cls} transition hover:bg-white/70`}>
       {inner}
@@ -444,7 +446,7 @@ export function ChoiceRow({
       className={`flex w-full items-center gap-3.5 rounded-[18px] border px-[18px] py-3.5 short:py-2.5 text-left transition ${
         selected
           ? "border-violet bg-white/90 shadow-[0_10px_24px_rgba(113,86,217,0.12)]"
-          : "border-[#c8c4c4]/90 bg-white/45 hover:bg-white/65"
+          : "border-[#c8c4c4]/90 bg-white/45 hover:-translate-y-0.5 hover:border-violet/40 hover:bg-white/65"
       }`}
     >
       {leading ?? (icon ? <IconTile size={40}>{icon}</IconTile> : null)}
@@ -462,12 +464,12 @@ export function Check({ selected, multi }: { selected: boolean; multi?: boolean 
   if (multi)
     return (
       <span className={`flex size-5 shrink-0 items-center justify-center rounded-[6px] border ${selected ? "border-violet bg-violet text-white" : "border-violet/50"}`}>
-        {selected && <Icon.Check size={13} strokeWidth={2.6} />}
+        {selected && <Icon.Check size={13} strokeWidth={2.6} className="animate-pop" />}
       </span>
     );
   return (
     <span className={`flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] ${selected ? "border-violet" : "border-violet/50"}`}>
-      {selected && <span className="size-2.5 rounded-full bg-violet" />}
+      {selected && <span className="size-2.5 animate-pop rounded-full bg-violet" />}
     </span>
   );
 }
