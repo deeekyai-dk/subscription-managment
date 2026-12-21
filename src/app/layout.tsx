@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     "Track every software subscription, licence and renewal across your company.",
 };
 
-const AUTH_ZOOM = `(function(){function f(){var w=innerWidth,h=innerHeight,z=w<1024?1:Math.max(0.7,Math.min(1,w/1200,h/720));document.documentElement.style.setProperty("--az",String(z))}f();addEventListener("resize",f)})();`;
+const AUTH_ZOOM = `(function(){function f(){var w=innerWidth,h=innerHeight,z=w<1024?1:Math.max(0.7,Math.min(1,w/1200,h/720));var r=document.documentElement.style;r.setProperty("--az",String(z));r.setProperty("--appz",String(w<1024?1:Math.max(0.7,Math.min(1,w/1366,h/900))))}f();addEventListener("resize",f)})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        {/* Sign-up and onboarding are drawn for a 1200×720 window or larger. On smaller or zoomed-in laptop
-            screens, --az scales them down (never below 70%) so the whole screen fits without scrolling. */}
+        {/* Sign-up and onboarding are drawn for a 1200×720 window or larger, the app for 1366×900. On smaller or
+            zoomed-in laptop screens, --az and --appz scale them down (never below 70%) so screens fit without scrolling. */}
         <script dangerouslySetInnerHTML={{ __html: AUTH_ZOOM }} />
       </head>
       <body className="min-h-full">{children}</body>

@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-lavender">
+    <div className="min-h-[calc(100dvh/var(--appz,1))] bg-lavender" style={{ zoom: "var(--appz, 1)" }}>
       {/* Sidebar panel (white 60%, Figma "Sidebar / Panel") */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col rounded-r-[20px] border border-white/90 bg-white/60 shadow-[6px_0_24px_-8px_rgba(113,86,217,0.08)] lg:flex">
         <Link href="/dashboard" className="flex h-[72px] items-center px-9" aria-label="Subnex home">
@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="lg:pl-[232px]">
         <TopBar onMenu={() => setOpen(true)} />
-        <main className="mx-auto flex w-full max-w-[1480px] flex-col gap-4 px-4 pb-10 pt-5 sm:px-6 lg:px-[26px]">
+        <main className="mx-auto flex w-full max-w-[1480px] flex-col gap-4 px-4 pb-10 pt-5 sm:px-6 lg:px-[26px] lg:pb-6">
           <div key={pathname} className="animate-page flex flex-col gap-4">{children}</div>
         </main>
       </div>
