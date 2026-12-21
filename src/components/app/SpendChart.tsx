@@ -1,18 +1,27 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { inrShort } from "@/lib/data";
 
 /** Smooth spend line with area fill and a highlighted point (Figma "Spend trend"). */
-export function SpendChart({ points, height = 120 }: { points: { label: string; value: number }[]; height?: number }) {
+export function SpendChart({ points, height = 120, fill = false }: { points: { label: string; value: number }[]; height?: number; fill?: boolean }) {
   const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    if (!fill || !box.current) return;
+    const el = box.current;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fill]);
   const max = Math.max(1, ...points.map((p) => p.value));
   const top = niceMax(max);
   const peak = points.reduce((b, p, i) => (p.value > points[b].value ? i : b), 0);
   const [hover, setHover] = useState<number | null>(null);
   const sel = hover ?? peak;
-  const W = 640;
-  const H = height;
+  const W = fill && size ? Math.max(200, size.w) : 640;
+  const H = fill && size ? Math.max(20, size.h - 26) : height;
   const padL = 38;
   const padR = 12;
   const x = (i: number) => padL + (i / Math.max(1, points.length - 1)) * (W - padL - padR);
@@ -27,8 +36,8 @@ export function SpendChart({ points, height = 120 }: { points: { label: string; 
   const area = `${d} L${pts.at(-1)![0]},${H} L${pts[0][0]},${H} Z`;
 
   return (
-    <div className="w-full">
-      <svg viewBox={`0 0 ${W} ${H + 26}`} className="w-full" role="img" aria-label={`Spend trend: ${points.map((p) => `${p.label} ${inrShort(p.value)}`).join(", ")}`}>
+    <div ref={box} className={fill ? "relative min-h-0 w-full flex-1" : "w-full"}>
+      <svg viewBox={`0 0 ${W} ${H + 26}`} className={fill ? "absolute inset-0 size-full" : "w-full"} role="img" aria-label={`Spend trend: ${points.map((p) => `${p.label} ${inrShort(p.value)}`).join(", ")}`}>
         <defs>
           <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="#7156D9" stopOpacity="0.22" />

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Icon } from "@/components/icons";
 import { Bar, Card, CardHeader, EmptyState, KpiCard, Select, StatusPill, ViewAll } from "@/components/app/ui";
 import { SpendChart } from "@/components/app/SpendChart";
@@ -27,10 +27,28 @@ const ACTIVITY_STYLE: Record<string, { bg: string; icon: keyof typeof Icon }> = 
   saved: { bg: "linear-gradient(135deg,#4ADE80,#16996A)", icon: "Check" },
 };
 
+/** How many rows of `rowHeight` fit in the element (after `reserved` px), so lists show whole rows only. */
+function useFitRows(ref: RefObject<HTMLElement | null>, rowHeight: number, reserved: number, max: number) {
+  const [n, setN] = useState(max);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const fits = window.matchMedia("(min-width: 1024px)").matches;
+      setN(fits ? Math.max(1, Math.min(max, Math.floor((el.clientHeight - reserved) / rowHeight))) : max);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref, rowHeight, reserved, max]);
+  return n;
+}
+
 export default function DashboardPage() {
   const { me, data } = useWorkspace();
   const [hello, setHello] = useState("Hello");
   const [range, setRange] = useState("6");
+  const renewBox = useRef<HTMLDivElement>(null);
+  const renewRows = useFitRows(renewBox, 45, 26, 6);
   useEffect(() => setHello(greeting(new Date().getHours())), []);
 
   const m = useMemo(() => {
@@ -69,8 +87,10 @@ export default function DashboardPage() {
   const monthRange = `${new Date(t.getFullYear(), t.getMonth(), 1).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} - ${new Date(t.getFullYear(), t.getMonth() + 1, 0).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
 
   return (
-    <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    /* On laptop and desktop screens the dashboard is exactly one screen tall: the two card rows share
+       the height left under the KPIs, and lists show as many whole rows as fit. */
+    <div className="flex flex-col gap-4 lg:h-[calc(100dvh/var(--appz,1)-116px)] lg:min-h-[620px]">
+      <div className="flex shrink-0 flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-[26px] font-bold leading-9 text-ink lg:text-[28px]">
             {hello}, {me.name.split(" ")[0]}
@@ -88,7 +108,7 @@ export default function DashboardPage() {
 
       <SampleDataBanner />
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+      <div className="grid shrink-0 grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
         <KpiCard hero label="Total subscriptions" value={m.live.length} delta={pctChange(m.live.length, m.subsBefore)} icon={<Icon.Ticket size={20} />} spark={[2, 3, 2.5, 4, 3.6, 5]} />
         <KpiCard
           label="Active employees"
@@ -130,8 +150,8 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[742fr_400fr]">
-        <Card>
+      <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[742fr_400fr]">
+        <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader
             icon={<Icon.Pie size={20} />}
             title="Subscription health"
@@ -149,7 +169,7 @@ export default function DashboardPage() {
               </>
             )}
           </div>
-          <div className="flex flex-wrap gap-6 text-[14px] text-ink-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-2">
             {[
               ["#C6FF00", m.active, "Active"],
               ["#00DCC5", m.expiring, "Expiring"],
@@ -160,8 +180,7 @@ export default function DashboardPage() {
                 <b className="font-semibold text-ink">{n}</b> {l}
               </span>
             ))}
-          </div>
-          <div className="mt-1 flex items-center justify-between">
+            <span className="ml-auto flex items-center gap-3">
             <p className="text-[14px] font-semibold text-ink">Spend trend</p>
             <Select
               value={range}
@@ -174,11 +193,12 @@ export default function DashboardPage() {
               ]}
               className="!h-8 !rounded-[8px] !text-[12px]"
             />
+            </span>
           </div>
-          <SpendChart points={trendPoints} />
+          <SpendChart points={trendPoints} fill />
         </Card>
 
-        <Card>
+        <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader
             icon={<Icon.Chart size={20} />}
             color="pink"
@@ -189,7 +209,7 @@ export default function DashboardPage() {
           {m.top.length === 0 ? (
             <EmptyState icon={<Icon.Chart size={22} />} title="No spend yet" text="Your most expensive apps show up here." />
           ) : (
-            <ul className="flex flex-col gap-3">
+            <ul className="fit-list gap-3">
               {m.top.map((s) => {
                 const pct = m.spend ? Math.round((monthlyCost(s) / m.spend) * 100) : 0;
                 return (
@@ -213,13 +233,13 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-[520fr_330fr_276fr]">
-        <Card className="lg:col-span-2 xl:col-span-1">
+      <div className="grid gap-4 lg:h-[clamp(256px,calc(100dvh/var(--appz,1)-644px),330px)] lg:shrink-0 lg:grid-cols-[520fr_330fr_276fr]">
+        <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader icon={<Icon.Calendar size={20} />} color="orange" title="Upcoming renewals" action={<ViewAll href="/renewals" />} />
           {m.renewSoon.length === 0 ? (
             <EmptyState icon={<Icon.Calendar size={22} />} title="No upcoming renewals" text="Add renewal dates to your subscriptions to get reminders." />
           ) : (
-            <div className="overflow-x-auto">
+            <div ref={renewBox} className="overflow-x-auto lg:min-h-0 lg:flex-1 lg:overflow-hidden">
               <table className="w-full min-w-[460px]">
                 <thead>
                   <tr className="text-left text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
@@ -230,7 +250,7 @@ export default function DashboardPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ink/8">
-                  {m.renewSoon.slice(0, 4).map((s) => {
+                  {m.renewSoon.slice(0, renewRows).map((s) => {
                     const d = daysUntil(s.renewal_date)!;
                     return (
                       <tr key={s.id}>
@@ -254,13 +274,13 @@ export default function DashboardPage() {
           )}
         </Card>
 
-        <Card>
+        <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader icon={<Icon.Activity size={20} />} color="teal" title="Recent activity" action={<ViewAll href="/reports" />} />
           {data.activity.length === 0 ? (
             <EmptyState icon={<Icon.Activity size={22} />} title="Nothing yet" text="Changes your team makes show up here." />
           ) : (
-            <ul className="flex flex-col gap-3">
-              {data.activity.slice(0, 5).map((a) => {
+            <ul className="fit-list gap-3">
+              {data.activity.slice(0, 8).map((a) => {
                 const st = ACTIVITY_STYLE[a.kind] ?? ACTIVITY_STYLE.info;
                 const Ico = Icon[st.icon] as (p: { size?: number }) => React.ReactElement;
                 return (
@@ -280,9 +300,9 @@ export default function DashboardPage() {
           )}
         </Card>
 
-        <Card>
+        <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader icon={<Icon.Bolt size={20} />} color="blue" title="Quick actions" />
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-2.5 lg:min-h-0 lg:flex-1 lg:gap-2">
             {[
               { href: "/assignments?assign=1", label: "Assign subscription", icon: <Icon.Plus size={16} />, primary: true },
               { href: "/renewals", label: "Renew subscription", icon: <Icon.Renew size={16} /> },
@@ -292,7 +312,7 @@ export default function DashboardPage() {
               <Link
                 key={q.label}
                 href={q.href}
-                className={`flex h-11 items-center gap-3 rounded-[12px] px-3.5 text-[14px] font-medium transition ${
+                className={`flex h-11 shrink items-center gap-3 rounded-[12px] px-3.5 lg:h-8 text-[14px] font-medium transition ${
                   q.primary
                     ? "bg-violet text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.45)] hover:bg-[#6247cc]"
                     : "border border-white bg-white/75 text-ink hover:bg-white"
@@ -304,12 +324,12 @@ export default function DashboardPage() {
               </Link>
             ))}
           </div>
-          <p className="mt-auto text-[12px] text-muted">
+          <p className="mt-auto shrink-0 text-[12px] text-muted lg:hidden">
             {m.seats - m.used > 0 ? `${m.seats - m.used} seats are free to assign.` : "All seats are in use."}
           </p>
         </Card>
       </div>
-    </>
+    </div>
   );
 }
 
