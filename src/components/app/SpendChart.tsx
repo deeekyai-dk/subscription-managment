@@ -15,6 +15,7 @@ export function SpendChart({ points, height = 120, fill = false }: { points: { l
     ro.observe(el);
     return () => ro.disconnect();
   }, [fill]);
+  const empty = points.every((p) => !p.value);
   const max = Math.max(1, ...points.map((p) => p.value));
   const top = niceMax(max);
   const peak = points.reduce((b, p, i) => (p.value > points[b].value ? i : b), 0);
@@ -44,7 +45,7 @@ export function SpendChart({ points, height = 120, fill = false }: { points: { l
             <stop offset="1" stopColor="#7156D9" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {[0, 0.5, 1].map((f) => (
+        {(empty ? [0] : [0, 0.5, 1]).map((f) => (
           <g key={f}>
             <line x1={padL} x2={W - padR} y1={y(top * f)} y2={y(top * f)} stroke="#1E1A2E" strokeOpacity="0.08" />
             <text x={0} y={y(top * f) + 4} fontSize="11" fill="#6B6585">
@@ -53,7 +54,9 @@ export function SpendChart({ points, height = 120, fill = false }: { points: { l
           </g>
         ))}
         <path d={area} fill={`url(#${id})`} />
-        <path d={d} fill="none" stroke="#7156D9" strokeWidth="2.2" strokeLinecap="round" className="animate-draw" />
+        <path d={d} pathLength={1} fill="none" stroke="#7156D9" strokeWidth="2.2" strokeLinecap="round" className="animate-draw" />
+        {(!empty || hover !== null) && (
+        <>
         <line x1={pts[sel][0]} x2={pts[sel][0]} y1={pts[sel][1]} y2={H} stroke="#7156D9" strokeOpacity="0.5" />
         <circle cx={pts[sel][0]} cy={pts[sel][1]} r="5" fill="#C6FF00" stroke="#7156D9" strokeWidth="2" />
         <g transform={`translate(${Math.min(W - 60, pts[sel][0] + 8)},${Math.max(0, pts[sel][1] - 22)})`}>
@@ -62,9 +65,11 @@ export function SpendChart({ points, height = 120, fill = false }: { points: { l
             {inrShort(points[sel].value)}
           </text>
         </g>
+        </>
+        )}
         {points.map((p, i) => (
           <g key={p.label + i}>
-            <text x={x(i)} y={H + 20} textAnchor="middle" fontSize="12" fill={i === sel ? "#7156D9" : "#6B6585"} fontWeight={i === sel ? 600 : 400}>
+            <text x={x(i)} y={H + 20} textAnchor="middle" fontSize="12" fill={i === sel && !empty ? "#7156D9" : "#6B6585"} fontWeight={i === sel && !empty ? 600 : 400}>
               {p.label}
             </text>
             <rect

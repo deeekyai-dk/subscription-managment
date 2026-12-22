@@ -48,7 +48,7 @@ body {
   to { transform: scaleX(1); }
 }
 @keyframes draw {
-  from { stroke-dashoffset: 600; }
+  from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
 /* A list that shows only the items that fully fit: extra items wrap into a hidden second column. */
@@ -113,7 +113,7 @@ body {
 .animate-grow-y { transform-origin: bottom; animation: grow-y 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-grow-x { transform-origin: left; animation: grow-x 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-grow-x-fast { transform-origin: left; animation: grow-x 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.animate-draw { stroke-dasharray: 600; animation: draw 1.4s ease-out both; }
+.animate-draw { stroke-dasharray: 1; animation: draw 1.4s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

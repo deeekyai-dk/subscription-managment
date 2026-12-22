@@ -361,3 +361,37 @@ export function parseCSV(text: string): string[][] {
   if (row.some((c) => c.trim())) rows.push(row);
   return rows;
 }
+
+/**
+ * Real six-month series for the dashboard KPI sparklines. Each point is the value as of the end of
+ * that month; the last point is today, so it matches the number shown on the card.
+ */
+export function kpiSeries(data: Pick<CompanyData, "subscriptions" | "employees" | "assignments">, n = 6) {
+  const t = today();
+  const dates = lastMonths(n).map((m, i, all) =>
+    i === all.length - 1 ? t : new Date(m.date.getFullYear(), m.date.getMonth() + 1, 0, 23, 59, 59),
+  );
+  const live = data.subscriptions.filter((s) => s.status !== "cancelled");
+  const at = (iso: string | null) => (iso ? new Date(iso).getTime() : NaN);
+  const day = 86400000;
+  return {
+    subscriptions: dates.map((d) => live.filter((s) => at(s.created_at) <= d.getTime()).length),
+    employees: dates.map((d) =>
+      data.employees.filter(
+        (e) => at(e.created_at) <= d.getTime() && (e.status !== "left" || (d !== t && at(e.end_date) > d.getTime())),
+      ).length,
+    ),
+    expiring: dates.map((d) => {
+      const from = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      return live.filter((s) => {
+        const r = at(s.renewal_date);
+        return at(s.created_at) <= d.getTime() && r >= from && r <= from + 30 * day;
+      }).length;
+    }),
+    utilization: dates.map((d) => {
+      const seats = live.filter((s) => at(s.created_at) <= d.getTime()).reduce((a, s) => a + s.seats_total, 0);
+      const used = data.assignments.filter((a) => at(a.assigned_at) <= d.getTime()).length;
+      return seats ? Math.round((used / seats) * 100) : 0;
+    }),
+  };
+}
