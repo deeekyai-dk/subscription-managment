@@ -215,10 +215,10 @@ export function StatusPill({ tone, children }: { tone: "green" | "violet" | "ora
   return <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium leading-4 ${map[tone]}`}>{children}</span>;
 }
 
-export function EmptyState({ icon, title, text, action }: { icon: ReactNode; title: string; text: string; action?: ReactNode }) {
+export function EmptyState({ icon, title, text, action, compact }: { icon: ReactNode; title: string; text: string; action?: ReactNode; compact?: boolean }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-2.5 px-6 py-10 text-center">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-violet/12 text-violet">{icon}</span>
+    <div className={`flex flex-1 flex-col items-center justify-center text-center ${compact ? "gap-1.5 px-4 py-2" : "gap-2.5 px-6 py-10"}`}>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-violet/12 text-violet">{icon}</span>
       <p className="text-[15px] font-semibold text-ink">{title}</p>
       <p className="max-w-sm text-[13px] text-muted">{text}</p>
       {action && <div className="mt-2">{action}</div>}

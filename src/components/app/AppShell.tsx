@@ -80,7 +80,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="lg:pl-[232px]">
         <TopBar onMenu={() => setOpen(true)} />
-        <main className="mx-auto flex w-full max-w-[1480px] flex-col gap-4 px-4 pb-10 pt-5 sm:px-6 lg:px-[26px] lg:pb-6">
+        <main className="flex w-full flex-col gap-4 px-4 pb-10 pt-5 sm:px-6 lg:px-[26px] lg:pb-6">
           <div key={pathname} className="animate-page flex flex-col gap-4">{children}</div>
         </main>
       </div>
@@ -90,7 +90,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function TopBar({ onMenu }: { onMenu: () => void }) {
   return (
-    <header className="sticky top-0 z-30 flex h-[71px] items-center gap-4 border-b border-ink/8 bg-lavender/85 px-4 backdrop-blur-md sm:px-6 lg:px-[72px]">
+    <header className="sticky top-0 z-30 flex h-[71px] items-center gap-4 border-b border-ink/8 bg-lavender/85 px-4 backdrop-blur-md sm:px-6 lg:px-[26px]">
       <button type="button" onClick={onMenu} className="lg:hidden" aria-label="Open menu">
         <Icon.Menu size={24} />
       </button>

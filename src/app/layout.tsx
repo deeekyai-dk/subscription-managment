@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Track every software subscription, licence and renewal across your company.",
 };
 
-const AUTH_ZOOM = `(function(){function f(){var w=innerWidth,h=innerHeight,z=w<1024?1:Math.max(0.7,Math.min(1,w/1200,h/720));var r=document.documentElement.style;r.setProperty("--az",String(z));r.setProperty("--appz",String(w<1024?1:Math.max(0.7,Math.min(1,w/1366,h/900))))}f();addEventListener("resize",f)})();`;
+const AUTH_ZOOM = `(function(){function f(){var w=innerWidth,h=innerHeight,z=w<1024?1:Math.max(0.7,Math.min(1,w/1200,h/720));var r=document.documentElement.style;r.setProperty("--az",String(z));r.setProperty("--appz",String(w<1024?1:Math.max(0.7,Math.min(1,w/1366,h/1000))))}f();addEventListener("resize",f)})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -89,7 +89,10 @@ export default function DashboardPage() {
   return (
     /* On laptop and desktop screens the dashboard is exactly one screen tall: the two card rows share
        the height left under the KPIs, and lists show as many whole rows as fit. */
-    <div className="flex flex-col gap-4 lg:h-[calc(100dvh/var(--appz,1)-116px)] lg:min-h-[620px]">
+    <div
+      className="flex flex-col gap-4 lg:h-[calc(100dvh/var(--appz,1)-116px)] lg:min-h-[640px]"
+      style={{ ["--bn" as string]: data.subscriptions.length === 0 ? "76px" : "0px" }}
+    >
       <div className="flex shrink-0 flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-[26px] font-bold leading-9 text-ink lg:text-[28px]">
@@ -106,7 +109,7 @@ export default function DashboardPage() {
         </span>
       </div>
 
-      <SampleDataBanner />
+      <SampleDataBanner compact />
 
       <div className="grid shrink-0 grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
         <KpiCard hero label="Total subscriptions" value={m.live.length} delta={pctChange(m.live.length, m.subsBefore)} icon={<Icon.Ticket size={20} />} spark={[2, 3, 2.5, 4, 3.6, 5]} />
@@ -150,7 +153,7 @@ export default function DashboardPage() {
         />
       </div>
 
-      <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[742fr_400fr]">
+      <div className="grid gap-4 lg:min-h-[210px] lg:flex-1 lg:grid-cols-[742fr_400fr]">
         <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader
             icon={<Icon.Pie size={20} />}
@@ -158,7 +161,7 @@ export default function DashboardPage() {
             subtitle={`${m.live.length} subscriptions across ${m.teams || 1} ${m.teams === 1 ? "team" : "teams"}`}
             action={<ViewAll href="/subscriptions">Manage</ViewAll>}
           />
-          <div className="flex h-2.5 gap-1.5 overflow-hidden rounded-full">
+          <div className="flex h-2.5 shrink-0 gap-1.5 overflow-hidden rounded-full">
             {m.live.length === 0 ? (
               <span className="flex-1 rounded-full bg-[#D8D5E7]" />
             ) : (
@@ -169,7 +172,7 @@ export default function DashboardPage() {
               </>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-2">
             {[
               ["#C6FF00", m.active, "Active"],
               ["#00DCC5", m.expiring, "Expiring"],
@@ -207,7 +210,7 @@ export default function DashboardPage() {
             action={<ViewAll href="/finance" />}
           />
           {m.top.length === 0 ? (
-            <EmptyState icon={<Icon.Chart size={22} />} title="No spend yet" text="Your most expensive apps show up here." />
+            <EmptyState compact icon={<Icon.Chart size={22} />} title="No spend yet" text="Your most expensive apps show up here." />
           ) : (
             <ul className="fit-list gap-3">
               {m.top.map((s) => {
@@ -233,11 +236,11 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:h-[clamp(256px,calc(100dvh/var(--appz,1)-644px),330px)] lg:shrink-0 lg:grid-cols-[520fr_330fr_276fr]">
+      <div className="grid gap-4 lg:h-[clamp(256px,calc(100dvh/var(--appz,1)-644px-var(--bn,0px)),330px)] lg:shrink-0 lg:grid-cols-[520fr_330fr_276fr]">
         <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader icon={<Icon.Calendar size={20} />} color="orange" title="Upcoming renewals" action={<ViewAll href="/renewals" />} />
           {m.renewSoon.length === 0 ? (
-            <EmptyState icon={<Icon.Calendar size={22} />} title="No upcoming renewals" text="Add renewal dates to your subscriptions to get reminders." />
+            <EmptyState compact icon={<Icon.Calendar size={22} />} title="No upcoming renewals" text="Add renewal dates to your subscriptions to get reminders." />
           ) : (
             <div ref={renewBox} className="overflow-x-auto lg:min-h-0 lg:flex-1 lg:overflow-hidden">
               <table className="w-full min-w-[460px]">
@@ -277,7 +280,7 @@ export default function DashboardPage() {
         <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader icon={<Icon.Activity size={20} />} color="teal" title="Recent activity" action={<ViewAll href="/reports" />} />
           {data.activity.length === 0 ? (
-            <EmptyState icon={<Icon.Activity size={22} />} title="Nothing yet" text="Changes your team makes show up here." />
+            <EmptyState compact icon={<Icon.Activity size={22} />} title="Nothing yet" text="Changes your team makes show up here." />
           ) : (
             <ul className="fit-list gap-3">
               {data.activity.slice(0, 8).map((a) => {

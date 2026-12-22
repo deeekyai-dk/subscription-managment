@@ -7,7 +7,7 @@ import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
 
 /** Shown while a workspace has no subscriptions: offers to fill it with sample data. */
-export function SampleDataBanner({ onAdd }: { onAdd?: () => void }) {
+export function SampleDataBanner({ onAdd, compact }: { onAdd?: () => void; compact?: boolean }) {
   const { data, isAdmin, membership, reload } = useWorkspace();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -23,13 +23,13 @@ export function SampleDataBanner({ onAdd }: { onAdd?: () => void }) {
   }
 
   return (
-    <div className={`${card} flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center`} style={{ background: "linear-gradient(135deg,rgba(255,255,255,.75),rgba(198,255,0,.25))" }}>
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-violet text-white">
+    <div className={`${card} flex flex-col items-start gap-4 sm:flex-row sm:items-center ${compact ? "p-5 lg:shrink-0 lg:gap-3 lg:px-4 lg:py-2.5" : "p-5"}`} style={{ background: "linear-gradient(135deg,rgba(255,255,255,.75),rgba(198,255,0,.25))" }}>
+      <span className={`flex shrink-0 items-center ${compact ? "size-11 lg:size-9" : "size-11"} justify-center rounded-[12px] bg-violet text-white`}>
         <Icon.Sparkles size={22} />
       </span>
-      <div className="flex-1">
-        <p className="text-[16px] font-bold text-ink">Your workspace is empty</p>
-        <p className="text-[13px] text-ink-2">
+      <div className={`flex-1 ${compact ? "lg:flex lg:min-w-0 lg:items-baseline lg:gap-2" : ""}`}>
+        <p className="shrink-0 text-[16px] font-bold text-ink">Your workspace is empty</p>
+        <p className={`text-[13px] text-ink-2 ${compact ? "lg:truncate" : ""}`}>
           Add your first subscription{isAdmin ? ", import a CSV, or load sample data to explore how Subnex works. You can clear sample data later in Settings." : ". Ask an admin to import your company’s tools."}
         </p>
         {err && <p className="mt-1 text-[13px] text-[#DB334D]">{err}</p>}
