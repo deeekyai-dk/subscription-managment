@@ -9,7 +9,7 @@ import { SampleDataBanner } from "@/components/app/SampleData";
 import { VendorMark } from "@/components/app/VendorMark";
 import { useWorkspace } from "@/components/app/Workspace";
 import {
-  daysUntil, fmtDate, inr, monthlyCost, pctChange, spendByMonth, subState, timeAgo, today,
+  daysUntil, fmtDate, inr, kpiSeries, monthlyCost, pctChange, spendByMonth, subState, timeAgo, today,
 } from "@/lib/data";
 
 function greeting(h: number) {
@@ -77,7 +77,8 @@ export default function DashboardPage() {
       const d = new Date(s.renewal_date!);
       return d.getMonth() === nextMonth.getMonth() && d.getFullYear() === nextMonth.getFullYear();
     }).length;
-    return { live, active, expiring, expired, subsBefore, people, peopleBefore, spend, trend, util, used, seats, renewSoon, top, teams, dueNextMonth, nextMonth };
+    const series = kpiSeries(data);
+    return { series, live, active, expiring, expired, subsBefore, people, peopleBefore, spend, trend, util, used, seats, renewSoon, top, teams, dueNextMonth, nextMonth };
   }, [data]);
 
   const trendPoints = useMemo(() => spendByMonth(data, Number(range)).map((p) => ({ label: p.label, value: p.value })), [data, range]);
@@ -112,14 +113,14 @@ export default function DashboardPage() {
       <SampleDataBanner compact />
 
       <div className="grid shrink-0 grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-        <KpiCard hero label="Total subscriptions" value={m.live.length} delta={pctChange(m.live.length, m.subsBefore)} icon={<Icon.Ticket size={20} />} spark={[2, 3, 2.5, 4, 3.6, 5]} />
+        <KpiCard hero label="Total subscriptions" value={m.live.length} delta={pctChange(m.live.length, m.subsBefore)} icon={<Icon.Ticket size={20} />} spark={m.series.subscriptions} />
         <KpiCard
           label="Active employees"
           value={m.people.length}
           delta={pctChange(m.people.length, m.peopleBefore)}
           icon={<Icon.Users size={20} className="text-[#0DA699]" />}
           iconBg="rgba(0,168,153,0.14)"
-          spark={[2, 2.4, 2.2, 3, 3.4, 3.9]}
+          spark={m.series.employees}
           sparkColor="#16996A"
         />
         <KpiCard
@@ -128,7 +129,7 @@ export default function DashboardPage() {
           foot="in the next 30 days"
           icon={<Icon.Calendar size={20} className="text-[#DB334D]" />}
           iconBg="rgba(219,51,77,0.14)"
-          spark={[1, 1.4, 1.2, 2, 1.8, 2.6]}
+          spark={m.series.expiring}
           sparkColor="#DB334D"
         />
         <KpiCard
@@ -148,7 +149,7 @@ export default function DashboardPage() {
           foot={`${m.used} of ${m.seats} seats used`}
           icon={<Icon.Gauge size={20} className="text-violet" />}
           iconBg="rgba(113,86,217,0.14)"
-          spark={[3, 3.2, 3.1, 3.6, 3.5, 3.9]}
+          spark={m.series.utilization}
           sparkColor="#16996A"
         />
       </div>
