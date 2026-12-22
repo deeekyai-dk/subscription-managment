@@ -7,7 +7,7 @@ import { Avatar, AvatarStack } from "@/components/brand";
 import { CopyButton } from "@/components/CopyButton";
 import { ADMIN_PANEL, ADMIN_STEPS, AuthShell, GlassCard, IconTile, Notice, Panel, StepList, TextLink } from "@/components/auth/ui";
 import { supabase } from "@/lib/supabase/client";
-import { friendlyError, isEmail } from "@/lib/flow";
+import { friendlyError, isEmail, rememberStep } from "@/lib/flow";
 import { useMe } from "@/lib/useMe";
 
 type Role = "employee" | "manager" | "finance" | "admin";
@@ -37,6 +37,7 @@ export default function InviteTeamPage() {
   const [origin, setOrigin] = useState("");
 
   useEffect(() => setOrigin(window.location.origin), []);
+  useEffect(() => rememberStep("/onboarding/invite"), []);
   useEffect(() => {
     if (memberships && !company) router.replace("/onboarding/join");
     if (!company) return;

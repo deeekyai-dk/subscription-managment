@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { ADMIN_PANEL, ADMIN_STEPS, AuthShell, ChoiceRow, GlassCard, Notice, Panel, StepList, TextLink } from "@/components/auth/ui";
 import { supabase } from "@/lib/supabase/client";
 import { CATEGORIES, DEFAULT_ANSWERS, GOALS, MAX_GOALS, ROLES, TEAM_SIZES, type OnboardingAnswers } from "@/lib/onboarding";
-import { friendlyError } from "@/lib/flow";
+import { friendlyError, rememberStep } from "@/lib/flow";
 import { useMe } from "@/lib/useMe";
 
 const QUESTIONS = [
@@ -24,6 +24,8 @@ export default function SetupPage() {
   const [a, setA] = useState<OnboardingAnswers>({ ...DEFAULT_ANSWERS, categories: [], goals: [] });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => rememberStep("/onboarding/setup"), []);
 
   useEffect(() => {
     if (memberships && !company) router.replace("/onboarding/join");

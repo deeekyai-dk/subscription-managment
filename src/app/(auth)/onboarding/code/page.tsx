@@ -7,7 +7,7 @@ import { LetterTile } from "@/components/brand";
 import { AuthShell, BackLink, GlassCard, JOIN_PANEL, JOIN_STEPS, Notice, Panel, Pill, StepList, TextLink } from "@/components/auth/ui";
 import { PanelCompany, membersLabel } from "@/components/auth/CompanyBits";
 import { supabase } from "@/lib/supabase/client";
-import { friendlyError } from "@/lib/flow";
+import { applyChosenRole, friendlyError, rememberStep } from "@/lib/flow";
 import { useMe } from "@/lib/useMe";
 
 type Match = { id: string; name: string; domain: string | null; member_count: number };
@@ -22,6 +22,8 @@ export default function JoinCodePage() {
   const [error, setError] = useState<string | null>(null);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
   const code = chars.join("");
+
+  useEffect(() => rememberStep("/onboarding/code"), []);
 
   useEffect(() => {
     if (code.length < LEN) return setMatch(undefined);
@@ -52,12 +54,13 @@ export default function JoinCodePage() {
     setError(null);
     if (!match) return setError(code.length < LEN ? "Enter the full 8-character code." : "That code doesn’t match any company. Check it with your IT admin.");
     setBusy(true);
-    const { error } = await supabase().rpc("join_with_code", { p_code: `${code.slice(0, 4)}-${code.slice(4)}` });
+    const { data: cid, error } = await supabase().rpc("join_with_code", { p_code: `${code.slice(0, 4)}-${code.slice(4)}` });
     if (error) {
       setBusy(false);
       return setError(friendlyError(error.message));
     }
-    router.replace("/onboarding/role");
+    if (cid) await applyChosenRole(cid as string);
+    router.replace("/dashboard");
   }
 
   const box = (i: number) => (
@@ -84,8 +87,8 @@ export default function JoinCodePage() {
   return (
     <AuthShell
       onSubmit={join}
-      eyebrow="Step 3 of 4"
-      progress={{ step: 3, total: 4 }}
+      eyebrow="Step 4 of 4"
+      progress={{ step: 4, total: 4 }}
       topRight={<BackLink href="/onboarding/join" />}
       title="Enter your company code"
       subtitle="Ask your IT admin for it. Admins find it in Settings under Team."
@@ -111,7 +114,7 @@ export default function JoinCodePage() {
               <p className="text-[14px] leading-6 text-ink/80">Admins find it in Settings under Team. It looks like ACME-4821.</p>
             </GlassCard>
           )}
-          <StepList steps={JOIN_STEPS} current={3} />
+          <StepList steps={JOIN_STEPS} current={4} />
         </Panel>
       }
     >

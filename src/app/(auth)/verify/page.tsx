@@ -93,15 +93,15 @@ export default function VerifyPage() {
         <GlassCard label="Keeping your company safe">
           <p className="text-[14px] leading-6 text-ink/80">Only verified emails can see company data. The code expires in 1 hour.</p>
         </GlassCard>
-        <StepList steps={flow === "invite" ? INVITE_STEPS : JOIN_STEPS} current={flow === "invite" ? 1 : 2} />
+        <StepList steps={flow === "invite" ? INVITE_STEPS : JOIN_STEPS} current={flow === "invite" ? 2 : 3} />
       </Panel>
     );
 
   return (
     <AuthShell
       onSubmit={() => verify()}
-      eyebrow={flow === "invite" ? "Verify your email" : `Step 2 of ${total}`}
-      progress={flow === "invite" ? undefined : { step: 2, total }}
+      eyebrow={flow === "invite" ? "Verify your email" : `Step ${flow === "join" ? 3 : 2} of ${total}`}
+      progress={flow === "invite" ? undefined : { step: flow === "join" ? 3 : 2, total }}
       topRight={<BackLink href={flow === "invite" && token ? `/invite/${token}` : `/signup?flow=${flow}`} />}
       title="Check your inbox"
       subtitle={`We sent a 6-digit code to ${email || "your email"}. Enter it below to verify your email.`}

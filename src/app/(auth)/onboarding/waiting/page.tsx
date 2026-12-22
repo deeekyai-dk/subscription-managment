@@ -7,6 +7,7 @@ import { AuthShell, InfoCard, JOIN_PANEL, JOIN_STEPS, Notice, Panel, Pill, StepL
 import { PanelCompany } from "@/components/auth/CompanyBits";
 import { supabase } from "@/lib/supabase/client";
 import { useMe } from "@/lib/useMe";
+import { rememberStep } from "@/lib/flow";
 
 export default function WaitingPage() {
   const router = useRouter();
@@ -15,9 +16,11 @@ export default function WaitingPage() {
   const [checking, setChecking] = useState(false);
   const [note, setNote] = useState<string | null>(null);
 
+  useEffect(() => rememberStep("/onboarding/waiting"), []);
+
   useEffect(() => {
     if (!memberships) return;
-    if (memberships.some((m) => m.status === "active")) router.replace("/onboarding/role");
+    if (memberships.some((m) => m.status === "active")) router.replace("/dashboard");
     else if (!pending) router.replace("/onboarding/join");
   }, [memberships, pending, router]);
 
@@ -52,8 +55,8 @@ export default function WaitingPage() {
 
   return (
     <AuthShell
-      eyebrow="Step 3 of 4"
-      progress={{ step: 3, total: 4 }}
+      eyebrow="Step 4 of 4"
+      progress={{ step: 4, total: 4 }}
       topRight={<TextLink onClick={signOut}>Sign out</TextLink>}
       title="Waiting for admin approval"
       subtitle={`We’ve asked ${pending?.company_name ?? "your company"}’s admins to let you in. This usually takes less than a day.`}
@@ -71,7 +74,7 @@ export default function WaitingPage() {
               }
             />
           )}
-          <StepList steps={JOIN_STEPS} current={3} />
+          <StepList steps={JOIN_STEPS} current={4} />
         </Panel>
       }
     >
