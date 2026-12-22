@@ -39,7 +39,7 @@ export default function StartPage() {
       }
       title="How do you want to start?"
       subtitle="Pick one. You can still invite people or join another company later."
-      primary={{ label: "Continue", onClick: () => router.push(`/signup?flow=${choice}`) }}
+      primary={{ label: "Continue", onClick: () => router.push(choice === "join" ? "/start/role" : "/signup?flow=create") }}
       panel={
         <Panel title="Get started with Subnex" text="Create a workspace for your company, or join the one your team already uses." footnote="You can join more companies or switch workspaces later.">
           <GlassCard label="Two ways in">
@@ -70,7 +70,7 @@ export default function StartPage() {
               role="radio"
               aria-checked={on}
               onClick={() => setChoice(o.id)}
-              onDoubleClick={() => router.push(`/signup?flow=${o.id}`)}
+              onDoubleClick={() => router.push(o.id === "join" ? "/start/role" : "/signup?flow=create")}
               className={`flex flex-col gap-4 rounded-[20px] border p-5 text-left transition ${
                 on ? "border-violet bg-white/90 shadow-[0_10px_24px_rgba(113,86,217,0.12)]" : "border-[#c8c4c4]/90 bg-white/45 hover:bg-white/65"
               }`}

@@ -4,11 +4,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import {
-  ADMIN_PANEL, ADMIN_STEPS, AuthShell, Divider, Field, GlassCard, JOIN_PANEL, JOIN_STEPS, Notice, Panel, PasswordField,
+  ADMIN_PANEL, ADMIN_STEPS, AuthShell, BackLink, Divider, Field, GlassCard, JOIN_PANEL, JOIN_STEPS, Notice, Panel, PasswordField,
   SocialButtons, StepList, TextLink, passwordScore,
 } from "@/components/auth/ui";
 import { supabase } from "@/lib/supabase/client";
-import { afterVerify, callbackUrl, emailDomain, friendlyError, isEmail, isWorkDomain, signInWith, type Flow } from "@/lib/flow";
+import { afterVerify, callbackUrl, chosenRole, emailDomain, friendlyError, isEmail, isJoinRole, isWorkDomain, signInWith, type Flow } from "@/lib/flow";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -24,6 +24,8 @@ export default function SignUpPage() {
 
   const domain = emailDomain(email);
   const total = flow === "create" ? 5 : 4;
+  const step = flow === "create" ? 1 : 2;
+  const roleParam = params.get("role");
   const next = flow === "join" && wantsCode ? "/onboarding/code" : afterVerify(flow);
 
   const errors = {
@@ -40,7 +42,7 @@ export default function SignUpPage() {
     const { data, error } = await supabase().auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { full_name: name.trim() }, emailRedirectTo: callbackUrl(next) },
+      options: { data: { full_name: name.trim(), ...(flow === "join" ? { requested_role: isJoinRole(roleParam) ? roleParam : (chosenRole() ?? undefined) } : {}) }, emailRedirectTo: callbackUrl(next) },
     });
     if (error) {
       setBusy(false);
@@ -76,15 +78,15 @@ export default function SignUpPage() {
         <GlassCard label="Three ways to join">
           <p className="text-[14px] leading-6 text-ink/80">We match your work email to your company, or you can enter the code your IT admin shared.</p>
         </GlassCard>
-        <StepList steps={JOIN_STEPS} current={1} />
+        <StepList steps={JOIN_STEPS} current={2} />
       </Panel>
     );
 
   return (
     <AuthShell
       onSubmit={submit}
-      eyebrow={`Step 1 of ${total}`}
-      progress={{ step: 1, total }}
+      eyebrow={`Step ${step} of ${total}`}
+      progress={{ step, total }}
       topRight={
         <>
           Already have an account? <TextLink href="/signin">Sign in</TextLink>
@@ -94,7 +96,11 @@ export default function SignUpPage() {
       subtitle="Use your work email so your teammates can find your company later."
       primary={{ label: "Create account", submit: true, loading: busy }}
       footerLeft={
-        <TextLink href="/start">{flow === "create" ? "Joining a company instead?" : "Creating a company instead?"}</TextLink>
+        flow === "join" ? (
+          <BackLink href={`/start/role${isJoinRole(roleParam) ? `?role=${roleParam}` : ""}`} />
+        ) : (
+          <TextLink href="/start">Joining a company instead?</TextLink>
+        )
       }
       panel={panel}
     >

@@ -239,8 +239,8 @@ export function StepList({ steps, current }: { steps: string[]; current: number 
 }
 
 export const ADMIN_STEPS = ["Create account", "Verify email", "Company details", "Set up workspace", "Invite team"];
-export const JOIN_STEPS = ["Create account", "Verify email", "Join company", "Your role"];
-export const INVITE_STEPS = ["Accept invite", "Your role"];
+export const JOIN_STEPS = ["Your role", "Create account", "Verify email", "Join company"];
+export const INVITE_STEPS = ["Accept invite", "Verify email"];
 
 export const ADMIN_PANEL = {
   title: "Create your company workspace",

@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const STEP_COOKIE = "subnex_step";
+
 /** Pages anyone can open without signing in. */
 const PUBLIC = ["/signin", "/start", "/signup", "/auth", "/invite", "/forgot"];
 
@@ -34,13 +36,43 @@ export async function proxy(request: NextRequest) {
     url.search = path === "/" ? "" : `?next=${encodeURIComponent(path)}`;
     return NextResponse.redirect(url);
   }
-  if (signedIn && (path === "/" || path === "/signin")) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    url.search = "";
-    return NextResponse.redirect(url);
+  if (signedIn) {
+    const target = signedInTarget(request, path);
+    if (target && target !== path + request.nextUrl.search) {
+      const url = request.nextUrl.clone();
+      const [p, q] = target.split("?");
+      url.pathname = p;
+      url.search = q ? `?${q}` : "";
+      return NextResponse.redirect(url);
+    }
   }
   return response;
+}
+
+/**
+ * Where a signed-in person should go instead of a sign-in or sign-up page.
+ * Back from an onboarding step lands on these pages, so send them to their
+ * current step rather than straight to the dashboard.
+ */
+function signedInTarget(request: NextRequest, path: string): string | null {
+  const q = request.nextUrl.searchParams;
+  const raw = request.cookies.get(STEP_COOKIE)?.value;
+  const saved = raw ? decodeURIComponent(raw) : "";
+  const step = /^\/onboarding\/[a-z]+$/.test(saved) ? saved : null;
+
+  if (path === "/" || path === "/signin") {
+    const next = q.get("next");
+    if (next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\")) return next;
+    return step ?? "/dashboard";
+  }
+  if (path === "/signup" || path === "/verify") {
+    const flow = q.get("flow");
+    const token = q.get("token");
+    if (flow === "invite" && token && /^[\w-]+$/.test(token)) return `/invite/${token}?accept=1`;
+    if (flow === "join") return q.get("code") === "1" ? "/onboarding/code" : step === "/onboarding/waiting" ? step : "/onboarding/join";
+    return step && step !== "/onboarding/join" && step !== "/onboarding/code" && step !== "/onboarding/waiting" ? step : "/onboarding/company";
+  }
+  return null;
 }
 
 export const config = {

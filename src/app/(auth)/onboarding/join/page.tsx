@@ -7,7 +7,7 @@ import { AvatarStack, LetterTile } from "@/components/brand";
 import { AuthShell, BackLink, ChoiceRow, JOIN_PANEL, JOIN_STEPS, Notice, Panel, Spinner, StepList, GlassCard } from "@/components/auth/ui";
 import { PanelCompany, membersLabel } from "@/components/auth/CompanyBits";
 import { supabase } from "@/lib/supabase/client";
-import { friendlyError } from "@/lib/flow";
+import { applyChosenRole, friendlyError, rememberStep } from "@/lib/flow";
 import { useMe } from "@/lib/useMe";
 
 type Found = { id: string; name: string; domain: string | null; member_count: number; admin_names: string[] };
@@ -19,6 +19,8 @@ export default function JoinCompanyPage() {
   const [choice, setChoice] = useState<"request" | "code" | "create">("request");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => rememberStep("/onboarding/join"), []);
 
   useEffect(() => {
     if (!memberships) return;
@@ -44,6 +46,7 @@ export default function JoinCompanyPage() {
       setBusy(false);
       return setError(friendlyError(error.message));
     }
+    await applyChosenRole(found.id);
     router.replace("/onboarding/waiting");
   }
 
@@ -51,8 +54,8 @@ export default function JoinCompanyPage() {
 
   return (
     <AuthShell
-      eyebrow="Step 3 of 4"
-      progress={{ step: 3, total: 4 }}
+      eyebrow="Step 4 of 4"
+      progress={{ step: 4, total: 4 }}
       topRight={<BackLink href="/start" />}
       title={loading ? "Looking for your company…" : found ? "We found your company" : "Join your company"}
       subtitle={
@@ -85,7 +88,7 @@ export default function JoinCompanyPage() {
               <p className="text-[14px] leading-6 text-ink/80">Ask your IT admin for an invite link or the company join code.</p>
             </GlassCard>
           )}
-          <StepList steps={JOIN_STEPS} current={3} />
+          <StepList steps={JOIN_STEPS} current={4} />
         </Panel>
       }
     >

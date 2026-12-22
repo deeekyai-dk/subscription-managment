@@ -6,7 +6,7 @@ import { Icon } from "@/components/icons";
 import { LetterTile } from "@/components/brand";
 import { ADMIN_PANEL, ADMIN_STEPS, AuthShell, BackLink, Field, GlassCard, IconTile, Notice, Panel, Pill, StepList } from "@/components/auth/ui";
 import { supabase } from "@/lib/supabase/client";
-import { emailDomain, friendlyError, isWorkDomain } from "@/lib/flow";
+import { emailDomain, friendlyError, isWorkDomain, rememberStep } from "@/lib/flow";
 import { useMe } from "@/lib/useMe";
 
 const INDUSTRIES = ["Software & tech", "Finance", "Healthcare", "Retail", "Manufacturing", "Education", "Other"];
@@ -24,6 +24,8 @@ export default function CompanyDetailsPage() {
 
   const myDomain = me ? emailDomain(me.email) : "";
   const work = isWorkDomain(myDomain);
+
+  useEffect(() => rememberStep("/onboarding/company"), []);
 
   useEffect(() => {
     if (me && !domain && work) setDomain(myDomain);

@@ -62,7 +62,7 @@ export default function AcceptInvitePage() {
       setBusy(false);
       return setError(friendlyError(error.message));
     }
-    router.replace("/onboarding/role");
+    router.replace("/dashboard");
   }
 
   // Coming back from email verification: accept straight away.

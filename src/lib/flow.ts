@@ -96,3 +96,54 @@ export function friendlyError(msg: string) {
   if (m.includes("password should be")) return "Use at least 8 characters for your password.";
   return msg;
 }
+
+/* ---------- role chosen before sign-up (join flow) ---------- */
+
+export type JoinRole = "employee" | "manager" | "finance" | "admin";
+const ROLE_KEY = "subnex.role";
+const JOIN_ROLE_IDS: JoinRole[] = ["employee", "manager", "finance", "admin"];
+
+export function isJoinRole(v: unknown): v is JoinRole {
+  return typeof v === "string" && (JOIN_ROLE_IDS as string[]).includes(v);
+}
+
+export function saveChosenRole(role: JoinRole) {
+  try {
+    localStorage.setItem(ROLE_KEY, role);
+  } catch {}
+}
+
+export function chosenRole(): JoinRole | null {
+  try {
+    const v = localStorage.getItem(ROLE_KEY);
+    return isJoinRole(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Applies the role picked at the start of the join flow once the person has a membership. */
+export async function applyChosenRole(companyId: string) {
+  const sb = supabase();
+  const { data } = await sb.auth.getUser();
+  const fromAccount = data.user?.user_metadata?.requested_role;
+  const role = isJoinRole(fromAccount) ? fromAccount : chosenRole();
+  if (!role) return;
+  await sb.rpc("set_my_role", { p_company: companyId, p_role: role });
+  try {
+    localStorage.removeItem(ROLE_KEY);
+  } catch {}
+}
+
+/* ---------- where the person is in onboarding ---------- */
+
+/** Cookie the proxy reads so Back or /signin returns to the current onboarding step, not the dashboard. */
+export const STEP_COOKIE = "subnex_step";
+
+export function rememberStep(path: string) {
+  document.cookie = `${STEP_COOKIE}=${encodeURIComponent(path)}; path=/; max-age=86400; samesite=lax`;
+}
+
+export function clearStep() {
+  if (document.cookie.includes(`${STEP_COOKIE}=`)) document.cookie = `${STEP_COOKIE}=; path=/; max-age=0; samesite=lax`;
+}

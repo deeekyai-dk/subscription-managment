@@ -9,6 +9,7 @@ import { VendorMark } from "@/components/app/VendorMark";
 import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
 import { daysUntil } from "@/lib/data";
+import { clearStep } from "@/lib/flow";
 
 export const NAV = [
   { href: "/dashboard", label: "Home", icon: "Home" },
@@ -28,6 +29,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+  // Onboarding is finished once the app opens, so /signin and Back no longer return to a setup step.
+  useEffect(() => clearStep(), []);
 
   const nav = (
     <nav aria-label="Main" className="flex flex-col gap-1.5 px-5">
