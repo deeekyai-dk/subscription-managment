@@ -47,8 +47,8 @@ export function SpendChart({ points, height = 120, fill = false }: { points: { l
         </defs>
         {(empty ? [0] : [0, 0.5, 1]).map((f) => (
           <g key={f}>
-            <line x1={padL} x2={W - padR} y1={y(top * f)} y2={y(top * f)} stroke="#1E1A2E" strokeOpacity="0.08" />
-            <text x={0} y={y(top * f) + 4} fontSize="11" fill="#6B6585">
+            <line x1={padL} x2={W - padR} y1={y(top * f)} y2={y(top * f)} stroke="var(--color-ink)" strokeOpacity="0.08" />
+            <text x={0} y={y(top * f) + 4} fontSize="11" fill="var(--color-muted)">
               {inrShort(top * f)}
             </text>
           </g>

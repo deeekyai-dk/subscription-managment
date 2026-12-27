@@ -147,7 +147,7 @@ export default function FinancePage() {
             <Donut
               size={210}
               stroke={26}
-              parts={budget ? [{ v: used, c: "url(#budgetGrad)" }, { v: 100 - used, c: "#DCD8EC" }] : [{ v: 100, c: "#DCD8EC" }]}
+              parts={budget ? [{ v: used, c: "url(#budgetGrad)" }, { v: 100 - used, c: "var(--bar-track, #DCD8EC)" }] : [{ v: 100, c: "var(--bar-track, #DCD8EC)" }]}
               grad
               center={
                 budget ? (
@@ -301,8 +301,8 @@ function BarChart({ bars, budget }: { bars: { label: string; value: number; fore
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Monthly spend against budget">
       {[0, 0.25, 0.5, 0.75, 1].map((f) => (
         <g key={f}>
-          <line x1={padL} x2={W} y1={y(top * f)} y2={y(top * f)} stroke="#1E1A2E" strokeOpacity={0.07} />
-          <text x={0} y={y(top * f) + 4} fontSize={11} fill="#6B6585">
+          <line x1={padL} x2={W} y1={y(top * f)} y2={y(top * f)} stroke="var(--color-ink)" strokeOpacity={0.07} />
+          <text x={0} y={y(top * f) + 4} fontSize={11} fill="var(--color-muted)">
             {inrShort(top * f)}
           </text>
         </g>
@@ -322,7 +322,7 @@ function BarChart({ bars, budget }: { bars: { label: string; value: number; fore
         return (
           <g key={b.label + i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
             <rect x={padL + slot * i} y={0} width={slot} height={H} fill="transparent" />
-            <rect x={x} y={y(b.value)} width={w} height={Math.max(0, H - padB - y(b.value))} rx={8} fill={b.forecast ? "#D9D1F6" : active ? "#7156D9" : "#A796EA"} />
+            <rect x={x} y={y(b.value)} width={w} height={Math.max(0, H - padB - y(b.value))} rx={8} fill={b.forecast ? "var(--forecast-bar, #D9D1F6)" : active ? "#7156D9" : "#A796EA"} />
             <text x={x + w / 2} y={H - 6} fontSize={12} textAnchor="middle" fill={active ? "#7156D9" : "#6B6585"} fontWeight={active ? 600 : 400}>
               {b.label}
             </text>

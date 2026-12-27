@@ -33,7 +33,7 @@ export function GradientTile({ color = "violet", children, size = 36 }: { color?
 }
 
 export function Card({ children, className = "", pad = true }: { children: ReactNode; className?: string; pad?: boolean }) {
-  return <section className={`${card} ${pad ? "p-5 lg:px-6" : ""} flex min-w-0 flex-col gap-3.5 ${className}`}>{children}</section>;
+  return <section className={`${card} card-hover ${pad ? "p-5 lg:px-6" : ""} flex min-w-0 flex-col gap-3.5 ${className}`}>{children}</section>;
 }
 
 export function CardHeader({
@@ -99,7 +99,7 @@ export function Button({
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "ghost" | "danger"; icon?: ReactNode }) {
   const v =
     variant === "primary"
-      ? "bg-violet text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.45)] hover:bg-[#6247cc]"
+      ? "btn-shine bg-violet text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.45)] hover:bg-[#6247cc] hover:shadow-[0_10px_22px_-6px_rgba(113,86,217,0.55)]"
       : variant === "danger"
         ? "bg-[#DB334D] text-white hover:bg-[#c42a43]"
         : variant === "ghost"
@@ -109,7 +109,7 @@ export function Button({
     <button
       type="button"
       {...rest}
-      className={`inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] px-4 text-[14px] font-medium transition hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-55 ${v} ${className}`}
+      className={`inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[12px] px-4 text-[14px] font-medium transition duration-200 hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-55 ${v} ${className}`}
     >
       {icon}
       {children}
@@ -368,7 +368,7 @@ export function Td({ children, className = "" }: { children?: ReactNode; classNa
   return <td className={`px-3 py-3 align-middle text-[14px] text-ink ${className}`}>{children}</td>;
 }
 
-export function Bar({ pct, color = "#8C76DD", track = "#D8D5E7", height = 6 }: { pct: number; color?: string; track?: string; height?: number }) {
+export function Bar({ pct, color = "#8C76DD", track = "var(--bar-track, #D8D5E7)", height = 6 }: { pct: number; color?: string; track?: string; height?: number }) {
   return (
     <span className="block w-full overflow-hidden rounded-full" style={{ background: track, height }}>
       <span className="animate-grow-x block h-full rounded-full transition-[width] duration-700" style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }} />
