@@ -293,7 +293,9 @@ function BarChart({ bars, budget }: { bars: { label: string; value: number; fore
   const padL = 40;
   const padB = 24;
   const top = niceMax(Math.max(budget * 1.15, ...bars.map((b) => b.value), 1));
-  const y = (v: number) => 10 + (1 - v / top) * (H - padB - 10);
+  // Room above the tallest bar so its value label never gets cut off.
+  const padT = 36;
+  const y = (v: number) => padT + (1 - v / top) * (H - padB - padT);
   const slot = (W - padL) / bars.length;
   const cur = bars.findIndex((b) => b.forecast) - 1;
   const sel = hover ?? cur;
@@ -310,9 +312,6 @@ function BarChart({ bars, budget }: { bars: { label: string; value: number; fore
       {budget > 0 && (
         <g>
           <line x1={padL} x2={W} y1={y(budget)} y2={y(budget)} stroke="#FF4F79" strokeWidth={1.5} strokeDasharray="6 5" />
-          <text x={padL + 4} y={y(budget) - 6} fontSize={11} fill="#DB334D" fontWeight={600}>
-            Budget {inrShort(budget)}
-          </text>
         </g>
       )}
       {bars.map((b, i) => {
@@ -328,8 +327,8 @@ function BarChart({ bars, budget }: { bars: { label: string; value: number; fore
             </text>
             {active && (
               <g>
-                <rect x={x + w / 2 - 34} y={y(b.value) - 30} width={68} height={22} rx={6} fill="#1E1A2E" />
-                <text x={x + w / 2} y={y(b.value) - 15} fontSize={11} textAnchor="middle" fill="#fff" fontWeight={600}>
+                <rect x={x + w / 2 - 34} y={Math.max(2, y(b.value) - 30)} width={68} height={22} rx={6} fill="#1E1A2E" />
+                <text x={x + w / 2} y={Math.max(2, y(b.value) - 30) + 15} fontSize={11} textAnchor="middle" fill="#fff" fontWeight={600}>
                   {inrShort(b.value)}
                   {b.forecast ? "*" : ""}
                 </text>
@@ -338,6 +337,15 @@ function BarChart({ bars, budget }: { bars: { label: string; value: number; fore
           </g>
         );
       })}
+      {budget > 0 && (
+        // Drawn after the bars, on a small pill, so the bars never cover it.
+        <g pointerEvents="none">
+          <rect x={padL + 2} y={y(budget) - 19} width={78} height={16} rx={5} fill="var(--color-white)" fillOpacity={0.92} />
+          <text x={padL + 8} y={y(budget) - 7} fontSize={11} fill="#DB334D" fontWeight={600}>
+            Budget {inrShort(budget)}
+          </text>
+        </g>
+      )}
     </svg>
   );
 }
