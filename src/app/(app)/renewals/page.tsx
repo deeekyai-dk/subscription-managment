@@ -545,9 +545,13 @@ Thanks`;
           <Button
             icon={<Icon.Copy size={16} />}
             onClick={async () => {
-              await navigator.clipboard.writeText(text);
-              onToast("Copied. Paste it into your email to the vendor.");
-              onClose();
+              try {
+                await navigator.clipboard.writeText(text);
+                onToast("Copied. Paste it into your email to the vendor.");
+                onClose();
+              } catch {
+                onToast("Copy blocked by the browser. Select the message and copy it by hand.");
+              }
             }}
           >
             Copy message

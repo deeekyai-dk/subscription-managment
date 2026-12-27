@@ -51,8 +51,13 @@ export default function ReportsPage() {
   }
 
   async function share(r: Report) {
-    await navigator.clipboard.writeText(`${location.origin}/reports?run=${r.id}`);
-    setToast("Link copied. Anyone in your workspace can open it.");
+    const link = `${location.origin}/reports?run=${r.id}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setToast("Link copied. Anyone in your workspace can open it.");
+    } catch {
+      setToast(`Copy blocked by the browser. Link: ${link}`);
+    }
   }
 
   return (
