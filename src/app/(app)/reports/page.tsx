@@ -223,7 +223,7 @@ function Preview({ t }: { t: Template }) {
         <span className="mt-auto flex h-[70px] items-end gap-2">
           {m.map((x, i) => (
             <span key={x.key} className="flex flex-1 flex-col items-center gap-1">
-              <span className="w-full rounded-t-[5px]" style={{ height: `${Math.max(6, (x.value / max) * 56)}px`, background: i === 5 ? "#7156D9" : "#D3C9F6" }} />
+              <span className="w-full rounded-t-[5px]" style={{ height: `${Math.max(6, (x.value / max) * 56)}px`, background: i === 5 ? "#7156D9" : "var(--forecast-bar, #D3C9F6)" }} />
               <span className={`text-[9px] ${i === 5 ? "font-semibold text-violet" : "text-muted"}`}>{x.label}</span>
             </span>
           ))}

@@ -10,6 +10,7 @@ import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
 import { daysUntil } from "@/lib/data";
 import { clearStep } from "@/lib/flow";
+import { useTheme } from "@/lib/theme";
 
 export const NAV = [
   { href: "/dashboard", label: "Home", icon: "Home" },
@@ -42,11 +43,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             key={n.href}
             href={n.href}
             aria-current={on ? "page" : undefined}
-            className={`group flex h-10 items-center gap-3.5 whitespace-nowrap rounded-[12px] px-4 text-[15px] transition ${
-              on ? "bg-violet font-medium text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.3)]" : "text-ink hover:bg-white/60"
+            className={`group flex h-10 items-center gap-3.5 whitespace-nowrap rounded-[12px] px-4 text-[15px] transition active:scale-[0.97] ${
+              on ? "animate-nav bg-violet font-medium text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.3)]" : "text-ink hover:translate-x-0.5 hover:bg-white/60"
             }`}
           >
-            <Ico size={22} className={`shrink-0 transition-transform duration-200 ${on ? "" : "group-hover:-translate-y-px group-hover:scale-110"}`} />
+            <Ico size={22} className={`shrink-0 transition-transform duration-200 ${on ? "animate-pop" : "group-hover:-translate-y-px group-hover:scale-110"}`} />
             {n.label}
           </Link>
         );
@@ -55,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-[calc(100dvh/var(--appz,1))] bg-lavender" style={{ zoom: "var(--appz, 1)" }}>
+    <div className="app-theme min-h-[calc(100dvh/var(--appz,1))] bg-lavender" style={{ zoom: "var(--appz, 1)" }}>
       {/* Sidebar panel (white 60%, Figma "Sidebar / Panel") */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col rounded-r-[20px] border border-white/90 bg-white/60 shadow-[6px_0_24px_-8px_rgba(113,86,217,0.08)] lg:flex">
         <Link href="/dashboard" className="flex h-[72px] items-center px-9" aria-label="Subnex home">
@@ -99,6 +100,7 @@ function TopBar({ onMenu }: { onMenu: () => void }) {
       </span>
       <GlobalSearch />
       <div className="ml-auto flex items-center gap-5">
+        <ThemeToggle />
         <Notifications />
         <ProfileMenu />
       </div>
@@ -173,6 +175,23 @@ function useOutside(ref: React.RefObject<HTMLElement | null>, close: () => void)
   }, [ref, close]);
 }
 
+function ThemeToggle() {
+  const { dark, setTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      title={dark ? "Light mode" : "Dark mode"}
+      className="relative flex size-9 items-center justify-center overflow-hidden rounded-full text-ink transition hover:bg-ink/8"
+    >
+      <span key={dark ? "moon" : "sun"} className="animate-spin-in flex">
+        {dark ? <Icon.Moon size={21} /> : <Icon.Sun size={22} />}
+      </span>
+    </button>
+  );
+}
+
 function Notifications() {
   const { data, isAdmin } = useWorkspace();
   const [open, setOpen] = useState(false);
@@ -198,9 +217,9 @@ function Notifications() {
   ];
   return (
     <div className="relative" ref={ref}>
-      <button type="button" className="relative flex" aria-label={`Notifications, ${items.length} new`} onClick={() => setOpen((o) => !o)}>
-        <Icon.Bell size={24} />
-        {items.length > 0 && <span className="absolute right-0.5 top-0.5 size-[7px] rounded-full bg-violet ring-2 ring-lavender" />}
+      <button type="button" className="group relative flex" aria-label={`Notifications, ${items.length} new`} onClick={() => setOpen((o) => !o)}>
+        <Icon.Bell size={24} className="origin-top group-hover:animate-wiggle" />
+        {items.length > 0 && <span className="animate-dot absolute right-0.5 top-0.5 size-[7px] rounded-full bg-violet ring-2 ring-lavender" />}
       </button>
       {open && (
         <div className="absolute right-0 top-10 w-[320px] overflow-hidden rounded-[16px] border border-white bg-[#F8F7FD] shadow-[0_18px_40px_-12px_rgba(40,20,120,0.3)]">

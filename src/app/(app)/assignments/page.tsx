@@ -15,7 +15,7 @@ import { seatsUsed, timeAgo, type Subscription } from "@/lib/data";
 
 const COLS = 12;
 // Fewer seats -> more seats (share of the team that has the app).
-const SHADES = ["#E4E0F3", "#CBC1F2", "#A796EA", "#8C76DD", "#7156D9"];
+const SHADES = ["var(--heat-0, #E4E0F3)", "var(--heat-1, #CBC1F2)", "var(--heat-2, #A796EA)", "var(--heat-3, #8C76DD)", "var(--heat-4, #7156D9)"];
 
 export default function AssignmentsPage() {
   const { data, canEdit, reload, log, membership } = useWorkspace();
@@ -143,7 +143,7 @@ export default function AssignmentsPage() {
                             onClick={() => setCell({ team, sub: s })}
                             aria-label={`${team}, ${s.name}: ${n} seats`}
                             className="flex h-[38px] w-full min-w-[56px] items-center justify-center rounded-[8px] text-[14px] font-semibold transition hover:ring-2 hover:ring-violet/40"
-                            style={n ? { background: shade, color: share >= 0.4 ? "#fff" : "#5B45C2" } : { background: "rgba(216,213,231,0.6)", color: "#7A7494" }}
+                            style={n ? { background: shade, color: share >= 0.4 ? "#fff" : "var(--heat-ink, #5B45C2)" } : { background: "var(--heat-empty, rgba(216,213,231,0.6))", color: "var(--color-muted)" }}
                           >
                             {n || "–"}
                           </button>

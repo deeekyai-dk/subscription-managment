@@ -11,12 +11,14 @@ import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
 import { callbackUrl, emailDomain, isEmail } from "@/lib/flow";
 import { fmtDate, timeAgo, type Member } from "@/lib/data";
+import { useTheme, type ThemeChoice } from "@/lib/theme";
 
-type Section = "company" | "members" | "notifications" | "data" | "security";
+type Section = "company" | "members" | "notifications" | "appearance" | "data" | "security";
 const SECTIONS: { id: Section; label: string; icon: keyof typeof Icon }[] = [
   { id: "company", label: "Company profile", icon: "Building" },
   { id: "members", label: "Members & roles", icon: "Users" },
   { id: "notifications", label: "Notifications", icon: "Bell" },
+  { id: "appearance", label: "Appearance", icon: "Sun" },
   { id: "data", label: "Workspace data", icon: "Box" },
   { id: "security", label: "Security", icon: "Lock" },
 ];
@@ -182,6 +184,7 @@ export default function SettingsPage() {
 
           {section === "members" && <MembersSection onToast={setToast} />}
           {section === "notifications" && <NotificationsSection onToast={setToast} />}
+          {section === "appearance" && <AppearanceSection />}
           {section === "data" && <DataSection onToast={setToast} />}
           {section === "security" && <SecuritySection onToast={setToast} />}
         </div>
@@ -611,6 +614,78 @@ function DataSection({ onToast }: { onToast: (m: string) => void }) {
         </Modal>
       )}
     </Card>
+  );
+}
+
+const THEMES: { id: ThemeChoice; label: string; text: string; icon: keyof typeof Icon }[] = [
+  { id: "light", label: "Light", text: "Bright lavender", icon: "Sun" },
+  { id: "dark", label: "Dark", text: "Easy on the eyes", icon: "Moon" },
+  { id: "system", label: "System", text: "Match your device", icon: "Monitor" },
+];
+
+function AppearanceSection() {
+  const { choice, setTheme } = useTheme();
+  return (
+    <Card>
+      <CardHeader icon={<Icon.Sun size={20} />} color="orange" title="Appearance" subtitle="Only changes how Subnex looks for you" />
+      <div role="radiogroup" aria-label="Theme" className="grid gap-3 sm:grid-cols-3">
+        {THEMES.map((t) => {
+          const on = choice === t.id;
+          const Ico = Icon[t.icon] as (p: { size?: number }) => React.ReactElement;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setTheme(t.id)}
+              className={`group flex flex-col gap-3 rounded-[16px] border p-3 text-left transition duration-200 hover:-translate-y-0.5 ${
+                on ? "border-violet bg-violet/10 shadow-[0_10px_24px_-10px_rgba(113,86,217,0.45)]" : "border-white/85 bg-white/50 hover:bg-white/70"
+              }`}
+            >
+              <ThemePreview kind={t.id} />
+              <span className="flex items-center gap-2">
+                <span className={`flex size-8 items-center justify-center rounded-[10px] transition group-hover:rotate-12 ${on ? "bg-violet text-white" : "bg-violet/12 text-violet"}`}>
+                  <Ico size={17} />
+                </span>
+                <span className="flex flex-col">
+                  <span className="text-[14px] font-semibold text-ink">{t.label}</span>
+                  <span className="text-[12px] text-muted">{t.text}</span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </Card>
+  );
+}
+
+/** Tiny picture of the app in each theme (fixed colours, so it looks the same in either mode). */
+function ThemePreview({ kind }: { kind: ThemeChoice }) {
+  const half = (bg: string, side: string, cardBg: string, line: string) => (
+    <span className="flex h-full flex-1 gap-1.5 p-2" style={{ background: bg }}>
+      <span className="w-4 rounded-[4px]" style={{ background: side }} />
+      <span className="flex flex-1 flex-col gap-1.5">
+        <span className="h-2 w-2/3 rounded-full" style={{ background: line }} />
+        <span className="flex flex-1 gap-1.5">
+          <span className="flex-1 rounded-[5px]" style={{ background: "linear-gradient(135deg,#7156D9,#A68AF8)" }} />
+          <span className="flex-1 rounded-[5px]" style={{ background: cardBg }} />
+        </span>
+      </span>
+    </span>
+  );
+  const light = half("#D7D1ED", "rgba(255,255,255,.7)", "rgba(255,255,255,.65)", "#171721");
+  const dark = half("#110F19", "#211D31", "#211D31", "#EEEBF8");
+  return (
+    <span className="flex h-20 overflow-hidden rounded-[12px] ring-1 ring-ink/10">
+      {kind === "light" ? light : kind === "dark" ? dark : (
+        <>
+          {light}
+          {dark}
+        </>
+      )}
+    </span>
   );
 }
 
