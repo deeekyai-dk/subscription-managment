@@ -43,6 +43,8 @@ function useFitRows(ref: RefObject<HTMLElement | null>, rowHeight: number, reser
   return n;
 }
 
+const TEAM_COLORS = ["#7156D9", "#A68AF8", "#00DCC5", "#F5902A"];
+
 export default function DashboardPage() {
   const { me, data } = useWorkspace();
   const [hello, setHello] = useState("Hello");
@@ -78,13 +80,33 @@ export default function DashboardPage() {
       return d.getMonth() === nextMonth.getMonth() && d.getFullYear() === nextMonth.getFullYear();
     }).length;
     const series = kpiSeries(data);
-    return { series, live, active, expiring, expired, subsBefore, people, peopleBefore, spend, trend, util, used, seats, renewSoon, top, teams, dueNextMonth, nextMonth };
+    const within = (n: number) => renewSoon.filter((s) => (daysUntil(s.renewal_date) ?? 99999) <= n);
+    const due30 = within(30);
+    const due90 = within(90);
+    const renewSum = {
+      d30: due30.reduce((a, s) => a + s.cost, 0),
+      n30: due30.length,
+      d90: due90.reduce((a, s) => a + s.cost, 0),
+      n90: due90.length,
+      auto: renewSoon.filter((s) => s.auto_renew).length,
+    };
+    const byTeamMap = new Map<string, number>();
+    for (const s of live) if (subState(s) !== "expired") byTeamMap.set(s.department || "Other", (byTeamMap.get(s.department || "Other") ?? 0) + monthlyCost(s));
+    const byTeam = [...byTeamMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4);
+    return { byTeam, renewSum, series, live, active, expiring, expired, subsBefore, people, peopleBefore, spend, trend, util, used, seats, renewSoon, top, teams, dueNextMonth, nextMonth };
   }, [data]);
 
   const trendPoints = useMemo(() => spendByMonth(data, Number(range)).map((p) => ({ label: p.label, value: p.value })), [data, range]);
   const lastTwo = m.trend.slice(-2).map((p) => p.value);
   const total = m.active + m.expiring + m.expired || 1;
   const t = today();
+  // When there is little data the bottom row shrinks to its tallest card, and the charts above take the space.
+  const teamPanel = m.top.length > 0 && m.top.length <= 3 && m.byTeam.length > 0;
+  const showRenewSummary = m.renewSoon.length > 0 && m.renewSoon.length <= 3;
+  const renewH = m.renewSoon.length === 0 ? 112 : 26 + Math.min(m.renewSoon.length, 6) * 45 + (showRenewSummary ? 74 : 0);
+  const actN = Math.min(data.activity.length, 8);
+  const actH = actN === 0 ? 112 : actN * 36 + (actN - 1) * 12;
+  const bottomH = 96 + Math.max(renewH, actH, 152);
   const monthRange = `${new Date(t.getFullYear(), t.getMonth(), 1).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} - ${new Date(t.getFullYear(), t.getMonth() + 1, 0).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
 
   return (
@@ -92,7 +114,7 @@ export default function DashboardPage() {
        the height left under the KPIs, and lists show as many whole rows as fit. */
     <div
       className="flex flex-col gap-4 lg:h-[calc(100dvh/var(--appz,1)-116px)] lg:min-h-[640px]"
-      style={{ ["--bn" as string]: data.subscriptions.length === 0 ? "76px" : "0px" }}
+      style={{ ["--bn" as string]: data.subscriptions.length === 0 ? "76px" : "0px", ["--bh" as string]: `${bottomH}px` }}
     >
       <div className="flex shrink-0 flex-wrap items-start justify-between gap-4">
         <div>
@@ -213,7 +235,7 @@ export default function DashboardPage() {
           {m.top.length === 0 ? (
             <EmptyState compact icon={<Icon.Chart size={22} />} title="No spend yet" text="Your most expensive apps show up here." />
           ) : (
-            <ul className="fit-list gap-3">
+            <ul className={teamPanel ? "flex shrink-0 flex-col gap-3" : "fit-list gap-3"}>
               {m.top.map((s) => {
                 const pct = m.spend ? Math.round((monthlyCost(s) / m.spend) * 100) : 0;
                 return (
@@ -234,10 +256,33 @@ export default function DashboardPage() {
               })}
             </ul>
           )}
+          {teamPanel && (
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[12px] bg-violet/6 px-4 py-2.5">
+              <p className="mb-1.5 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
+                <span>Spend by team</span>
+                <span className="normal-case tracking-normal text-ink-2">{inr(m.spend)}/mo</span>
+              </p>
+              <div className="mb-1.5 flex h-2 shrink-0 overflow-hidden rounded-full bg-[var(--bar-track,#D8D5E7)]">
+                {m.byTeam.map(([team, v], i) => (
+                  <span key={team} style={{ width: `${(v / Math.max(1, m.spend)) * 100}%`, background: TEAM_COLORS[i] }} />
+                ))}
+              </div>
+              <ul className="grid min-h-0 flex-1 grid-cols-2 content-evenly gap-x-5">
+                {m.byTeam.map(([team, v], i) => (
+                  <li key={team} className="flex min-w-0 items-center gap-2 text-[12px] leading-5">
+                    <span className="size-2 shrink-0 rounded-full" style={{ background: TEAM_COLORS[i] }} />
+                    <span className="flex-1 truncate text-ink-2">{team}</span>
+                    <span className="text-ink-2">{inr(v)}</span>
+                    <span className="w-9 text-right font-semibold text-ink">{m.spend ? Math.round((v / m.spend) * 100) : 0}%</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Card>
       </div>
 
-      <div className="grid gap-4 lg:h-[clamp(256px,calc(100dvh/var(--appz,1)-644px-var(--bn,0px)),330px)] lg:shrink-0 lg:grid-cols-[520fr_330fr_276fr]">
+      <div className="grid gap-4 lg:h-[min(clamp(256px,calc(100dvh/var(--appz,1)-644px-var(--bn,0px)),330px),var(--bh,330px))] lg:shrink-0 lg:grid-cols-[520fr_330fr_276fr]">
         <Card className="lg:min-h-0 lg:overflow-hidden">
           <CardHeader icon={<Icon.Calendar size={20} />} color="orange" title="Upcoming renewals" action={<ViewAll href="/renewals" />} />
           {m.renewSoon.length === 0 ? (
@@ -274,6 +319,20 @@ export default function DashboardPage() {
                   })}
                 </tbody>
               </table>
+            </div>
+          )}
+          {showRenewSummary && (
+            <div className="mt-auto grid shrink-0 grid-cols-3 divide-x divide-ink/8 rounded-[12px] bg-violet/6 py-2.5">
+              {[
+                [`Next 30 days · ${m.renewSum.n30}`, inr(m.renewSum.d30)],
+                [`Next 90 days · ${m.renewSum.n90}`, inr(m.renewSum.d90)],
+                ["Auto-renew on", `${m.renewSum.auto} of ${m.renewSoon.length}`],
+              ].map(([k, v]) => (
+                <div key={k} className="min-w-0 px-4">
+                  <p className="truncate text-[11px] font-medium uppercase tracking-[0.06em] text-muted">{k}</p>
+                  <p className="truncate text-[15px] font-semibold text-ink">{v}</p>
+                </div>
+              ))}
             </div>
           )}
         </Card>
@@ -316,7 +375,7 @@ export default function DashboardPage() {
               <Link
                 key={q.label}
                 href={q.href}
-                className={`flex h-11 shrink items-center gap-3 rounded-[12px] px-3.5 lg:h-8 text-[14px] font-medium transition ${
+                className={`flex h-11 shrink items-center gap-3 rounded-[12px] px-3.5 lg:h-auto lg:min-h-8 lg:max-h-12 lg:flex-1 text-[14px] font-medium transition ${
                   q.primary
                     ? "bg-violet text-white shadow-[0_6px_16px_-4px_rgba(113,86,217,0.45)] hover:bg-[#6247cc]"
                     : "border border-white bg-white/75 text-ink hover:bg-white"
