@@ -106,7 +106,7 @@ export default function DashboardPage() {
   const renewH = m.renewSoon.length === 0 ? 112 : 26 + Math.min(m.renewSoon.length, 6) * 45 + (showRenewSummary ? 74 : 0);
   const actN = Math.min(data.activity.length, 8);
   const actH = actN === 0 ? 112 : actN * 36 + (actN - 1) * 12;
-  const bottomH = 96 + Math.max(renewH, actH, 152);
+  const bottomH = 90 + Math.max(renewH, actH, 152);
   const monthRange = `${new Date(t.getFullYear(), t.getMonth(), 1).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} - ${new Date(t.getFullYear(), t.getMonth() + 1, 0).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
 
   return (
@@ -257,7 +257,7 @@ export default function DashboardPage() {
             </ul>
           )}
           {teamPanel && (
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[12px] bg-violet/6 px-4 py-2.5">
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[12px] bg-violet/6 px-3 py-2.5">
               <p className="mb-1.5 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
                 <span>Spend by team</span>
                 <span className="normal-case tracking-normal text-ink-2">{inr(m.spend)}/mo</span>
@@ -267,7 +267,7 @@ export default function DashboardPage() {
                   <span key={team} style={{ width: `${(v / Math.max(1, m.spend)) * 100}%`, background: TEAM_COLORS[i] }} />
                 ))}
               </div>
-              <ul className="grid min-h-0 flex-1 grid-cols-2 content-evenly gap-x-5">
+              <ul className="grid min-h-0 flex-1 grid-cols-2 content-evenly gap-x-5 [@media(min-height:800px)]:grid-cols-1">
                 {m.byTeam.map(([team, v], i) => (
                   <li key={team} className="flex min-w-0 items-center gap-2 text-[12px] leading-5">
                     <span className="size-2 shrink-0 rounded-full" style={{ background: TEAM_COLORS[i] }} />
@@ -328,7 +328,7 @@ export default function DashboardPage() {
                 [`Next 90 days · ${m.renewSum.n90}`, inr(m.renewSum.d90)],
                 ["Auto-renew on", `${m.renewSum.auto} of ${m.renewSoon.length}`],
               ].map(([k, v]) => (
-                <div key={k} className="min-w-0 px-4">
+                <div key={k} className="min-w-0 px-3">
                   <p className="truncate text-[11px] font-medium uppercase tracking-[0.06em] text-muted">{k}</p>
                   <p className="truncate text-[15px] font-semibold text-ink">{v}</p>
                 </div>

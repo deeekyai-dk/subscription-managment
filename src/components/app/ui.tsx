@@ -33,7 +33,7 @@ export function GradientTile({ color = "violet", children, size = 36 }: { color?
 }
 
 export function Card({ children, className = "", pad = true }: { children: ReactNode; className?: string; pad?: boolean }) {
-  return <section className={`${card} card-hover ${pad ? "p-5 lg:px-6" : ""} flex min-w-0 flex-col gap-3.5 ${className}`}>{children}</section>;
+  return <section className={`${card} card-hover ${pad ? "p-4" : ""} flex min-w-0 flex-col gap-3 ${className}`}>{children}</section>;
 }
 
 export function CardHeader({
@@ -171,7 +171,7 @@ export function KpiCard({
 }) {
   return (
     <div
-      className={`relative flex min-w-0 flex-1 flex-col gap-3.5 overflow-hidden rounded-[20px] border p-5 transition duration-200 hover:-translate-y-0.5 ${
+      className={`relative flex min-w-0 flex-1 flex-col gap-3 overflow-hidden rounded-[20px] border p-4 transition duration-200 hover:-translate-y-0.5 ${
         hero
           ? "border-white/35 text-white shadow-[0_12px_24px_-6px_rgba(113,86,217,0.35)]"
           : "border-white/85 bg-white/55 shadow-[0_8px_24px_-6px_rgba(113,86,217,0.10)] hover:shadow-[0_14px_30px_-8px_rgba(113,86,217,0.22)]"
