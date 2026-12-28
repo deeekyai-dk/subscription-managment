@@ -130,8 +130,8 @@ function GlobalSearch() {
 
   return (
     <div className="relative hidden max-w-[593px] flex-1 md:block">
-      <label className="flex h-10 items-center gap-3 rounded-[10px] bg-[#0E0E0E]/5 px-3.5">
-        <Icon.Search size={20} className="text-ink/70" />
+      <label className="flex h-10 items-center gap-3 rounded-[10px] border border-ink/12 bg-white px-3.5 shadow-[0_1px_2px_rgba(30,26,46,0.06)] transition-[border-color,box-shadow] hover:border-ink/25 focus-within:border-violet focus-within:shadow-[0_0_0_3px_rgba(113,86,217,0.18)]">
+        <Icon.Search size={20} className="text-ink-2" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -145,7 +145,7 @@ function GlobalSearch() {
           }}
           placeholder="Search subscriptions, employees, apps..."
           aria-label="Search subscriptions, employees and apps"
-          className="w-full bg-transparent text-[14px] outline-none placeholder:text-muted"
+          className="w-full bg-transparent text-[14px] text-ink outline-none placeholder:text-ink-2/80"
         />
       </label>
       {focus && q && (
