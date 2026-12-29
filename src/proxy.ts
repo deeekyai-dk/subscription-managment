@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const STEP_COOKIE = "subnex_step";
 
 /** Pages anyone can open without signing in. */
-const PUBLIC = ["/signin", "/start", "/signup", "/auth", "/invite", "/forgot"];
+const PUBLIC = ["/signin", "/start", "/signup", "/auth", "/invite", "/forgot", "/privacy"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

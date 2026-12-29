@@ -110,6 +110,10 @@ export default function SettingsPage() {
             <p className="mt-1 text-[12px] text-white/85">
               {data.employees.filter((e) => e.status !== "left").length} people · {data.subscriptions.filter((s) => s.status !== "cancelled").length} tools tracked
             </p>
+            <p className="mt-2 text-[12px] text-white/85">Please use test data, not real card numbers or secrets.</p>
+            <a href="/privacy" target="_blank" className="mt-1 inline-block text-[12px] font-semibold underline">
+              Privacy note
+            </a>
           </div>
         </nav>
 
