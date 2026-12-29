@@ -137,7 +137,11 @@ export default function SignUpPage() {
       />
       <PasswordField value={password} onChange={setPassword} strength autoComplete="new-password" error={touched ? errors.password : null} />
       <p className="text-[13px] text-ink/60">
-        By creating an account you agree to the Terms of Service and Privacy Policy.
+        Subnex is in beta. By creating an account you agree to our{" "}
+        <a href="/privacy" target="_blank" className="font-semibold text-violet hover:underline">
+          privacy note
+        </a>
+        .
         {password && passwordScore(password) < 2 ? " Tip: a longer password with numbers is safer." : ""}
       </p>
     </AuthShell>
