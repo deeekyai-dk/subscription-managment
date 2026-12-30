@@ -14,7 +14,7 @@ export const OVERLAP_GROUPS: { id: string; title: string; match: string[] }[] = 
   { id: "whiteboard", title: "Whiteboards", match: ["miro", "mural", "figjam", "whimsical"] },
 ];
 
-function matches(s: Subscription, words: string[]) {
+export function matches(s: Pick<Subscription, "name" | "vendor">, words: string[]) {
   // Whole words only, so a plan name like "Canva Teams" or "Dropbox" doesn't match "teams" or "box".
   const hay = ` ${s.name} ${s.vendor ?? ""} `.toLowerCase().replace(/[^a-z0-9]+/g, " ");
   return words.some((w) => hay.includes(` ${w} `));
