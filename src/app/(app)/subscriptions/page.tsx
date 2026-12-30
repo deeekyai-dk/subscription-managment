@@ -10,6 +10,7 @@ import { SubscriptionDetail, stateLabel, stateTone } from "@/components/app/Subs
 import { CsvImport } from "@/components/app/CsvImport";
 import { ConfirmReclaim } from "@/components/app/ConfirmReclaim";
 import { FilterChips, Pager } from "@/components/app/Pager";
+import { SuggestedTools } from "@/components/app/SuggestedTools";
 import { VendorMark } from "@/components/app/VendorMark";
 import { useWorkspace } from "@/components/app/Workspace";
 import { supabase } from "@/lib/supabase/client";
@@ -363,6 +364,7 @@ export default function SubscriptionsPage() {
               ))
             )}
           </Card>
+          {canEdit && <SuggestedTools />}
         </div>
       </div>
 

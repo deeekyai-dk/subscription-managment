@@ -39,6 +39,10 @@ const COLORS: Record<string, [string, string]> = {
   shopify: ["#95BF47", "#fff"],
   webflow: ["#4353FF", "#fff"],
   vercel: ["#000000", "#fff"],
+  monday: ["#6161FF", "#fff"],
+  clickup: ["#7B68EE", "#fff"],
+  freshdesk: ["#25C16F", "#fff"],
+  zoho: ["#E42527", "#fff"],
 };
 
 const FALLBACK: [string, string][] = [
